@@ -2329,8 +2329,6 @@ function handleKakaoPages(title, author) {
     // =========================================================================
     // 3B. WEB BOOK SEARCH (KAKAO + GOOGLE BOOKS + OPEN LIBRARY) & NARRATION
     // =========================================================================
-    // 3B. WEB BOOK SEARCH (ALADIN + GOOGLE BOOKS + OPEN LIBRARY) & NARRATION
-    // =========================================================================
     function detectBookGenre(title, categories, desc) {
       const text = `${title || ""} ${(categories || []).join(" ")} ${desc || ""}`.toLowerCase();
       if (/(science|nature|animal|plant|space|earth|bug|insect|ocean|weather|biology|과학|자연|동물|식물|우주|곤충|바다|지구|생태|공룡|도감|날씨)/.test(text)) {
@@ -2383,16 +2381,16 @@ function handleKakaoPages(title, author) {
     }
 
     async function searchKakaoRaw(q, maxResults = 6) {
-      if (!getActiveDriveUrl()) return [];
+      if (!getActiveDriveUrl()) return { items: [], error: "" };
       const res = await callDriveApi({ action: "searchKakao", query: q, maxResults });
       if (res && res.ok && Array.isArray(res.items)) {
         kakaoEnabled = true;
-        return res.items;
+        return { items: res.items, error: "" };
       }
       if (res && res.error === "NO_KAKAO_KEY") {
         kakaoEnabled = false;
       }
-      return [];
+      return { items: [], error: (res && res.error) ? String(res.error) : "" };
     }
 
     async function fetchKakaoPagesRaw(title, author) {
@@ -2509,11 +2507,16 @@ function handleKakaoPages(title, author) {
       resEl.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:10px;text-align:center;">${kakaoEnabled ? "💛 카카오 책 검색" : "🌐 인터넷"}에서 도서 정보를 찾는 중...</div>`;
 
       let results = [];
+      let kakaoErr = "";
       // 1순위: 카카오 책 검색 (연동된 경우 국내 그림책·창작동화·해외원서 + 자동 쪽수 보완)
       if (kakaoEnabled && getActiveDriveUrl()) {
         try {
-          results = await searchKakaoRaw(q, 6);
-        } catch (e) {}
+          const kRes = await searchKakaoRaw(q, 6);
+          results = kRes.items || [];
+          kakaoErr = kRes.error || "";
+        } catch (e) {
+          kakaoErr = String(e);
+        }
       }
       // 2순위: Google Books
       if (results.length === 0) {
@@ -2532,7 +2535,10 @@ function handleKakaoPages(title, author) {
       if (btn) { btn.disabled = false; btn.textContent = "🔍 검색"; }
 
       if (results.length === 0) {
-        resEl.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:10px;text-align:center;">검색 결과가 없습니다. 제목을 조금 줄여 검색하거나 아래 칸에 직접 입력해 주세요.</div>`;
+        const permHint = kakaoErr && /permission|UrlFetchApp/i.test(kakaoErr)
+          ? `<div style="margin-top:6px;color:#B91C1C;font-weight:700;">⚠️ Apps Script에서 handleKakaoSearch 함수를 1회 실행(▶)해 외부 접속 권한을 허용해 주세요.</div>`
+          : (kakaoErr ? `<div style="margin-top:6px;color:#B91C1C;font-size:11px;">(카카오 응답 참고: ${escapeHtml(kakaoErr)})</div>` : "");
+        resEl.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:10px;text-align:center;">검색 결과가 없습니다. 제목을 조금 줄여 검색하거나 아래 칸에 직접 입력해 주세요.${permHint}</div>`;
         return;
       }
 
