@@ -61,7 +61,7 @@
     /* Prevent iOS Safari / in-app browser auto-zoom on input focus (< 16px) */
     @media (max-width: 1023px) {
       input, select, textarea,
-      .search-input, .f-select, .sort-select, .memo-area, .auth-input {
+      .search-input, .f-select, .sort-select, .memo-area, .auth-input, .log-input {
         font-size: 16px !important;
       }
       .search-input { height: 38px; padding-left: 32px; }
@@ -649,6 +649,151 @@
     .tag-ar-b { background: var(--ar-b-bg); color: var(--ar-b-tx); }
     .tag-ar-p { background: var(--ar-p-bg); color: var(--ar-p-tx); }
     .tag-ar-o { background: var(--ar-o-bg); color: var(--ar-o-tx); }
+    .tag-log-done { background: #E3F4EA; color: #145A3E; border: 1px solid #B6E0CA; }
+    .tag-log-todo { background: #FFF2E6; color: #A64B00; border: 1px solid #F6CFAF; }
+    .tag-rep-done { background: #E8F0FE; color: #1D4E89; border: 1px solid #C2D2F5; }
+
+    /* Reading Log Styles */
+    .log-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .log-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+    .log-input:focus { border-color: var(--forest); }
+    .log-toggle-btn {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--parchment);
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .log-toggle-btn.on-log { background: var(--forest); color: #FFF; border-color: var(--forest); }
+    .log-toggle-btn.on-rep { background: var(--gangnam-tx); color: #FFF; border-color: var(--gangnam-tx); }
+    .log-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 560px;
+    }
+    .log-table th, .log-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--parchment);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .log-table th {
+      background: var(--bg);
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    .log-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 640px) {
+      .log-stat-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .log-stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    .log-stat-card.warn {
+      background: #FFF6EE;
+      border-color: #F6CFAF;
+    }
+
+    /* Web Book Search Results */
+    .ws-results {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .ws-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .ws-thumb {
+      width: 38px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 5px;
+      background: var(--parchment);
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .ws-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .ws-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ws-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .page-input-row {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    .page-fetch-btn {
+      height: 38px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1px solid var(--songpa-bd);
+      background: var(--songpa-bg);
+      color: var(--songpa-tx);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .page-fetch-btn:hover { background: var(--forest); color: #FFF; }
+    .page-fetch-btn:disabled { opacity: 0.6; cursor: wait; }
 
     .card-title {
       font-size: 15.5px;
@@ -967,6 +1112,7 @@
       .top-bar, .guide-banner, .tab-strip-wrap, .filter-panel, .no-print, footer { display: none !important; }
       body { background: #FFF; }
       .panel-box { box-shadow: none; border: 1px solid #CCC; }
+      .print-pages { display: inline !important; }
     }
   </style>
 </head>
@@ -1027,6 +1173,7 @@
         <button class="tab-btn" data-tab="ko" onclick="switchTab('ko')">한국어 110</button>
         <button class="tab-btn" data-tab="basket" onclick="switchTab('basket')">🧺 대여 바구니 (<span id="tabBasketCnt">0</span>)</button>
         <button class="tab-btn" data-tab="read" onclick="switchTab('read')">✓ 읽은 책 (<span id="tabReadCnt">0</span>)</button>
+        <button class="tab-btn" data-tab="log" onclick="switchTab('log')">📓 독서기록장 (<span id="tabLogTodoCnt">0</span>)</button>
         <button class="tab-btn" data-tab="libraries" onclick="switchTab('libraries')">🏛️ 도서관 안내·백업</button>
       </div>
     </div>
@@ -1166,6 +1313,11 @@
           <div id="basketPageContent"></div>
         </section>
 
+        <!-- Dedicated Reading Log & Book Report Tab Section -->
+        <section id="logSection" class="hidden">
+          <div id="logPageContent"></div>
+        </section>
+
         <!-- Library Guide & Backup Section -->
         <section id="librariesSection" class="hidden">
           <div class="panel-box">
@@ -1222,13 +1374,16 @@
         </div>
 
         <div class="info-box" style="background:var(--gold-soft);border-color:#E8D5A3;">
-          <div style="font-size:11.5px;font-weight:700;color:#8A5A00;margin-bottom:4px;">💬 내러션(Narration) 질문 가이드</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+            <span style="font-size:11.5px;font-weight:700;color:#8A5A00;">💬 내러션(Narration) 질문 가이드</span>
+            <button id="mNarrationCycleBtn" type="button" class="hidden" onclick="cycleCustomNarration()" style="font-size:11px;font-weight:700;color:#8A5A00;background:#FFF;border:1px solid #E8D5A3;border-radius:999px;padding:2px 8px;">🔄 다른 질문</button>
+          </div>
           <p id="mNarration" style="font-size:13.5px;line-height:1.55;font-weight:600;color:var(--ink);"></p>
         </div>
 
         <div class="info-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-            <span style="font-size:11.5px;font-weight:700;color:var(--forest);">🏛️ 소장 유력 도서관 (클릭 시 제목 복사 & 이동)</span>
+            <span id="mLibSectionTitle" style="font-size:11.5px;font-weight:700;color:var(--forest);">🏛️ 소장 유력 도서관 (클릭 시 제목 복사 & 이동)</span>
             <a id="mSourceLink" href="#" target="_blank" rel="noopener noreferrer" style="font-size:11px;font-weight:700;color:var(--gold);text-decoration:underline;">출처 바로가기 ↗</a>
           </div>
           <div id="mLibBtns" class="pill-wrap" style="margin-bottom:10px;"></div>
@@ -1240,6 +1395,30 @@
           </div>
         </div>
 
+        <div class="info-box" style="background:#F6FAF7;border-color:var(--songpa-bd);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:11.5px;font-weight:700;color:var(--forest);">📓 독서기록장 · 독후감 관리 (반납 전 쪽수 기록)</span>
+            <span id="logSavedMsg" style="font-size:11px;color:var(--muted);">자동 저장</span>
+          </div>
+          <div class="log-grid-2" style="margin-bottom:8px;">
+            <div>
+              <label for="mPages" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;">페이지 수 (쪽)</label>
+              <div class="page-input-row">
+                <input id="mPages" class="log-input" type="number" inputmode="numeric" min="1" max="9999" placeholder="예: 64" oninput="onLogMetaInput()" />
+                <button id="mFetchPagesBtn" type="button" class="page-fetch-btn" onclick="manualFetchDetailPages()" title="인터넷 도서 검색으로 쪽수 자동 찾기">🔍 자동</button>
+              </div>
+            </div>
+            <div>
+              <label for="mReadDate" style="display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;">완독일</label>
+              <input id="mReadDate" class="log-input" type="date" onchange="onLogMetaInput()" />
+            </div>
+          </div>
+          <div class="log-grid-2">
+            <button id="mLogDoneBtn" type="button" class="log-toggle-btn" onclick="toggleDetailLogDone()">☐ 독서기록장 미작성</button>
+            <button id="mReportDoneBtn" type="button" class="log-toggle-btn" onclick="toggleDetailReportDone()">☐ 독후감 미작성</button>
+          </div>
+        </div>
+
         <div class="info-box">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <label for="mMemo" style="font-size:11.5px;font-weight:700;color:var(--forest);">📝 우리 아이 내러션 메모</label>
@@ -1248,7 +1427,7 @@
           <textarea id="mMemo" class="memo-area" oninput="onMemoInput()" placeholder="아이가 책 내용을 자기 말로 들려준 문장이나 인상 깊었던 반응을 기록해 보세요."></textarea>
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div id="mBottomActions" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button id="mReadBtn" type="button" class="btn-primary">○ 읽은 책 체크</button>
           <button id="mBasketBtn" type="button" class="btn-secondary">+ 대여 바구니 담기</button>
         </div>
@@ -1645,12 +1824,9 @@
     // =========================================================================
     // [관리자 설정 - 딱 1번만 입력 후 학부모님께 파일/링크 공유]
     // 구글 스프레드시트 Apps Script 배포 후 받은 웹 앱 URL을 아래 따옴표 안에 넣으세요.
-    // 예: const GOOGLE_DRIVE_WEBAPP_URL = "https://script.google.com/macros/s/AKfycb.../exec";
-    // URL을 입력해 배포하면 일반 학부모 화면에서는 관리자 설정창이 자동으로 숨겨집니다.
     const GOOGLE_DRIVE_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzxfv88MaJ9BAKpRLXLWX65LDzFg3jfUk0XWNiAac0u-YMzLZEVhXlHVFRcwShAyHPz/exec";
 
-    // (선택) Netlify Drop·GitHub Pages 등 단독 웹 호스팅 주소를 넣으면
-    // 구글 사이트 임베드 안에서도 정상 작동하는 자동로그인 링크를 생성합니다.
+    // (선택) GitHub Pages 등 단독 웹 호스팅 주소
     const PUBLIC_APP_URL = "";
 
     const LS_KEYS = {
@@ -1660,18 +1836,34 @@
       TEST_DRIVE_URL: "cm220_test_drive_url_v1"
     };
 
-    const APPS_SCRIPT_TEMPLATE = `function doPost(e) {
+    const APPS_SCRIPT_TEMPLATE = `// [선택] 카카오 디벨로퍼스 무료 REST API 키를 입력하면 국내 그림책·창작동화 검색이 활성화됩니다.
+// 발급(1분): https://developers.kakao.com/ -> 내 애플리케이션 -> 앱 추가 -> 앱 키 -> REST API 키 복사
+var KAKAO_REST_API_KEY = "";
+
+function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     var req = JSON.parse(e.postData.contents || "{}");
     var action = req.action || "";
-    var sheet = getOrCreateSheet();
 
     if (action === "ping") {
-      return jsonOut({ ok: true, message: "CONNECTED" });
+      return jsonOut({
+        ok: true,
+        message: "CONNECTED",
+        kakaoEnabled: Boolean(KAKAO_REST_API_KEY && String(KAKAO_REST_API_KEY).trim())
+      });
     }
 
+    if (action === "searchKakao") {
+      return jsonOut(handleKakaoSearch(req.query || "", req.maxResults || 6));
+    }
+
+    if (action === "kakaoPages") {
+      return jsonOut(handleKakaoPages(req.title || "", req.author || ""));
+    }
+
+    var sheet = getOrCreateSheet();
     var docId = String(req.docId || "").trim();
     if (!docId) return jsonOut({ ok: false, error: "MISSING_ID" });
 
@@ -1746,6 +1938,108 @@ function getOrCreateSheet() {
 function jsonOut(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// ===== 카카오 책 검색 + 내부 ISBN 자동 쪽수 보완 (사용자는 제목/작가만 검색) =====
+function extractIsbn13(isbnField) {
+  var parts = String(isbnField || "").trim().split(/\\s+/);
+  for (var i = 0; i < parts.length; i++) {
+    if (parts[i].length === 13) return parts[i];
+  }
+  return parts[0] || "";
+}
+
+function handleKakaoSearch(query, maxResults) {
+  var key = String(KAKAO_REST_API_KEY || "").trim();
+  if (!key) return { ok: false, error: "NO_KAKAO_KEY", items: [] };
+  var q = String(query || "").trim();
+  if (!q) return { ok: true, items: [] };
+
+  var size = Math.min(Number(maxResults) || 6, 8);
+  var url = "https://dapi.kakao.com/v3/search/book?query=" + encodeURIComponent(q) + "&size=" + size;
+  var docs = [];
+  try {
+    var res = UrlFetchApp.fetch(url, {
+      headers: { Authorization: "KakaoAK " + key },
+      muteHttpExceptions: true
+    });
+    var parsed = JSON.parse(res.getContentText() || "{}");
+    if (parsed && Array.isArray(parsed.documents)) {
+      docs = parsed.documents;
+    }
+  } catch (e) {
+    return { ok: false, error: String(e), items: [] };
+  }
+
+  if (docs.length === 0) return { ok: true, items: [] };
+
+  // 카카오가 찾아준 ISBN으로 Google Books에서 페이지 수를 병렬(fetchAll) 자동 조회
+  var pageReqs = [];
+  var pageIdx = [];
+  for (var i = 0; i < docs.length; i++) {
+    var isbn = extractIsbn13(docs[i].isbn);
+    if (isbn) {
+      pageReqs.push({
+        url: "https://www.googleapis.com/books/v1/volumes?q=isbn:" + encodeURIComponent(isbn) + "&maxResults=1",
+        muteHttpExceptions: true
+      });
+      pageIdx.push(i);
+    }
+  }
+
+  var pageMap = {};
+  if (pageReqs.length > 0) {
+    try {
+      var responses = UrlFetchApp.fetchAll(pageReqs);
+      for (var j = 0; j < responses.length; j++) {
+        try {
+          var gJson = JSON.parse(responses[j].getContentText() || "{}");
+          var gItem = gJson && Array.isArray(gJson.items) ? gJson.items[0] : null;
+          var pg = gItem && gItem.volumeInfo && gItem.volumeInfo.pageCount ? Number(gItem.volumeInfo.pageCount) : 0;
+          if (pg >= 8) pageMap[pageIdx[j]] = String(pg);
+        } catch (e2) {}
+      }
+    } catch (e3) {}
+  }
+
+  var items = [];
+  for (var k = 0; k < docs.length; k++) {
+    var d = docs[k];
+    var titleStr = String(d.title || "").trim();
+    var hasHangul = /[ㄱ-ㅎ|ㅏ-ㅣ|가-힣]/.test(titleStr);
+    items.push({
+      title: titleStr,
+      author: Array.isArray(d.authors) ? d.authors.join(", ") : "",
+      pages: pageMap[k] || "",
+      lang: hasHangul ? "ko" : "en",
+      categories: [],
+      description: String(d.contents || "").slice(0, 180),
+      thumb: String(d.thumbnail || "").replace(/^http:/, "https:"),
+      publisher: String(d.publisher || ""),
+      source: "kakao"
+    });
+  }
+  return { ok: true, items: items };
+}
+
+function handleKakaoPages(title, author) {
+  var cleanTitle = String(title || "").replace(/\\([^)]*\\)/g, "").trim();
+  var firstAuthor = String(author || "").split(/[,/&]/)[0].trim();
+  var q = (cleanTitle + " " + firstAuthor).trim();
+  if (!q) return { ok: true, pages: "" };
+
+  var res = handleKakaoSearch(q, 3);
+  if (!res.ok || !res.items || res.items.length === 0) {
+    res = handleKakaoSearch(cleanTitle, 3);
+  }
+  if (res.ok && res.items) {
+    for (var i = 0; i < res.items.length; i++) {
+      if (res.items[i].pages && Number(res.items[i].pages) >= 8) {
+        return { ok: true, pages: res.items[i].pages };
+      }
+    }
+  }
+  return { ok: true, pages: "" };
 }`;
 
     // Safe localStorage / sessionStorage helpers (never throw in restricted WebViews/iframes)
@@ -1996,6 +2290,9 @@ function jsonOut(obj) {
     let basketSet = new Set();
     let favLibSet = new Set();
     let memoMap = {};
+    let readingLogs = {}; // { [bookId]: { pages: "", readDate: "YYYY-MM-DD", logDone: false, reportDone: false } }
+    let customBooks = []; // [{ id: "C...", title, author, lang, pages, readDate, logDone, reportDone, memo }]
+    let logFilter = "all"; // 'all' | 'todo_log' | 'todo_report' | 'done_log' | 'done_report'
     let bannerDismissed = false;
 
     let activeLibrary = null; // { nickname, docId, offlineOnly? }
@@ -2020,8 +2317,407 @@ function jsonOut(obj) {
 
     let customDriveUrl = "";
     let cloudState = "offline"; // 'connecting' | 'connected' | 'offline'
+    let kakaoEnabled = false;
     let cloudFailReason = "";
     let saveDebounceTimer = null;
+
+    // Web book search & page count cache
+    const pageLookupCache = new Map();
+    let webSearchItems = [];
+    let selectedWebBookMeta = null;
+
+    // =========================================================================
+    // 3B. WEB BOOK SEARCH (KAKAO + GOOGLE BOOKS + OPEN LIBRARY) & NARRATION
+    // =========================================================================
+    // 3B. WEB BOOK SEARCH (ALADIN + GOOGLE BOOKS + OPEN LIBRARY) & NARRATION
+    // =========================================================================
+    function detectBookGenre(title, categories, desc) {
+      const text = `${title || ""} ${(categories || []).join(" ")} ${desc || ""}`.toLowerCase();
+      if (/(science|nature|animal|plant|space|earth|bug|insect|ocean|weather|biology|과학|자연|동물|식물|우주|곤충|바다|지구|생태|공룡|도감|날씨)/.test(text)) {
+        return "science";
+      }
+      if (/(history|biography|memoir|war|king|president|역사|위인|인물|조선|왕|한국사|세계사|전기|독립|궁궐|지도)/.test(text)) {
+        return "history";
+      }
+      if (/(myth|fairy|folk|fable|legend|신화|전래|옛이야기|우화|도깨비|호랑이|설화|전설)/.test(text)) {
+        return "myth";
+      }
+      if (/(math|number|geometry|logic|수학|숫자|도형|연산|규칙|사고력)/.test(text)) {
+        return "math";
+      }
+      return "story";
+    }
+
+    function generateNarrationGuide(title, author, categories = [], desc = "", variantIdx = 0) {
+      const cleanTitle = (title || "이 책").trim();
+      const genre = detectBookGenre(cleanTitle, categories, desc);
+      const templates = {
+        science: [
+          `'${cleanTitle}'에서 새롭게 알게 된 자연이나 과학의 비밀 가운데 가장 신기했던 사실 하나를 네 말로 설명해 줄래?`,
+          `'${cleanTitle}'에 나온 생물이나 자연 현상이 살아가고 움직이는 과정을 그림 그리듯 차례대로 들려줄래?`,
+          `'${cleanTitle}'을 읽고 나서 우리 주변에서 직접 관찰해 보거나 더 알아보고 싶어진 것이 생겼니?`
+        ],
+        history: [
+          `'${cleanTitle}'에 등장한 인물이 어려운 상황 속에서 내린 가장 용기 있거나 지혜로운 선택은 무엇이었니?`,
+          `네가 '${cleanTitle}' 속 시대에 살았다면 어떤 장면이 가장 인상 깊었을지, 당시 사람들의 삶을 네 말로 들려줄래?`,
+          `'${cleanTitle}'의 이야기가 오늘날 우리 삶과 닮은 점이나 배울 점은 무엇이라고 생각하니?`
+        ],
+        myth: [
+          `'${cleanTitle}' 속 주인공이 위기나 시험을 만났을 때 어떤 지혜와 용기로 헤쳐 나갔는지 처음부터 끝까지 들려줄래?`,
+          `'${cleanTitle}'에서 가장 재미있거나 통쾌했던 장면은 어디였고, 등장인물의 행동에서 어떤 마음이 느껴졌니?`,
+          `만약 네가 '${cleanTitle}'의 주인공이었다면 그 순간에 똑같이 행동했을까, 아니면 다르게 선택했을까?`
+        ],
+        math: [
+          `'${cleanTitle}'에서 주인공이 문제를 풀기 위해 찾아낸 규칙이나 기발한 방법을 네 말로 다시 설명해 줄래?`,
+          `'${cleanTitle}'에 나온 수나 도형 이야기가 우리 일상생활에서는 어디에 숨어 있는지 하나만 찾아볼래?`,
+          `'${cleanTitle}'을 읽으며 "아하!" 하고 가장 재미있게 느껴졌던 수학 아이디어는 무엇이었니?`
+        ],
+        story: [
+          `'${cleanTitle}'에서 주인공이 겪은 가장 큰 사건과, 그 일을 겪은 뒤 주인공의 마음이 어떻게 달라졌는지 네 말로 들려줄래?`,
+          `'${cleanTitle}'에서 가장 오래 기억에 남는 장면이나 등장인물의 말 한마디를 고르고, 왜 그 장면이 좋았는지 이야기해 볼래?`,
+          `만약 네가 '${cleanTitle}' 속 주인공의 친구라면, 이야기의 가장 힘들었던 순간에 주인공에게 어떤 말을 건네주고 싶니?`
+        ]
+      };
+      const list = templates[genre] || templates.story;
+      return list[Math.abs(variantIdx) % list.length];
+    }
+
+    async function searchKakaoRaw(q, maxResults = 6) {
+      if (!getActiveDriveUrl()) return [];
+      const res = await callDriveApi({ action: "searchKakao", query: q, maxResults });
+      if (res && res.ok && Array.isArray(res.items)) {
+        kakaoEnabled = true;
+        return res.items;
+      }
+      if (res && res.error === "NO_KAKAO_KEY") {
+        kakaoEnabled = false;
+      }
+      return [];
+    }
+
+    async function fetchKakaoPagesRaw(title, author) {
+      if (!kakaoEnabled || !getActiveDriveUrl()) return "";
+      try {
+        const res = await callDriveApi({ action: "kakaoPages", title, author });
+        if (res && res.ok && res.pages) return String(res.pages);
+      } catch (e) {}
+      return "";
+    }
+
+    async function searchGoogleBooksRaw(q, maxResults = 6) {
+      const url = `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=${maxResults}&printType=books`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error("GBOOKS_" + resp.status);
+      const json = await resp.json();
+      if (!json || !Array.isArray(json.items)) return [];
+      return json.items.map(item => {
+        const v = item.volumeInfo || {};
+        const thumb = v.imageLinks && (v.imageLinks.smallThumbnail || v.imageLinks.thumbnail)
+          ? String(v.imageLinks.smallThumbnail || v.imageLinks.thumbnail).replace(/^http:/, "https:")
+          : "";
+        return {
+          title: v.title || "",
+          author: Array.isArray(v.authors) ? v.authors.join(", ") : "",
+          pages: (typeof v.pageCount === "number" && v.pageCount > 0) ? String(v.pageCount) : "",
+          lang: v.language === "en" ? "en" : "ko",
+          categories: Array.isArray(v.categories) ? v.categories : [],
+          description: v.description ? String(v.description).slice(0, 180) : "",
+          thumb
+        };
+      }).filter(x => x.title);
+    }
+
+    async function searchOpenLibraryRaw(q, limit = 6) {
+      const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=${limit}&fields=title,author_name,number_of_pages_median,language,subject,cover_i`;
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error("OL_" + resp.status);
+      const json = await resp.json();
+      if (!json || !Array.isArray(json.docs)) return [];
+      return json.docs.map(d => {
+        const isEn = Array.isArray(d.language) && d.language.includes("eng") && !d.language.includes("kor");
+        return {
+          title: d.title || "",
+          author: Array.isArray(d.author_name) ? d.author_name.slice(0, 2).join(", ") : "",
+          pages: (typeof d.number_of_pages_median === "number" && d.number_of_pages_median > 0) ? String(d.number_of_pages_median) : "",
+          lang: isEn ? "en" : "ko",
+          categories: Array.isArray(d.subject) ? d.subject.slice(0, 4) : [],
+          description: "",
+          thumb: d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-S.jpg` : ""
+        };
+      }).filter(x => x.title);
+    }
+
+    async function fetchBookPageCount(title, author) {
+      const cleanTitle = String(title || "").replace(/\([^)]*\)/g, "").trim();
+      const cacheKey = `${cleanTitle.toLowerCase()}::${String(author || "").toLowerCase()}`;
+      if (pageLookupCache.has(cacheKey)) return pageLookupCache.get(cacheKey);
+
+      // 1순위: 카카오 책 검색 기반 ISBN 자동 쪽수 조회
+      if (kakaoEnabled && getActiveDriveUrl()) {
+        const kakaoPages = await fetchKakaoPagesRaw(cleanTitle, author);
+        if (kakaoPages && Number(kakaoPages) >= 8) {
+          pageLookupCache.set(cacheKey, kakaoPages);
+          return kakaoPages;
+        }
+      }
+
+      const firstAuthor = String(author || "").split(/[,/&]/)[0].trim();
+      const queries = [];
+      if (firstAuthor) queries.push(`intitle:${cleanTitle} inauthor:${firstAuthor}`);
+      queries.push(`intitle:${cleanTitle}`);
+      queries.push(`${cleanTitle} ${firstAuthor}`.trim());
+
+      for (const q of queries) {
+        try {
+          const items = await searchGoogleBooksRaw(q, 5);
+          const withPages = items.find(x => x.pages && Number(x.pages) >= 8);
+          if (withPages) {
+            pageLookupCache.set(cacheKey, withPages.pages);
+            return withPages.pages;
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const olItems = await searchOpenLibraryRaw(`${cleanTitle} ${firstAuthor}`.trim(), 5);
+        const withPages = olItems.find(x => x.pages && Number(x.pages) >= 8);
+        if (withPages) {
+          pageLookupCache.set(cacheKey, withPages.pages);
+          return withPages.pages;
+        }
+      } catch (e) {}
+
+      pageLookupCache.set(cacheKey, "");
+      return "";
+    }
+
+    async function searchWebBooksForAdd() {
+      const inputEl = document.getElementById("webBookSearchInput");
+      const resEl = document.getElementById("webBookResults");
+      const btn = document.getElementById("webBookSearchBtn");
+      if (!inputEl || !resEl) return;
+
+      const q = inputEl.value.trim();
+      if (!q) {
+        showToast("검색할 책 제목이나 작가를 입력해 주세요.");
+        inputEl.focus();
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = "검색중..."; }
+      resEl.classList.remove("hidden");
+      resEl.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:10px;text-align:center;">${kakaoEnabled ? "💛 카카오 책 검색" : "🌐 인터넷"}에서 도서 정보를 찾는 중...</div>`;
+
+      let results = [];
+      // 1순위: 카카오 책 검색 (연동된 경우 국내 그림책·창작동화·해외원서 + 자동 쪽수 보완)
+      if (kakaoEnabled && getActiveDriveUrl()) {
+        try {
+          results = await searchKakaoRaw(q, 6);
+        } catch (e) {}
+      }
+      // 2순위: Google Books
+      if (results.length === 0) {
+        try {
+          results = await searchGoogleBooksRaw(q, 6);
+        } catch (e) {}
+      }
+      // 3순위: Open Library
+      if (results.length === 0) {
+        try {
+          results = await searchOpenLibraryRaw(q, 6);
+        } catch (e) {}
+      }
+
+      webSearchItems = results;
+      if (btn) { btn.disabled = false; btn.textContent = "🔍 검색"; }
+
+      if (results.length === 0) {
+        resEl.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:10px;text-align:center;">검색 결과가 없습니다. 제목을 조금 줄여 검색하거나 아래 칸에 직접 입력해 주세요.</div>`;
+        return;
+      }
+
+      resEl.innerHTML = results.map((item, idx) => `
+        <div class="ws-item">
+          ${item.thumb
+            ? `<img class="ws-thumb" src="${escapeHtml(item.thumb)}" alt="" onerror="this.style.display='none'" />`
+            : `<div class="ws-thumb" style="display:flex;align-items:center;justify-content:center;font-size:16px;">📖</div>`
+          }
+          <div class="ws-meta">
+            <div class="ws-title">
+              ${item.source === "kakao" ? `<span class="tag tag-ko" style="font-size:9.5px;margin-right:4px;padding:1px 5px;background:#FEE500;color:#191919;">카카오</span>` : ""}
+              ${escapeHtml(item.title)}
+            </div>
+            <div class="ws-sub">${escapeHtml(item.author || "작가 미상")}${item.publisher ? " · " + escapeHtml(item.publisher) : ""} · ${item.pages ? item.pages + "쪽" : "쪽수 직접입력"} · ${item.lang === "en" ? "영어" : "한국어"}</div>
+          </div>
+          <div style="display:flex;gap:4px;flex-shrink:0;">
+            <button type="button" class="btn-secondary" style="font-size:11px;padding:5px 8px;" onclick="selectWebBook(${idx}, false)">입력</button>
+            <button type="button" class="btn-primary" style="font-size:11px;padding:5px 8px;" onclick="selectWebBook(${idx}, true)">+ 바로추가</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectWebBook(idx, addImmediately) {
+      const item = webSearchItems[idx];
+      if (!item) return;
+      selectedWebBookMeta = item;
+
+      const tEl = document.getElementById("cbTitle");
+      const aEl = document.getElementById("cbAuthor");
+      const pEl = document.getElementById("cbPages");
+      const lEl = document.getElementById("cbLang");
+      const nEl = document.getElementById("cbNarration");
+
+      const narration = generateNarrationGuide(item.title, item.author, item.categories, item.description, 0);
+
+      if (addImmediately) {
+        customBooks.unshift({
+          id: "C" + Date.now().toString(36),
+          title: item.title,
+          author: item.author || "작가 미상",
+          lang: item.lang || "ko",
+          pages: item.pages || "",
+          readDate: (document.getElementById("cbDate") && document.getElementById("cbDate").value) || getTodayDateStr(),
+          logDone: false,
+          reportDone: false,
+          memo: "",
+          narration,
+          narrationIdx: 0,
+          categories: item.categories || [],
+          reason: item.description || "인터넷 도서 검색으로 추가한 우리 아이 독서기록장 도서입니다."
+        });
+        selectedWebBookMeta = null;
+        persistState(true);
+        showToast(`🌐 '${item.title}'(${item.pages ? item.pages + "쪽" : "쪽수 미확인"})이 내러션 질문과 함께 추가되었습니다!`);
+        return;
+      }
+
+      if (tEl) tEl.value = item.title;
+      if (aEl) aEl.value = item.author || "";
+      if (pEl) pEl.value = item.pages || "";
+      if (lEl) lEl.value = item.lang || "ko";
+      if (nEl) nEl.value = narration;
+      showToast("📋 제목·작가·쪽수·내러션 질문이 자동 입력되었습니다! 확인 후 '+ 기록장에 추가'를 눌러주세요.");
+    }
+
+    function previewCustomNarration() {
+      const tEl = document.getElementById("cbTitle");
+      const aEl = document.getElementById("cbAuthor");
+      const nEl = document.getElementById("cbNarration");
+      if (!tEl || !nEl) return;
+      const title = tEl.value.trim();
+      if (!title) {
+        showToast("먼저 책 제목을 입력해 주세요.");
+        tEl.focus();
+        return;
+      }
+      const nextIdx = (Number(nEl.dataset.vIdx || 0) + 1) % 3;
+      nEl.dataset.vIdx = String(nextIdx);
+      const cats = (selectedWebBookMeta && selectedWebBookMeta.title === title) ? selectedWebBookMeta.categories : [];
+      const desc = (selectedWebBookMeta && selectedWebBookMeta.title === title) ? selectedWebBookMeta.description : "";
+      nEl.value = generateNarrationGuide(title, aEl ? aEl.value.trim() : "", cats, desc, nextIdx);
+    }
+
+    async function manualFetchDetailPages() {
+      if (!activeBookId) return;
+      const isCustom = isCustomBookId(activeBookId);
+      const book = isCustom ? customBooks.find(x => x.id === activeBookId) : BOOKS.find(x => x.id === activeBookId);
+      if (!book) return;
+
+      const btn = document.getElementById("mFetchPagesBtn");
+      const msg = document.getElementById("logSavedMsg");
+      if (btn) { btn.disabled = true; btn.textContent = "조회중"; }
+      if (msg) msg.textContent = "🌐 인터넷 쪽수 검색 중...";
+
+      const found = await fetchBookPageCount(book.title, book.author);
+      if (btn) { btn.disabled = false; btn.textContent = "🔍 자동"; }
+
+      if (activeBookId !== book.id) return;
+
+      if (found) {
+        if (isCustom) {
+          book.pages = found;
+        } else {
+          const log = ensureReadingLog(book.id);
+          log.pages = found;
+        }
+        const pEl = document.getElementById("mPages");
+        if (pEl) pEl.value = found;
+        if (msg) msg.textContent = `🌐 ${found}쪽 자동 입력됨 ✓`;
+        persistState(true);
+        showToast(`🌐 인터넷 검색으로 '${book.title}'의 페이지 수(${found}쪽)를 자동 입력했습니다!`);
+      } else {
+        if (msg) msg.textContent = "쪽수 미확인 (직접 입력해 주세요)";
+        showToast("인터넷에서 정확한 판본 쪽수를 찾지 못했습니다. 책 뒷면 쪽수를 직접 입력해 주세요.");
+      }
+    }
+
+    async function autoFillDetailPagesIfEmpty(book, isCustom) {
+      const existingPages = isCustom ? (book.pages || "") : ((readingLogs[book.id] && readingLogs[book.id].pages) || "");
+      if (existingPages) return;
+
+      const targetId = book.id;
+      const msg = document.getElementById("logSavedMsg");
+      if (msg) msg.textContent = "🌐 쪽수 자동 조회 중...";
+
+      const found = await fetchBookPageCount(book.title, book.author);
+      if (activeBookId !== targetId) return;
+
+      const pEl = document.getElementById("mPages");
+      // Do not overwrite if user started typing manually
+      if (pEl && pEl.value.trim()) return;
+
+      if (found) {
+        if (isCustom) {
+          book.pages = found;
+        } else {
+          const log = ensureReadingLog(targetId);
+          log.pages = found;
+        }
+        if (pEl) pEl.value = found;
+        if (msg) msg.textContent = `🌐 ${found}쪽 자동 입력됨 ✓`;
+        persistState(false);
+      } else {
+        if (msg) msg.textContent = "자동 저장";
+      }
+    }
+
+    async function autoFillMissingLogPages() {
+      const entries = getAllLoggedEntries().filter(e => !e.pages);
+      if (entries.length === 0) {
+        showToast("이미 모든 읽은 책에 페이지 수가 입력되어 있습니다! ✓");
+        return;
+      }
+      const btn = document.getElementById("batchPagesBtn");
+      if (btn) { btn.disabled = true; btn.textContent = `조회 중 (0/${entries.length})`; }
+
+      let filled = 0;
+      for (let i = 0; i < entries.length; i++) {
+        const e = entries[i];
+        if (btn) btn.textContent = `조회 중 (${i + 1}/${entries.length})`;
+        const found = await fetchBookPageCount(e.title, e.author);
+        if (found) {
+          if (e.isCustom) {
+            const cb = customBooks.find(x => x.id === e.id);
+            if (cb && !cb.pages) cb.pages = found;
+          } else {
+            const log = ensureReadingLog(e.id);
+            if (!log.pages) log.pages = found;
+          }
+          filled++;
+        }
+      }
+
+      if (btn) { btn.disabled = false; btn.textContent = "🌐 빈 쪽수 자동채우기"; }
+      persistState(true);
+      showToast(filled > 0
+        ? `🌐 ${filled}권의 페이지 수를 인터넷 검색으로 자동 입력했습니다!`
+        : "추가로 찾은 페이지 수가 없습니다. 판본 쪽수를 직접 입력해 주세요.");
+    }
+
+    function isCustomBookId(id) {
+      return typeof id === "string" && id.startsWith("C") && customBooks.some(x => x.id === id);
+    }
 
     function getActiveDriveUrl() {
       const hardcoded = (GOOGLE_DRIVE_WEBAPP_URL || "").trim();
@@ -2071,6 +2767,8 @@ function jsonOut(obj) {
           b: [...basketSet],
           f: [...favLibSet],
           m: memoMap,
+          l: readingLogs,
+          c: customBooks,
           g: bannerDismissed ? 1 : 0
         };
         if (activeLibrary && stayLoggedIn) {
@@ -2130,6 +2828,8 @@ function jsonOut(obj) {
         basketSet = new Set(Array.isArray(parsed.b) ? parsed.b : []);
         favLibSet = new Set(Array.isArray(parsed.f) ? parsed.f : []);
         memoMap = (parsed.m && typeof parsed.m === "object") ? parsed.m : {};
+        readingLogs = (parsed.l && typeof parsed.l === "object") ? parsed.l : {};
+        customBooks = Array.isArray(parsed.c) ? parsed.c : [];
         bannerDismissed = Boolean(parsed.g);
         return true;
       } catch (e) {
@@ -2251,7 +2951,9 @@ function jsonOut(obj) {
       bar.classList.remove("ok", "wait", "off");
       if (cloudState === "connected") {
         bar.classList.add("ok");
-        txt.textContent = "🟢 공유 구글 드라이브 연결됨 (별명 + 4자리 번호로 모바일·PC 동기화)";
+        txt.textContent = kakaoEnabled
+          ? "🟢 구글 드라이브 + 💛 카카오 책 검색 연결됨"
+          : "🟢 공유 구글 드라이브 연결됨 (별명 + 4자리 번호로 모바일·PC 동기화)";
         retryBtn.classList.add("hidden");
       } else if (cloudState === "connecting") {
         bar.classList.add("wait");
@@ -2310,6 +3012,8 @@ function jsonOut(obj) {
         basketIds: [...basketSet],
         favLibs: [...favLibSet],
         notes: { ...memoMap },
+        readingLogs: { ...readingLogs },
+        customBooks: [...customBooks],
         hideGuide: bannerDismissed,
         updatedAt: Date.now()
       };
@@ -2321,24 +3025,84 @@ function jsonOut(obj) {
       const incomingBasket = Array.isArray(d.basketIds) ? d.basketIds : (Array.isArray(d.basket) ? d.basket : []);
       const incomingFav = Array.isArray(d.favLibs) ? d.favLibs : (Array.isArray(d.favLibraries) ? d.favLibraries : []);
       const incomingNotes = (d.notes && typeof d.notes === "object") ? d.notes : {};
+      const incomingLogs = (d.readingLogs && typeof d.readingLogs === "object") ? d.readingLogs : {};
+      const incomingCustom = Array.isArray(d.customBooks) ? d.customBooks : [];
 
       if (mergeWithCurrent) {
         incomingRead.forEach(id => readSet.add(id));
         incomingBasket.forEach(id => basketSet.add(id));
         incomingFav.forEach(id => favLibSet.add(id));
         memoMap = { ...incomingNotes, ...memoMap };
+        readingLogs = { ...incomingLogs, ...readingLogs };
+        const existingIds = new Set(customBooks.map(x => x.id));
+        incomingCustom.forEach(item => { if (item && item.id && !existingIds.has(item.id)) customBooks.push(item); });
         bannerDismissed = bannerDismissed || Boolean(d.hideGuide ?? d.bannerDismissed);
       } else {
         readSet = new Set(incomingRead);
         basketSet = new Set(incomingBasket);
         favLibSet = new Set(incomingFav);
         memoMap = { ...incomingNotes };
+        readingLogs = { ...incomingLogs };
+        customBooks = [...incomingCustom];
         bannerDismissed = Boolean(d.hideGuide ?? d.bannerDismissed);
       }
     }
 
     function hasGuestData() {
-      return readSet.size > 0 || basketSet.size > 0 || favLibSet.size > 0 || Object.keys(memoMap).some(k => memoMap[k] && memoMap[k].trim());
+      return (
+        readSet.size > 0 ||
+        basketSet.size > 0 ||
+        favLibSet.size > 0 ||
+        customBooks.length > 0 ||
+        Object.keys(readingLogs).length > 0 ||
+        Object.keys(memoMap).some(k => memoMap[k] && memoMap[k].trim())
+      );
+    }
+
+    function getTodayDateStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getAllLoggedEntries() {
+      const entries = [];
+      BOOKS.forEach(b => {
+        if (readSet.has(b.id)) {
+          const log = readingLogs[b.id] || {};
+          entries.push({
+            id: b.id,
+            isCustom: false,
+            lang: b.lang,
+            title: b.title,
+            author: b.author,
+            pages: log.pages || "",
+            readDate: log.readDate || "",
+            logDone: Boolean(log.logDone),
+            reportDone: Boolean(log.reportDone),
+            memo: memoMap[b.id] || ""
+          });
+        }
+      });
+      customBooks.forEach(cb => {
+        entries.push({
+          id: cb.id,
+          isCustom: true,
+          lang: cb.lang || "ko",
+          title: cb.title || "",
+          author: cb.author || "",
+          pages: cb.pages || "",
+          readDate: cb.readDate || "",
+          logDone: Boolean(cb.logDone),
+          reportDone: Boolean(cb.reportDone),
+          memo: cb.memo || "",
+          narration: cb.narration || generateNarrationGuide(cb.title, cb.author, cb.categories, cb.reason, cb.narrationIdx || 0)
+        });
+      });
+      entries.sort((a, b) => (b.readDate || "").localeCompare(a.readDate || ""));
+      return entries;
     }
 
     function applyStateToUI() {
@@ -2347,6 +3111,11 @@ function jsonOut(obj) {
       document.getElementById("tabReadCnt").textContent = readSet.size;
       document.getElementById("readProgressMini").textContent = `읽은 책 ${readSet.size} / ${BOOKS.length}`;
 
+      const logEntries = getAllLoggedEntries();
+      const todoLogCount = logEntries.filter(e => !e.logDone).length;
+      const tabLogEl = document.getElementById("tabLogTodoCnt");
+      if (tabLogEl) tabLogEl.textContent = todoLogCount > 0 ? `미작성 ${todoLogCount}` : `${logEntries.length}`;
+
       const banner = document.getElementById("guideBanner");
       const filterBtn = document.getElementById("mobileFilterBtn");
       banner.classList.toggle("hidden", bannerDismissed);
@@ -2354,13 +3123,20 @@ function jsonOut(obj) {
 
       if (currentTab === "libraries") renderLibraryGuide();
       else if (currentTab === "basket") renderBasketPage();
+      else if (currentTab === "log") renderLogPage();
       else renderCatalog();
 
       if (activeBookId) {
         updateDetailButtons(activeBookId);
+        updateDetailLogUI(activeBookId);
         const memoEl = document.getElementById("mMemo");
         if (document.activeElement !== memoEl) {
-          memoEl.value = memoMap[activeBookId] || "";
+          if (isCustomBookId(activeBookId)) {
+            const cb = customBooks.find(x => x.id === activeBookId);
+            memoEl.value = (cb && cb.memo) || "";
+          } else {
+            memoEl.value = memoMap[activeBookId] || "";
+          }
         }
       }
     }
@@ -2441,14 +3217,17 @@ function jsonOut(obj) {
         const res = await callDriveApi({ action: "ping" }, targetUrl);
         if (res && res.ok) {
           cloudState = "connected";
+          kakaoEnabled = Boolean(res.kakaoEnabled);
           updateCloudStatusUI();
           setSyncStatus(activeLibrary ? "saved" : "guest");
+          if (currentTab === "log") renderLogPage();
           return true;
         }
         throw new Error((res && res.error) || "INVALID_RESPONSE");
       } catch (err) {
         console.error("Google Drive ping failed:", err);
         cloudState = "offline";
+        kakaoEnabled = false;
         cloudFailReason = "🟠 구글 드라이브 연결 실패 — 웹 앱 배포 시 액세스 권한을 '모든 사용자'로 설정했는지 확인해 주세요.";
         updateCloudStatusUI();
         setSyncStatus(activeLibrary ? "offline" : "guest");
@@ -2752,6 +3531,8 @@ function jsonOut(obj) {
             basketIds: migrate ? [...basketSet] : [],
             favLibs: migrate ? [...favLibSet] : [],
             notes: migrate ? { ...memoMap } : {},
+            readingLogs: migrate ? { ...readingLogs } : {},
+            customBooks: migrate ? [...customBooks] : [],
             hideGuide: migrate ? bannerDismissed : false,
             createdAt: Date.now(),
             updatedAt: Date.now()
@@ -2846,6 +3627,8 @@ function jsonOut(obj) {
       basketSet = new Set();
       favLibSet = new Set();
       memoMap = {};
+      readingLogs = {};
+      customBooks = [];
       saveSessionLocally();
       clearPersistentCookie("cm220_sess");
       safeSessionSet(LS_KEYS.SESSION, null);
@@ -3045,7 +3828,9 @@ function jsonOut(obj) {
     }
 
     function searchIntegrated(type) {
-      const book = BOOKS.find(b => b.id === activeBookId);
+      const book = isCustomBookId(activeBookId)
+        ? customBooks.find(b => b.id === activeBookId)
+        : BOOKS.find(b => b.id === activeBookId);
       if (!book) return;
       copyText(book.title);
       const q = encodeURIComponent(book.title);
@@ -3269,6 +4054,14 @@ function jsonOut(obj) {
         const isRead = readSet.has(b.id);
         const isBasket = basketSet.has(b.id);
         const hasMemo = Boolean(memoMap[b.id] && memoMap[b.id].trim());
+        const logInfo = readingLogs[b.id] || {};
+        const logStatusHtml = isRead ? `
+          <div class="badge-row" style="margin-top:5px;">
+            <span class="tag ${logInfo.logDone ? "tag-log-done" : "tag-log-todo"}">${logInfo.logDone ? "📓 기록장 ✓" : "⏳ 기록장 미작성"}</span>
+            ${logInfo.reportDone ? `<span class="tag tag-rep-done">📝 독후감 ✓</span>` : ""}
+            ${logInfo.pages ? `<span class="tag tag-age">📄 ${logInfo.pages}쪽</span>` : ""}
+          </div>
+        ` : "";
         const probTag = b.prob === "매우 높음"
           ? `<span class="tag tag-vh">🟢 소장확률 매우 높음</span>`
           : `<span class="tag tag-hi">🟡 소장확률 높음</span>`;
@@ -3296,6 +4089,7 @@ function jsonOut(obj) {
               <h3 class="card-title serif">${b.title}</h3>
               <div class="card-author">${b.author} · ${b.cat} · ${b.mode}</div>
               <div style="margin-top:6px;">${probTag}</div>
+              ${logStatusHtml}
               <p class="card-reason">${b.reason}</p>
             </div>
             <div>
@@ -3415,13 +4209,401 @@ function jsonOut(obj) {
       }).join("");
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderLogPage() {
+      const wrap = document.getElementById("logPageContent");
+      const allEntries = getAllLoggedEntries();
+      const totalRead = allEntries.length;
+      const todoLog = allEntries.filter(e => !e.logDone).length;
+      const doneLog = allEntries.filter(e => e.logDone).length;
+      const doneRep = allEntries.filter(e => e.reportDone).length;
+      const missingPages = allEntries.filter(e => !e.pages).length;
+
+      const filtered = allEntries.filter(e => {
+        if (logFilter === "todo_log") return !e.logDone;
+        if (logFilter === "todo_report") return !e.reportDone;
+        if (logFilter === "done_log") return e.logDone;
+        if (logFilter === "done_report") return e.reportDone;
+        return true;
+      });
+
+      wrap.innerHTML = `
+        <div class="panel-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div>
+              <h2 class="serif" style="font-size:18px;color:var(--forest);">📓 독서기록장 · 독후감 정리표</h2>
+              <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">
+                읽은 책의 <strong>제목 · 작가 · 페이지 수</strong>를 한눈에 보고, 책 제목을 누르면 <strong>내러션 질문 가이드</strong>를 보며 독후감을 쓸 수 있어요.
+              </p>
+            </div>
+            <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${missingPages > 0 ? `<button id="batchPagesBtn" type="button" class="btn-secondary" style="font-size:12px;padding:7px 11px;background:var(--songpa-bg);color:var(--songpa-tx);border-color:var(--songpa-bd);" onclick="autoFillMissingLogPages()">🌐 빈 쪽수 자동채우기 (${missingPages})</button>` : ""}
+              <button class="btn-primary" style="font-size:12px;padding:7px 11px;" onclick="copyReadingLogText()">📋 기록장 표 복사</button>
+              <button class="btn-secondary" style="font-size:12px;padding:7px 11px;" onclick="window.print()">🖨️ 인쇄</button>
+            </div>
+          </div>
+
+          <div class="log-stat-grid">
+            <div class="log-stat-card">
+              <div style="font-size:11px;color:var(--muted);font-weight:600;">총 읽은 책</div>
+              <div style="font-size:19px;font-weight:800;color:var(--ink);">${totalRead}<span style="font-size:12px;font-weight:600;">권</span></div>
+            </div>
+            <div class="log-stat-card ${todoLog > 0 ? "warn" : ""}">
+              <div style="font-size:11px;color:${todoLog > 0 ? "#A64B00" : "var(--muted)"};font-weight:700;">⏳ 기록장 미작성</div>
+              <div style="font-size:19px;font-weight:800;color:${todoLog > 0 ? "#A64B00" : "var(--forest)"};">${todoLog}<span style="font-size:12px;font-weight:600;">권</span></div>
+            </div>
+            <div class="log-stat-card">
+              <div style="font-size:11px;color:var(--forest);font-weight:700;">📓 기록장 완료</div>
+              <div style="font-size:19px;font-weight:800;color:var(--forest);">${doneLog}<span style="font-size:12px;font-weight:600;">권</span></div>
+            </div>
+            <div class="log-stat-card">
+              <div style="font-size:11px;color:var(--gangnam-tx);font-weight:700;">📝 독후감 완료</div>
+              <div style="font-size:19px;font-weight:800;color:var(--gangnam-tx);">${doneRep}<span style="font-size:12px;font-weight:600;">권</span></div>
+            </div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="pill-wrap no-print">
+            <button class="dist-pill ${logFilter === "all" ? "act-all" : ""}" onclick="setLogFilter('all')">전체 (${totalRead})</button>
+            <button class="dist-pill ${logFilter === "todo_log" ? "act-seocho" : ""}" onclick="setLogFilter('todo_log')">⏳ 기록장 미작성만 (${todoLog})</button>
+            <button class="dist-pill ${logFilter === "todo_report" ? "act-gangnam" : ""}" onclick="setLogFilter('todo_report')">✍️ 독후감 미작성 (${totalRead - doneRep})</button>
+            <button class="dist-pill ${logFilter === "done_log" ? "act-songpa" : ""}" onclick="setLogFilter('done_log')">📓 기록장 완료 (${doneLog})</button>
+            <button class="dist-pill ${logFilter === "done_report" ? "act-fav" : ""}" onclick="setLogFilter('done_report')">📝 독후감 완료 (${doneRep})</button>
+          </div>
+        </div>
+
+        <!-- Add Custom Book (Web Search Auto-Fill + Manual Entry) -->
+        <details class="panel-box no-print" style="background:var(--bg);" open>
+          <summary style="font-size:13.5px;font-weight:700;color:var(--forest);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;">
+            <span>➕ 220선 외에 읽은 책 추가 (인터넷 도서 검색 · 내러션 질문 자동생성)</span>
+            <span style="font-size:11.5px;color:var(--muted);">접기/펼치기 ▾</span>
+          </summary>
+
+          <!-- Web Book Search Box -->
+          <div style="margin-top:11px;padding:10px;border-radius:10px;background:var(--surface);border:1px solid var(--songpa-bd);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--forest);">🌐 도서 검색으로 제목 · 작가 · 쪽수 자동 찾기</span>
+              <span class="tag ${kakaoEnabled ? "tag-vh" : "tag-age"}" style="font-size:10px;">
+                ${kakaoEnabled ? "💛 카카오 책 검색 + 글로벌 활성" : "🌐 글로벌 검색 (Apps Script에 카카오 키 입력 시 국내도서 지원)"}
+              </span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <input id="webBookSearchInput" class="log-input" type="text" placeholder="책 제목이나 작가만 입력하세요 (예: 긴긴밤, 마틸다, 강아지똥)" onkeydown="if(event.key==='Enter'){event.preventDefault();searchWebBooksForAdd();}" />
+              <button id="webBookSearchBtn" type="button" class="btn-primary" style="height:38px;padding:0 13px;white-space:nowrap;" onclick="searchWebBooksForAdd()">🔍 검색</button>
+            </div>
+            <div id="webBookResults" class="ws-results hidden"></div>
+          </div>
+
+          <form onsubmit="event.preventDefault(); addCustomLogBook();" style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+            <div class="log-grid-2">
+              <input id="cbTitle" class="log-input" type="text" placeholder="책 제목 (필수)" required />
+              <input id="cbAuthor" class="log-input" type="text" placeholder="작가 (예: 권정생)" required />
+            </div>
+            <div class="log-grid-2">
+              <input id="cbPages" class="log-input" type="number" inputmode="numeric" min="1" max="9999" placeholder="페이지 수 (쪽)" />
+              <input id="cbDate" class="log-input" type="date" value="${getTodayDateStr()}" />
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <label for="cbNarration" style="font-size:11.5px;font-weight:700;color:#8A5A00;">💬 내러션(독후감) 질문 가이드 (비워두면 자동 생성)</label>
+                <button type="button" onclick="previewCustomNarration()" style="font-size:11px;font-weight:700;color:var(--forest);text-decoration:underline;">✨ 질문 자동생성/바꾸기</button>
+              </div>
+              <input id="cbNarration" class="log-input" type="text" placeholder="아이가 독후감을 쓸 때 도움이 될 내러션 질문이 자동으로 만들어집니다." />
+            </div>
+            <div class="log-grid-2">
+              <select id="cbLang" class="log-input">
+                <option value="ko">한국어 책</option>
+                <option value="en">영어 책</option>
+              </select>
+              <button type="submit" class="btn-primary" style="height:38px;padding:0 12px;">+ 기록장에 추가</button>
+            </div>
+          </form>
+        </details>
+
+        <!-- Reading Log Table -->
+        <div class="panel-box">
+          ${filtered.length === 0 ? `
+            <div style="text-align:center;padding:30px 12px;">
+              <div style="font-size:32px;margin-bottom:8px;">📓</div>
+              <p style="font-weight:700;margin-bottom:4px;">표시할 독서 기록이 없습니다</p>
+              <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">도서 목록에서 <strong>○ 읽음 체크</strong>를 누르거나 위에서 인터넷 도서 검색으로 책을 추가해 보세요.</p>
+              <button class="btn-primary no-print" onclick="switchTab('all')">도서 목록 보기</button>
+            </div>
+          ` : `
+            <div class="log-table-wrap">
+              <table class="log-table">
+                <thead>
+                  <tr>
+                    <th>완독일</th>
+                    <th>제목 (클릭 시 질문 가이드)</th>
+                    <th>작가</th>
+                    <th>쪽수</th>
+                    <th>기록장</th>
+                    <th>독후감</th>
+                    <th class="no-print">관리</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${filtered.map(e => `
+                    <tr>
+                      <td style="white-space:nowrap;color:var(--muted);font-size:11.5px;">${escapeHtml(e.readDate || "-")}</td>
+                      <td style="font-weight:700;color:var(--ink);">
+                        <button onclick="openDetailModal('${e.id}')" style="text-align:left;font-weight:700;color:var(--forest);text-decoration:underline;">${escapeHtml(e.title)}</button>
+                        ${e.isCustom ? `<span class="tag tag-age" style="font-size:9.5px;margin-left:3px;">직접추가</span>` : ""}
+                      </td>
+                      <td style="color:var(--muted);">${escapeHtml(e.author)}</td>
+                      <td style="white-space:nowrap;">
+                        <input
+                          type="number"
+                          inputmode="numeric"
+                          min="1"
+                          max="9999"
+                          value="${escapeHtml(e.pages)}"
+                          placeholder="쪽수"
+                          onchange="updateLogPages('${e.id}', ${e.isCustom}, this.value)"
+                          class="log-input no-print"
+                          style="width:68px;height:30px;padding:0 6px;font-size:12px;"
+                        />
+                        <span class="hidden print-pages">${e.pages ? escapeHtml(e.pages) + "쪽" : "-"}</span>
+                      </td>
+                      <td style="white-space:nowrap;">
+                        <button
+                          type="button"
+                          onclick="toggleEntryLogDone('${e.id}', ${e.isCustom})"
+                          class="tag ${e.logDone ? "tag-log-done" : "tag-log-todo"}"
+                          style="padding:4px 8px;cursor:pointer;"
+                        >${e.logDone ? "✓ 완료" : "☐ 미작성"}</button>
+                      </td>
+                      <td style="white-space:nowrap;">
+                        <button
+                          type="button"
+                          onclick="toggleEntryReportDone('${e.id}', ${e.isCustom})"
+                          class="tag ${e.reportDone ? "tag-rep-done" : "tag-age"}"
+                          style="padding:4px 8px;cursor:pointer;"
+                        >${e.reportDone ? "✓ 완료" : "☐ 미작성"}</button>
+                      </td>
+                      <td class="no-print" style="white-space:nowrap;">
+                        <button type="button" onclick="openDetailModal('${e.id}')" style="color:var(--forest);font-size:11.5px;font-weight:700;padding:3px 5px;">💬질문</button>
+                        ${e.isCustom ? `<button type="button" onclick="deleteCustomLogBook('${e.id}')" style="color:#B91C1C;font-size:11.5px;font-weight:700;padding:3px 5px;">삭제</button>` : ""}
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
     // =========================================================================
     // 7. USER ACTIONS, DETAIL MODAL & MANUAL BACKUP
     // =========================================================================
     function toggleRead(id) {
-      if (readSet.has(id)) { readSet.delete(id); showToast("읽은 책 체크를 해제했습니다."); }
-      else { readSet.add(id); showToast("읽은 책으로 클라우드에 저장했습니다! 🌿"); }
+      if (readSet.has(id)) {
+        readSet.delete(id);
+        showToast("읽은 책 체크를 해제했습니다.");
+      } else {
+        readSet.add(id);
+        if (!readingLogs[id]) readingLogs[id] = { pages: "", readDate: getTodayDateStr(), logDone: false, reportDone: false };
+        else if (!readingLogs[id].readDate) readingLogs[id].readDate = getTodayDateStr();
+        showToast("읽은 책으로 저장했습니다! 🌿 (독서기록장 탭에서 쪽수·완료 여부를 관리할 수 있어요)");
+      }
       persistState(true);
+    }
+
+    function ensureReadingLog(id) {
+      if (!readingLogs[id]) {
+        readingLogs[id] = { pages: "", readDate: getTodayDateStr(), logDone: false, reportDone: false };
+      }
+      return readingLogs[id];
+    }
+
+    function updateDetailLogUI(id) {
+      const isCustom = isCustomBookId(id);
+      const log = isCustom ? (customBooks.find(x => x.id === id) || {}) : (readingLogs[id] || {});
+      const pEl = document.getElementById("mPages");
+      const dEl = document.getElementById("mReadDate");
+      const lBtn = document.getElementById("mLogDoneBtn");
+      const rBtn = document.getElementById("mReportDoneBtn");
+      if (!pEl || !dEl || !lBtn || !rBtn) return;
+
+      if (document.activeElement !== pEl) pEl.value = log.pages || "";
+      if (document.activeElement !== dEl) dEl.value = log.readDate || "";
+
+      lBtn.classList.toggle("on-log", Boolean(log.logDone));
+      lBtn.textContent = log.logDone ? "✓ 독서기록장 완료" : "☐ 독서기록장 미작성";
+
+      rBtn.classList.toggle("on-rep", Boolean(log.reportDone));
+      rBtn.textContent = log.reportDone ? "✓ 독후감 완료" : "☐ 독후감 미작성";
+    }
+
+    function onLogMetaInput() {
+      if (!activeBookId) return;
+      const isCustom = isCustomBookId(activeBookId);
+      const pagesVal = document.getElementById("mPages").value.trim();
+      const dateVal = document.getElementById("mReadDate").value;
+
+      if (isCustom) {
+        const cb = customBooks.find(x => x.id === activeBookId);
+        if (!cb) return;
+        cb.pages = pagesVal;
+        cb.readDate = dateVal;
+      } else {
+        const log = ensureReadingLog(activeBookId);
+        log.pages = pagesVal;
+        log.readDate = dateVal;
+        if (!readSet.has(activeBookId) && (log.pages || log.readDate)) {
+          readSet.add(activeBookId);
+        }
+      }
+      const msg = document.getElementById("logSavedMsg");
+      if (msg) msg.textContent = "저장중...";
+      persistState(false).then(() => {
+        if (msg) msg.textContent = "저장됨 ✓";
+      });
+    }
+
+    function toggleDetailLogDone() {
+      if (!activeBookId) return;
+      toggleEntryLogDone(activeBookId, isCustomBookId(activeBookId));
+    }
+
+    function toggleDetailReportDone() {
+      if (!activeBookId) return;
+      toggleEntryReportDone(activeBookId, isCustomBookId(activeBookId));
+    }
+
+    function toggleEntryLogDone(id, isCustom) {
+      if (isCustom) {
+        const item = customBooks.find(x => x.id === id);
+        if (!item) return;
+        item.logDone = !item.logDone;
+        showToast(item.logDone ? "📓 독서기록장 작성 완료!" : "독서기록장 완료 표시를 해제했습니다.");
+      } else {
+        const log = ensureReadingLog(id);
+        log.logDone = !log.logDone;
+        if (log.logDone && !readSet.has(id)) readSet.add(id);
+        showToast(log.logDone ? "📓 독서기록장 작성 완료!" : "독서기록장 완료 표시를 해제했습니다.");
+      }
+      persistState(true);
+    }
+
+    function toggleEntryReportDone(id, isCustom) {
+      if (isCustom) {
+        const item = customBooks.find(x => x.id === id);
+        if (!item) return;
+        item.reportDone = !item.reportDone;
+        showToast(item.reportDone ? "📝 독후감 작성 완료!" : "독후감 완료 표시를 해제했습니다.");
+      } else {
+        const log = ensureReadingLog(id);
+        log.reportDone = !log.reportDone;
+        if (log.reportDone && !readSet.has(id)) readSet.add(id);
+        showToast(log.reportDone ? "📝 독후감 작성 완료!" : "독후감 완료 표시를 해제했습니다.");
+      }
+      persistState(true);
+    }
+
+    function updateLogPages(id, isCustom, val) {
+      const clean = String(val || "").trim();
+      if (isCustom) {
+        const item = customBooks.find(x => x.id === id);
+        if (!item) return;
+        item.pages = clean;
+      } else {
+        const log = ensureReadingLog(id);
+        log.pages = clean;
+      }
+      persistState(true);
+      showToast(clean ? `📄 페이지 수(${clean}쪽)가 저장되었습니다.` : "페이지 수를 비웠습니다.");
+    }
+
+    function setLogFilter(filter) {
+      logFilter = filter;
+      renderLogPage();
+    }
+
+    function addCustomLogBook() {
+      const title = document.getElementById("cbTitle").value.trim();
+      const author = document.getElementById("cbAuthor").value.trim();
+      const pages = document.getElementById("cbPages").value.trim();
+      const readDate = document.getElementById("cbDate").value || getTodayDateStr();
+      const lang = document.getElementById("cbLang").value || "ko";
+      const customNarr = document.getElementById("cbNarration") ? document.getElementById("cbNarration").value.trim() : "";
+      if (!title || !author) {
+        showToast("책 제목과 작가를 입력해 주세요.");
+        return;
+      }
+      const matchedMeta = (selectedWebBookMeta && selectedWebBookMeta.title === title) ? selectedWebBookMeta : null;
+      const narration = customNarr || generateNarrationGuide(
+        title,
+        author,
+        matchedMeta ? matchedMeta.categories : [],
+        matchedMeta ? matchedMeta.description : "",
+        0
+      );
+      customBooks.unshift({
+        id: "C" + Date.now().toString(36),
+        title,
+        author,
+        lang,
+        pages,
+        readDate,
+        logDone: false,
+        reportDone: false,
+        memo: "",
+        narration,
+        narrationIdx: 0,
+        categories: matchedMeta ? matchedMeta.categories : [],
+        reason: (matchedMeta && matchedMeta.description) || "직접 추가한 우리 아이 독서기록장 도서입니다."
+      });
+      selectedWebBookMeta = null;
+      persistState(true);
+      showToast(`📓 '${title}'이(가) 내러션 질문과 함께 독서기록장에 추가되었습니다!`);
+    }
+
+    function cycleCustomNarration() {
+      if (!activeBookId || !isCustomBookId(activeBookId)) return;
+      const cb = customBooks.find(x => x.id === activeBookId);
+      if (!cb) return;
+      cb.narrationIdx = ((cb.narrationIdx || 0) + 1) % 3;
+      cb.narration = generateNarrationGuide(cb.title, cb.author, cb.categories, cb.reason, cb.narrationIdx);
+      document.getElementById("mNarration").textContent = `"${cb.narration}"`;
+      persistState(false);
+    }
+
+    function deleteCustomLogBook(id) {
+      customBooks = customBooks.filter(x => x.id !== id);
+      if (activeBookId === id) closeDetailModal();
+      persistState(true);
+      showToast("직접 추가한 책을 목록에서 삭제했습니다.");
+    }
+
+    function copyReadingLogText() {
+      const entries = getAllLoggedEntries();
+      if (entries.length === 0) {
+        showToast("복사할 독서 기록이 없습니다.");
+        return;
+      }
+      const label = activeLibrary ? `${activeLibrary.nickname} ` : "";
+      let txt = `[${label}독서기록장 정리표 - 총 ${entries.length}권]\n`;
+      txt += `번호 | 완독일 | 제목 | 작가 | 페이지 수 | 기록장 | 독후감\n`;
+      txt += `--------------------------------------------------\n`;
+      entries.forEach((e, idx) => {
+        const pStr = e.pages ? `${e.pages}쪽` : "쪽수 미입력";
+        const lStr = e.logDone ? "완료" : "미작성";
+        const rStr = e.reportDone ? "완료" : "미작성";
+        txt += `${idx + 1}. [${e.readDate || "-"}] ${e.title} | ${e.author} | ${pStr} | 기록장:${lStr} | 독후감:${rStr}\n`;
+      });
+      copyText(txt);
+      showToast("📋 독서기록장 정리표(제목·작가·쪽수)가 복사되었습니다!");
     }
 
     function toggleBasket(id) {
@@ -3455,43 +4637,86 @@ function jsonOut(obj) {
     }
 
     function openDetailModal(id) {
-      const b = BOOKS.find(x => x.id === id);
+      const isCustom = isCustomBookId(id);
+      const b = isCustom ? customBooks.find(x => x.id === id) : BOOKS.find(x => x.id === id);
       if (!b) return;
       activeBookId = id;
 
-      document.getElementById("mBadges").innerHTML = `
-        <span class="tag" style="background:rgba(255,255,255,0.2);color:#FFF;">${b.id}</span>
-        ${b.ar !== null ? `<span class="tag" style="background:#FFF;color:var(--forest);">AR ${b.ar.toFixed(1)}</span>` : ""}
-        <span class="tag" style="background:var(--gold);color:#FFF;">${b.age}</span>
-        <span class="tag" style="background:rgba(255,255,255,0.2);color:#FFF;">${b.cat} · ${b.mode}</span>
-      `;
-      document.getElementById("mTitle").textContent = b.title;
-      document.getElementById("mAuthor").textContent = `${b.author} · 출처: ${b.src}`;
-      document.getElementById("mReason").textContent = b.reason;
-      document.getElementById("mNarration").textContent = `"${b.narration}"`;
-
-      const srcInfo = SOURCES[b.src];
+      const cycleBtn = document.getElementById("mNarrationCycleBtn");
       const srcLink = document.getElementById("mSourceLink");
-      srcLink.href = srcInfo.url;
-      srcLink.textContent = `${srcInfo.label} 바로가기 ↗`;
+      const libTitle = document.getElementById("mLibSectionTitle");
+      const libBtns = document.getElementById("mLibBtns");
 
-      const safeTitle = b.title.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-      document.getElementById("mLibBtns").innerHTML = b.libs.map(lid => {
-        const lib = LIBRARIES[lid];
-        return `<button class="lib-tag-btn ${lib.dist}" style="padding:6px 10px;font-size:12px;" onclick="openLibWithTitle('${lid}','${safeTitle}')">${lib.name} ↗</button>`;
-      }).join("");
+      if (isCustom) {
+        if (!b.narration) {
+          b.narration = generateNarrationGuide(b.title, b.author, b.categories, b.reason, b.narrationIdx || 0);
+        }
+        document.getElementById("mBadges").innerHTML = `
+          <span class="tag" style="background:rgba(255,255,255,0.2);color:#FFF;">직접 추가</span>
+          <span class="tag" style="background:var(--gold);color:#FFF;">${b.lang === "en" ? "영어 도서" : "한국어 도서"}</span>
+        `;
+        document.getElementById("mTitle").textContent = b.title;
+        document.getElementById("mAuthor").textContent = `${b.author} · 독서기록장 추가 도서`;
+        document.getElementById("mReason").textContent = b.reason || "우리 아이가 읽고 독서기록장에 직접 추가한 책입니다.";
+        document.getElementById("mNarration").textContent = `"${b.narration}"`;
+        if (cycleBtn) cycleBtn.classList.remove("hidden");
+        if (srcLink) srcLink.classList.add("hidden");
+        if (libTitle) libTitle.textContent = "🏛️ 도서관 통합 검색 (클릭 시 제목 복사 & 이동)";
+        if (libBtns) libBtns.innerHTML = "";
+        document.getElementById("mMemo").value = b.memo || "";
+      } else {
+        document.getElementById("mBadges").innerHTML = `
+          <span class="tag" style="background:rgba(255,255,255,0.2);color:#FFF;">${b.id}</span>
+          ${b.ar !== null ? `<span class="tag" style="background:#FFF;color:var(--forest);">AR ${b.ar.toFixed(1)}</span>` : ""}
+          <span class="tag" style="background:var(--gold);color:#FFF;">${b.age}</span>
+          <span class="tag" style="background:rgba(255,255,255,0.2);color:#FFF;">${b.cat} · ${b.mode}</span>
+        `;
+        document.getElementById("mTitle").textContent = b.title;
+        document.getElementById("mAuthor").textContent = `${b.author} · 출처: ${b.src}`;
+        document.getElementById("mReason").textContent = b.reason;
+        document.getElementById("mNarration").textContent = `"${b.narration}"`;
+        if (cycleBtn) cycleBtn.classList.add("hidden");
 
-      document.getElementById("mMemo").value = memoMap[id] || "";
+        const srcInfo = SOURCES[b.src];
+        if (srcLink) {
+          srcLink.classList.remove("hidden");
+          srcLink.href = srcInfo.url;
+          srcLink.textContent = `${srcInfo.label} 바로가기 ↗`;
+        }
+        if (libTitle) libTitle.textContent = "🏛️ 소장 유력 도서관 (클릭 시 제목 복사 & 이동)";
+
+        const safeTitle = b.title.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        if (libBtns) {
+          libBtns.innerHTML = b.libs.map(lid => {
+            const lib = LIBRARIES[lid];
+            return `<button class="lib-tag-btn ${lib.dist}" style="padding:6px 10px;font-size:12px;" onclick="openLibWithTitle('${lid}','${safeTitle}')">${lib.name} ↗</button>`;
+          }).join("");
+        }
+        document.getElementById("mMemo").value = memoMap[id] || "";
+      }
+
       document.getElementById("memoSavedMsg").textContent = "클라우드 자동 저장";
+      document.getElementById("logSavedMsg").textContent = "자동 저장";
       updateDetailButtons(id);
+      updateDetailLogUI(id);
 
       lockPageScroll();
       document.getElementById("detailModal").classList.add("open");
+
+      // Automatically look up page count from web book search if not filled yet
+      autoFillDetailPagesIfEmpty(b, isCustom);
     }
 
     function updateDetailButtons(id) {
       const rBtn = document.getElementById("mReadBtn");
       const bBtn = document.getElementById("mBasketBtn");
+      if (isCustomBookId(id)) {
+        rBtn.textContent = "✓ 읽은 책 (기록장 등록됨)";
+        rBtn.onclick = () => closeDetailModal();
+        bBtn.textContent = "🗑️ 추가한 책 삭제";
+        bBtn.onclick = () => deleteCustomLogBook(id);
+        return;
+      }
       const isRead = readSet.has(id);
       const isBasket = basketSet.has(id);
       rBtn.textContent = isRead ? "✓ 읽은 책 완료" : "○ 읽은 책 체크";
@@ -3502,7 +4727,13 @@ function jsonOut(obj) {
 
     function onMemoInput() {
       if (!activeBookId) return;
-      memoMap[activeBookId] = document.getElementById("mMemo").value;
+      const val = document.getElementById("mMemo").value;
+      if (isCustomBookId(activeBookId)) {
+        const cb = customBooks.find(x => x.id === activeBookId);
+        if (cb) cb.memo = val;
+      } else {
+        memoMap[activeBookId] = val;
+      }
       document.getElementById("memoSavedMsg").textContent = "저장중...";
       persistState(false);
     }
@@ -3539,6 +4770,8 @@ function jsonOut(obj) {
         basket: [...basketSet],
         favLibraries: [...favLibSet],
         notes: memoMap,
+        readingLogs: readingLogs,
+        customBooks: customBooks,
         bannerDismissed: bannerDismissed
       };
       const jsonStr = JSON.stringify(data, null, 2);
@@ -3580,10 +4813,12 @@ function jsonOut(obj) {
       document.getElementById("mobileFilterBtn").classList.toggle("hidden", !isCatalog);
       document.getElementById("workspace").classList.toggle("has-sidebar", isCatalog);
       document.getElementById("basketSection").classList.toggle("hidden", tab !== "basket");
+      document.getElementById("logSection").classList.toggle("hidden", tab !== "log");
       document.getElementById("librariesSection").classList.toggle("hidden", tab !== "libraries");
 
       if (tab === "libraries") renderLibraryGuide();
       else if (tab === "basket") renderBasketPage();
+      else if (tab === "log") renderLogPage();
       else renderCatalog();
     }
 
@@ -3609,6 +4844,11 @@ function jsonOut(obj) {
       onFilterChange, onSortChange, resetFilters, removeChip, loadMore, showAll,
       openLibWithTitle, searchIntegrated, toggleRead, toggleBasket, toggleFavLib,
       filterByGuideLib, openDetailModal, closeDetailModal, onMemoInput,
+      onLogMetaInput, toggleDetailLogDone, toggleDetailReportDone,
+      toggleEntryLogDone, toggleEntryReportDone, updateLogPages,
+      setLogFilter, addCustomLogBook, deleteCustomLogBook, copyReadingLogText,
+      searchWebBooksForAdd, selectWebBook, previewCustomNarration,
+      manualFetchDetailPages, autoFillMissingLogPages, cycleCustomNarration,
       clearBasket, copyBasketText, dismissBanner, reopenBanner,
       exportBackupJson, importBackupJson,
       openAuthModal, closeAuthModal, switchAuthTab, handleAuthSubmit,
@@ -3642,7 +4882,7 @@ function jsonOut(obj) {
       query = e.target.value.trim().toLowerCase();
       clearSearchBtn.classList.toggle("hidden", query.length === 0);
       visibleLimit = 30;
-      if (currentTab === "libraries" || currentTab === "basket") switchTab("all");
+      if (currentTab === "libraries" || currentTab === "basket" || currentTab === "log") switchTab("all");
       else renderCatalog();
     });
     clearSearchBtn.addEventListener("click", () => {
