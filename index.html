@@ -9,33 +9,47 @@
   <title>샬롯 메이슨 살아있는 책 & SICA GS1~3 서재 | 송파·강남·서초 도서관</title>
   <style>
     :root {
-      --bg: #FAF8F4;
+      /* Kyobo Bookstore Signature Palette */
+      --bg: #FFFFFF;
       --surface: #FFFFFF;
-      --parchment: #F2EDE2;
-      --ink: #22201C;
-      --muted: #696259;
-      --border: #E5DEC9;
-      --forest: #2D5A3D;
-      --forest-dark: #1E3F2A;
-      --gold: #B8860B;
-      --gold-soft: #FDF6E3;
-      --songpa-bg: #E7F5EE;
-      --songpa-tx: #145A3E;
-      --songpa-bd: #B6E0CA;
-      --gangnam-bg: #EAF0FB;
-      --gangnam-tx: #243C82;
-      --gangnam-bd: #C2D2F5;
-      --seocho-bg: #FEF1E6;
-      --seocho-tx: #9A550E;
-      --seocho-bd: #F6CFAF;
-      --ar-g-bg: #E6F6EC; --ar-g-tx: #15623A;
-      --ar-b-bg: #E8F1FD; --ar-b-tx: #1D4E89;
-      --ar-p-bg: #F3EBFC; --ar-p-tx: #5E2B97;
-      --ar-o-bg: #FEF0E3; --ar-o-tx: #A44A0A;
-      --radius: 14px;
-      --radius-sm: 9px;
-      --shadow: 0 2px 10px rgba(34, 32, 28, 0.06);
-      --shadow-lg: 0 12px 32px rgba(20, 28, 22, 0.18);
+      --parchment: #F7F7F7;
+      --ink: #000000;
+      --body: #222222;
+      --muted: #595959;
+      --sub: #767676;
+      --border: #EAEAEA;
+      --border-strong: #D5D5D5;
+
+      /* Kyobo Primary Navy/Indigo & Signature Green */
+      --forest: #5055B1;
+      --forest-dark: #3C4091;
+      --kyobo-green: #4DAC27;
+      --kyobo-green-dark: #3C9A17;
+      --kyobo-green-soft: #EEF8EA;
+      --gold: #4DAC27;
+      --gold-soft: #F4F5FA;
+
+      /* District Colors (Clean Modern Bookstore Tints) */
+      --songpa-bg: #EEF8EA;
+      --songpa-tx: #2A7510;
+      --songpa-bd: #C4E6B7;
+      --gangnam-bg: #EEF0FA;
+      --gangnam-tx: #3D4299;
+      --gangnam-bd: #C7CBEF;
+      --seocho-bg: #FFF3E8;
+      --seocho-tx: #B25208;
+      --seocho-bd: #F7D3B5;
+
+      /* AR Level Badges */
+      --ar-g-bg: #EEF8EA; --ar-g-tx: #2A7510;
+      --ar-b-bg: #EEF0FA; --ar-b-tx: #3D4299;
+      --ar-p-bg: #F5EFFC; --ar-p-tx: #662D91;
+      --ar-o-bg: #FFF2E6; --ar-o-tx: #B25208;
+
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -47,10 +61,11 @@
     }
 
     body {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--body);
       line-height: 1.5;
+      letter-spacing: -0.015em;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
       display: flex;
@@ -64,33 +79,41 @@
       .search-input, .f-select, .sort-select, .memo-area, .auth-input, .log-input, .basket-lib-select {
         font-size: 16px !important;
       }
-      .search-input { height: 38px; padding-left: 32px; }
+      .search-input { height: 40px; padding: 0 26px 0 32px; }
+      .search-input::placeholder { color: transparent; }
+      .search-icon { left: 11px; }
       .f-select { height: 40px; }
       .sort-select, .hide-read-btn { height: 34px; }
     }
 
-    .serif { font-family: "Noto Serif KR", Georgia, "Times New Roman", serif; }
+    /* Kyobo uses crisp modern sans-serif for all display titles */
+    .serif {
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, sans-serif;
+      letter-spacing: -0.025em;
+    }
     button, select, input, textarea { font-family: inherit; }
     button { cursor: pointer; border: none; background: none; }
     a { color: inherit; text-decoration: none; }
 
     .container {
       width: 100%;
-      max-width: 1280px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 0 12px;
+      padding: 0 14px;
     }
 
     .hidden { display: none !important; }
 
-    /* Ultra-Slim 54px Sticky Top Bar */
+    /* =====================================================================
+       Kyobo Bookstore Sticky Top Header
+       ===================================================================== */
     .top-bar {
       position: sticky;
       top: 0;
       z-index: 60;
-      min-height: 54px;
+      min-height: 62px;
       padding-top: env(safe-area-inset-top, 0px);
-      background: var(--bg);
+      background: #FFFFFF;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -99,44 +122,50 @@
       will-change: transform;
     }
 
-    /* Google Sites full-page embed offset: keeps top bar & modals below Google Sites' 56px fixed header */
-    body.gsites-embed {
-      padding-top: 60px;
-    }
-    body.gsites-embed .top-bar {
-      top: 58px;
-    }
+    /* Google Sites full-page embed offset */
+    body.gsites-embed { padding-top: 60px; }
+    body.gsites-embed .top-bar { top: 58px; }
     @media (min-width: 1024px) {
       body.gsites-embed .filter-panel {
-        top: 124px;
-        max-height: calc(100vh - 138px);
+        top: 132px;
+        max-height: calc(100vh - 146px);
       }
     }
     @media (max-width: 1023px) {
-      body.gsites-embed .modal-backdrop {
-        padding-top: 66px;
-      }
-      body.gsites-embed .modal-box {
-        max-height: calc(100dvh - 78px);
-      }
+      body.gsites-embed .modal-backdrop { padding-top: 66px; }
+      body.gsites-embed .modal-box { max-height: calc(100dvh - 78px); }
     }
 
     .top-bar-inner {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
       width: 100%;
     }
 
     .brand-mini {
       display: none;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       font-weight: 800;
-      font-size: 15px;
-      color: var(--forest);
+      font-size: 17px;
+      color: var(--ink);
       white-space: nowrap;
-      margin-right: 4px;
+      margin-right: 8px;
+      letter-spacing: -0.03em;
+    }
+    .kyobo-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px 0 7px 0;
+      background: linear-gradient(135deg, var(--kyobo-green) 0%, #378F15 100%);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
     }
 
     @media (min-width: 1024px) {
@@ -144,51 +173,111 @@
       .mobile-only { display: none !important; }
     }
 
+    /* Kyobo Signature Green-Bordered Pill Search Bar */
     .search-wrap {
       position: relative;
       flex: 1;
+      max-width: 560px;
       min-width: 0;
     }
 
     .search-input {
       width: 100%;
-      height: 36px;
-      padding: 0 26px 0 30px;
+      height: 42px;
+      padding: 0 32px 0 38px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 13px;
+      border: 1.5px solid var(--kyobo-green);
+      background: #FFFFFF;
+      font-size: 13.5px;
       color: var(--ink);
       outline: none;
+      transition: box-shadow 0.15s, border-color 0.15s;
     }
+    .search-input::placeholder { color: #8A8A8A; }
     .search-input:focus {
       border-color: var(--forest);
-      box-shadow: 0 0 0 2px rgba(45, 90, 61, 0.14);
+      box-shadow: 0 0 0 3px rgba(80, 85, 177, 0.12);
     }
 
     .search-icon {
       position: absolute;
-      left: 10px;
+      left: 14px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 12.5px;
-      color: var(--muted);
+      font-size: 14px;
+      color: var(--kyobo-green-dark);
       pointer-events: none;
     }
 
     .search-clear {
       position: absolute;
-      right: 6px;
+      right: 9px;
       top: 50%;
       transform: translateY(-50%);
       font-size: 11px;
-      color: var(--muted);
-      padding: 4px 5px;
+      color: var(--sub);
+      padding: 4px 6px;
+    }
+
+    .top-bar-utils {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      flex-shrink: 0;
     }
 
     .tb-btn {
-      height: 36px;
-      padding: 0 10px;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .tb-filter {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+    .tb-filter:hover { background: var(--forest-dark); }
+
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(80, 85, 177, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(80, 85, 177, 0); }
+    }
+    .tb-filter.pulse-hint { animation: gentlePulse 2s infinite; }
+
+    .tb-basket {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .tb-basket:hover { border-color: var(--forest); color: var(--forest); }
+
+    .tb-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--parchment);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .tb-icon:hover { background: var(--forest); color: #FFF; border-color: var(--forest); }
+
+    .tb-auth {
+      height: 38px;
+      padding: 0 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -197,72 +286,22 @@
       gap: 4px;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: background 0.15s, transform 0.15s;
-    }
-
-    .tb-filter {
-      background: var(--forest);
-      color: #FAF8F4;
-    }
-    .tb-filter:hover { background: var(--forest-dark); }
-
-    @keyframes gentlePulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(45, 90, 61, 0.45); }
-      50% { box-shadow: 0 0 0 6px rgba(45, 90, 61, 0); }
-    }
-    .tb-filter.pulse-hint {
-      animation: gentlePulse 2s infinite;
-    }
-
-    .tb-basket {
-      background: var(--parchment);
-      color: var(--ink);
-      border: 1px solid var(--border);
-    }
-    .tb-basket:hover { border-color: var(--gold); }
-
-    .tb-icon {
-      width: 32px;
-      height: 32px;
-      padding: 0;
-      justify-content: center;
-      border-radius: 999px;
-      background: var(--parchment);
+      background: #FFFFFF;
       color: var(--forest);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    .tb-icon:hover { background: var(--forest); color: #FFF; }
-
-    .tb-auth {
-      height: 36px;
-      padding: 0 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      background: var(--gold-soft);
-      color: #7D5200;
-      border: 1px solid #E5C97B;
+      border: 1px solid var(--forest);
       transition: all 0.15s;
-      max-width: 118px;
+      max-width: 124px;
     }
-    .tb-auth:hover { background: #F8EAC2; }
+    .tb-auth:hover { background: var(--gold-soft); }
     .tb-auth.logged-in {
-      background: var(--songpa-bg);
-      color: var(--songpa-tx);
+      background: var(--kyobo-green-soft);
+      color: var(--kyobo-green-dark);
       border-color: var(--songpa-bd);
     }
     .tb-auth.saving {
       background: var(--gold-soft);
-      color: #8A5A00;
-      border-color: #E8D5A3;
+      color: var(--forest);
+      border-color: var(--gangnam-bd);
     }
     .tb-auth-label {
       overflow: hidden;
@@ -274,23 +313,23 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 17px;
-      height: 17px;
-      padding: 0 4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
       border-radius: 999px;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 700;
-      background: var(--gold);
+      background: var(--forest);
       color: #FFFFFF;
     }
 
-    /* Onboarding Banner (Non-Sticky) */
+    /* Onboarding Notice Strip (Clean Kyobo Notice Bar) */
     .guide-banner {
-      background: linear-gradient(90deg, #EDF6F0, #FDF8EB);
+      background: #F7F8FC;
       border-bottom: 1px solid var(--border);
-      padding: 8px 0;
+      padding: 9px 0;
       font-size: 12.5px;
-      color: var(--ink);
+      color: var(--body);
     }
     .guide-inner {
       display: flex;
@@ -306,7 +345,7 @@
     }
     .guide-open-btn {
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: 6px;
       background: var(--forest);
       color: #FFF;
       font-size: 11.5px;
@@ -315,64 +354,152 @@
     }
     .guide-close-btn {
       padding: 4px 6px;
-      color: var(--muted);
+      color: var(--sub);
       font-size: 13px;
       font-weight: 700;
     }
 
-    /* Non-Sticky Compact Tab Strip */
+    /* =====================================================================
+       Kyobo GNB Underline Tab Navigation + Mobile Scroll Indicator
+       ===================================================================== */
     .tab-strip-wrap {
-      background: var(--bg);
+      background: #FFFFFF;
       border-bottom: 1px solid var(--border);
-      padding: 8px 0;
+      padding: 0;
+    }
+    .tab-strip-outer {
+      position: relative;
+      display: flex;
+      align-items: center;
     }
     .tab-strip {
       display: flex;
       flex-wrap: nowrap;
       overflow-x: auto;
-      gap: 6px;
+      gap: 4px;
+      width: 100%;
+      padding-right: 10px;
       scrollbar-width: none;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
     }
     .tab-strip::-webkit-scrollbar { display: none; }
 
     .tab-btn {
-      height: 33px;
-      padding: 0 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
+      position: relative;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 0;
+      font-size: 14px;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
-      background: var(--parchment);
-      color: var(--ink);
-      border: 1px solid transparent;
-      transition: all 0.15s;
+      background: transparent;
+      color: var(--muted);
+      border-bottom: 2.5px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
     }
-    .tab-btn:hover { border-color: var(--forest); color: var(--forest); }
-    .tab-btn.active { background: var(--forest); color: #FAF8F4; }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      background: transparent;
+      color: var(--ink);
+      font-weight: 800;
+      border-bottom-color: var(--ink);
+    }
+    .tab-btn span {
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-left: 2px;
+    }
+    .tab-btn.active span { color: var(--kyobo-green-dark); }
 
-    /* Main Workspace */
+    @media (max-width: 639px) {
+      .tab-strip { gap: 2px; }
+      .tab-btn {
+        height: 44px;
+        padding: 0 10px;
+        font-size: 13px;
+      }
+      .tab-btn span { font-size: 11.5px; }
+    }
+
+    /* Interactive Left / Right Scroll Cues (auto-shown only when overflow exists) */
+    .tab-scroll-cue {
+      position: absolute;
+      top: 0;
+      bottom: 1px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      padding: 0;
+      transition: opacity 0.2s;
+    }
+    .tab-scroll-cue.right {
+      right: 0;
+      padding-left: 18px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.94) 40%, #FFFFFF 100%);
+    }
+    .tab-scroll-cue.left {
+      left: 0;
+      padding-right: 18px;
+      background: linear-gradient(270deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.94) 40%, #FFFFFF 100%);
+    }
+    .tab-cue-arrow {
+      display: inline-block;
+      font-size: 14px;
+      line-height: 1;
+      animation: tabArrowNudge 1.5s ease-in-out infinite;
+    }
+    @keyframes tabArrowNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(2.5px); }
+    }
+    .tab-cue-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    .tab-cue-circle.accent {
+      background: var(--gold-soft);
+      color: var(--forest);
+      border-color: var(--gangnam-bd);
+      box-shadow: 0 2px 6px rgba(80, 85, 177, 0.14);
+    }
+
+    /* =====================================================================
+       Main Workspace & Kyobo Left Sidebar
+       ===================================================================== */
     main {
       flex: 1;
-      padding: 12px 0 40px;
+      padding: 20px 0 48px;
     }
 
     .workspace { display: block; }
     @media (min-width: 1024px) {
       .workspace.has-sidebar {
         display: grid;
-        grid-template-columns: 280px minmax(0, 1fr);
-        gap: 20px;
+        grid-template-columns: 248px minmax(0, 1fr);
+        gap: 32px;
         align-items: start;
       }
     }
 
-    /* Filter Drawer (Mobile Bottom Sheet / Desktop Left Sidebar) */
+    /* Filter Drawer (Mobile Bottom Sheet / Desktop Kyobo Left Column) */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: rgba(20, 24, 20, 0.5);
+      background: rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease;
@@ -381,7 +508,7 @@
     @media (min-width: 1024px) { .drawer-backdrop { display: none !important; } }
 
     .filter-panel {
-      background: var(--surface);
+      background: #FFFFFF;
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -396,7 +523,7 @@
         z-index: 130;
         max-height: 85vh;
         border-radius: 18px 18px 0 0;
-        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
         transform: translateY(105%);
         transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
       }
@@ -406,17 +533,20 @@
     @media (min-width: 1024px) {
       .filter-panel {
         position: sticky;
-        top: 66px;
-        max-height: calc(100vh - 80px);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
+        top: 76px;
+        max-height: calc(100vh - 92px);
+        border: none;
+        border-right: 1px solid var(--border);
+        border-radius: 0;
+        padding-right: 16px;
+        box-shadow: none;
         transform: none !important;
       }
       .drawer-head, .drawer-foot { display: none !important; }
     }
 
     .drawer-head {
-      padding: 10px 16px;
+      padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -427,7 +557,7 @@
       width: 38px;
       height: 4px;
       border-radius: 999px;
-      background: #D6CCB8;
+      background: #D5D5D5;
       margin-bottom: 8px;
     }
     .drawer-head-row {
@@ -435,25 +565,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 15px;
-      color: var(--forest);
+      color: var(--ink);
     }
 
     .filter-scroll {
-      padding: 14px;
+      padding: 14px 4px 14px 0;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
       flex: 1;
+    }
+    @media (max-width: 1023px) {
+      .filter-scroll { padding: 14px 16px; }
     }
 
     .f-group-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--forest);
-      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -462,35 +597,66 @@
     .pill-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
 
     .dist-pill {
-      padding: 5px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
       font-weight: 600;
       background: var(--parchment);
-      color: var(--ink);
-      border: 1px solid var(--border);
+      color: var(--body);
+      border: 1px solid transparent;
+      transition: all 0.14s;
     }
-    .dist-pill.act-all { background: var(--forest); color: #FFF; border-color: var(--forest); }
-    .dist-pill.act-songpa { background: var(--songpa-tx); color: #FFF; border-color: var(--songpa-tx); }
-    .dist-pill.act-gangnam { background: var(--gangnam-tx); color: #FFF; border-color: var(--gangnam-tx); }
+    .dist-pill:hover { border-color: var(--border-strong); color: var(--ink); }
+    .dist-pill.act-all { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .dist-pill.act-songpa { background: var(--kyobo-green); color: #FFF; border-color: var(--kyobo-green); }
+    .dist-pill.act-gangnam { background: var(--forest); color: #FFF; border-color: var(--forest); }
     .dist-pill.act-seocho { background: var(--seocho-tx); color: #FFF; border-color: var(--seocho-tx); }
-    .dist-pill.act-fav { background: var(--gold); color: #FFF; border-color: var(--gold); }
+    .dist-pill.act-fav { background: #222222; color: #FFF; border-color: #222222; }
 
-    .lib-chip {
-      padding: 5px 8px;
-      border-radius: 8px;
-      font-size: 11px;
+    .cat-pill {
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
       font-weight: 600;
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--body);
+      border: 1px solid var(--border-strong);
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      transition: all 0.14s;
     }
-    .lib-chip.songpa { background: var(--songpa-bg); color: var(--songpa-tx); border-color: var(--songpa-bd); }
-    .lib-chip.gangnam { background: var(--gangnam-bg); color: var(--gangnam-tx); border-color: var(--gangnam-bd); }
-    .lib-chip.seocho { background: var(--seocho-bg); color: var(--seocho-tx); border-color: var(--seocho-bd); }
-    .lib-chip.songpa.selected { background: var(--songpa-tx); color: #FFF; border-color: var(--songpa-tx); }
-    .lib-chip.gangnam.selected { background: var(--gangnam-tx); color: #FFF; border-color: var(--gangnam-tx); }
+    .cat-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .cat-pill.selected {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+      font-weight: 700;
+    }
+    .cat-pill .cat-cnt {
+      font-size: 11px;
+      opacity: 0.72;
+      font-weight: 600;
+    }
+
+    .lib-chip {
+      padding: 5px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--body);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.14s;
+    }
+    .lib-chip.songpa { border-color: var(--songpa-bd); color: var(--songpa-tx); background: #FAFDF8; }
+    .lib-chip.gangnam { border-color: var(--gangnam-bd); color: var(--gangnam-tx); background: #FAFBFD; }
+    .lib-chip.seocho { border-color: var(--seocho-bd); color: var(--seocho-tx); background: #FFFBF7; }
+    .lib-chip.songpa.selected { background: var(--kyobo-green); color: #FFF; border-color: var(--kyobo-green); }
+    .lib-chip.gangnam.selected { background: var(--forest); color: #FFF; border-color: var(--forest); }
     .lib-chip.seocho.selected { background: var(--seocho-tx); color: #FFF; border-color: var(--seocho-tx); }
 
     .f-select {
@@ -498,20 +664,20 @@
       height: 36px;
       padding: 0 10px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--body);
       font-size: 12.5px;
       font-weight: 500;
       outline: none;
     }
-    .f-select:focus { border-color: var(--forest); background: #FFF; }
+    .f-select:focus { border-color: var(--forest); }
     .f-stack { display: flex; flex-direction: column; gap: 7px; }
 
     .drawer-foot {
-      padding: 10px 14px;
+      padding: 12px 16px;
       border-top: 1px solid var(--border);
-      background: var(--surface);
+      background: #FFFFFF;
       display: grid;
       grid-template-columns: 1fr 2fr;
       gap: 8px;
@@ -520,30 +686,95 @@
 
     .btn-primary {
       background: var(--forest);
-      color: #FAF8F4;
+      color: #FFFFFF;
       padding: 9px 14px;
       border-radius: var(--radius-sm);
       font-size: 13px;
       font-weight: 700;
       text-align: center;
       display: inline-block;
+      transition: background 0.15s;
     }
     .btn-primary:hover { background: var(--forest-dark); }
 
     .btn-secondary {
-      background: var(--parchment);
-      color: var(--ink);
+      background: #FFFFFF;
+      color: var(--body);
       padding: 9px 14px;
       border-radius: var(--radius-sm);
       font-size: 13px;
-      font-weight: 700;
-      border: 1px solid var(--border);
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
       text-align: center;
       display: inline-block;
+      transition: border-color 0.15s, color 0.15s;
     }
-    .btn-secondary:hover { border-color: var(--forest); }
+    .btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
 
-    /* Active Filter Chips & Meta Row */
+    /* =====================================================================
+       Kyobo Bestseller Section Heading, Quick Bar & Toolbar
+       ===================================================================== */
+    .kyobo-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kyobo-section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+    .kyobo-section-sub {
+      font-size: 12.5px;
+      color: var(--sub);
+      font-weight: 500;
+    }
+
+    .sica-quick-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      scrollbar-width: none;
+    }
+    .sica-quick-bar::-webkit-scrollbar { display: none; }
+    .sica-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border-strong);
+      margin: 0 4px;
+      flex-shrink: 0;
+    }
+    .sq-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      color: var(--muted);
+      border: 1px solid var(--border-strong);
+      transition: all 0.14s;
+    }
+    .sq-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .sq-pill.on-gs1 { background: var(--kyobo-green); color: #FFF; border-color: var(--kyobo-green); font-weight: 700; }
+    .sq-pill.on-gs2 { background: var(--forest); color: #FFF; border-color: var(--forest); font-weight: 700; }
+    .sq-pill.on-gs3 { background: #222222; color: #FFF; border-color: #222222; font-weight: 700; }
+    .sq-pill.on-core { background: #D9383A; color: #FFF; border-color: #D9383A; font-weight: 700; }
+    .sq-pill.on-aux { background: var(--forest); color: #FFF; border-color: var(--forest); font-weight: 700; }
+    .sq-pill.on-chal { background: #3730A3; color: #FFF; border-color: #3730A3; font-weight: 700; }
+
     .active-chips {
       display: flex;
       flex-wrap: nowrap;
@@ -560,9 +791,9 @@
       gap: 4px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--songpa-bg);
+      background: var(--gold-soft);
       color: var(--forest);
-      border: 1px solid var(--songpa-bd);
+      border: 1px solid var(--gangnam-bd);
       font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
@@ -570,14 +801,17 @@
     }
     .a-chip button { font-weight: 800; color: var(--forest); padding: 0 2px; }
 
+    /* Kyobo Iconic Black-Bottom List Toolbar */
     .meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
-      font-size: 12.5px;
+      padding: 8px 0 12px;
+      margin-bottom: 0;
+      border-bottom: 1.5px solid var(--ink);
+      font-size: 13px;
       color: var(--muted);
     }
 
@@ -589,84 +823,161 @@
     }
 
     .hide-read-btn {
-      height: 30px;
+      height: 32px;
       padding: 0 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
       color: var(--muted);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       white-space: nowrap;
       transition: all 0.15s;
     }
-    .hide-read-btn:hover {
-      border-color: var(--forest);
-      color: var(--forest);
-    }
+    .hide-read-btn:hover { border-color: var(--ink); color: var(--ink); }
     .hide-read-btn.active {
-      background: var(--forest);
-      color: #FAF8F4;
-      border-color: var(--forest);
+      background: var(--kyobo-green);
+      color: #FFFFFF;
+      border-color: var(--kyobo-green);
+      font-weight: 700;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .vs-btn {
+      height: 30px;
+      padding: 0 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sub);
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.14s;
+    }
+    .vs-btn + .vs-btn { border-left: 1px solid var(--border); }
+    .vs-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      font-weight: 700;
     }
 
     .caution-note {
-      background: #FFF8EB;
-      border: 1px solid #F0D395;
-      color: #7D4E00;
+      background: #F8F8FA;
+      border: 1px solid #E2E4EC;
+      color: #44475A;
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 9px 11px;
       font-size: 11.5px;
-      line-height: 1.48;
+      line-height: 1.5;
     }
 
     .sort-select {
-      height: 30px;
-      padding: 0 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
       font-size: 12px;
       font-weight: 600;
       color: var(--ink);
       outline: none;
     }
 
-    /* Book Grid & Cards */
+    /* =====================================================================
+       Kyobo Bestseller Ranked LIST View (Default) & CARD Grid View
+       ===================================================================== */
     .book-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 640px) {
-      .book-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    }
-    @media (min-width: 1220px) {
-      .book-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .book-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      transition: transform 0.14s, border-color 0.14s;
+      gap: 0;
+    }
+    .book-grid.view-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding-top: 16px;
+    }
+    @media (min-width: 640px) {
+      .book-grid.view-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1200px) {
+      .book-grid.view-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Kyobo Minimal List Row Style (Cover-Free) */
+    .book-card {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 8px;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) 132px;
+      gap: 16px;
+      align-items: start;
+      transition: background 0.14s;
       cursor: pointer;
     }
-    .book-card:hover { border-color: var(--forest); transform: translateY(-1px); }
-    .book-card.is-read { border-color: #8FC4A6; background: #F7FCF9; }
+    .book-card:hover { background: #FAFAFC; }
+    .book-card.is-read { background: #F8FCF6; }
+    .book-card.is-read:hover { background: #F1FAED; }
+
+    @media (max-width: 767px) {
+      .book-card {
+        grid-template-columns: 30px minmax(0, 1fr);
+        gap: 10px;
+        padding: 15px 4px;
+      }
+      .kb-actions-col {
+        grid-column: 1 / -1;
+        flex-direction: row !important;
+        padding-top: 8px;
+      }
+    }
+
+    /* Kyobo Rank Badge Column */
+    .kb-rank-col {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding-top: 1px;
+      flex-shrink: 0;
+    }
+    .kb-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 25px;
+      padding: 0 7px;
+      border-radius: 6px 0 6px 0;
+      background: #767676;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .kb-rank.top { background: var(--kyobo-green); }
+
+    /* Center Info Column */
+    .kb-info-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
     .card-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 6px;
       font-size: 11px;
@@ -677,75 +988,149 @@
     .tag {
       display: inline-flex;
       align-items: center;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      border-radius: 4px;
       font-size: 10.5px;
       font-weight: 700;
+      line-height: 1.3;
     }
-    .tag-en { background: #E6F0EC; color: var(--forest); }
-    .tag-ko { background: #FDF3DF; color: #8A5A00; }
-    .tag-age { background: var(--parchment); color: var(--ink); }
-    .tag-vh { background: #E7F5EE; color: #145A3E; }
-    .tag-hi { background: #FEF8E6; color: #8C6200; }
-    .tag-src { background: #F1EFEA; color: #4A443C; border: 1px solid #E0D9C8; }
+    .tag-en { background: #FFFFFF; color: var(--forest); border: 1px solid #C7CBEF; }
+    .tag-ko { background: #FFFFFF; color: var(--kyobo-green-dark); border: 1px solid #BFE3B1; }
+    .tag-age { background: var(--parchment); color: var(--muted); border: 1px solid var(--border); }
+    .tag-vh { background: var(--kyobo-green-soft); color: var(--kyobo-green-dark); }
+    .tag-hi { background: #FFF8E6; color: #9A6700; }
+    .tag-src { background: #FFFFFF; color: var(--sub); border: 1px solid var(--border-strong); }
     .tag-ar-g { background: var(--ar-g-bg); color: var(--ar-g-tx); }
     .tag-ar-b { background: var(--ar-b-bg); color: var(--ar-b-tx); }
     .tag-ar-p { background: var(--ar-p-bg); color: var(--ar-p-tx); }
     .tag-ar-o { background: var(--ar-o-bg); color: var(--ar-o-tx); }
-    .tag-log-done { background: #E3F4EA; color: #145A3E; border: 1px solid #B6E0CA; }
-    .tag-log-todo { background: #FFF2E6; color: #A64B00; border: 1px solid #F6CFAF; }
-    .tag-rep-done { background: #E8F0FE; color: #1D4E89; border: 1px solid #C2D2F5; }
+    .tag-log-done { background: var(--kyobo-green-soft); color: var(--kyobo-green-dark); border: 1px solid var(--songpa-bd); }
+    .tag-log-todo { background: #FFF3E8; color: #B25208; border: 1px solid var(--seocho-bd); }
+    .tag-rep-done { background: var(--gangnam-bg); color: var(--gangnam-tx); border: 1px solid var(--gangnam-bd); }
 
-    /* SICA GS1~GS3 & 필독서/권장도서/심화도서 배지 */
-    .tag-gs1 { background: #E6F4F1; color: #0F5C4E; border: 1px solid #A8D8CE; }
-    .tag-gs2 { background: #E8F0FE; color: #1D4ED8; border: 1px solid #BFDBFE; }
-    .tag-gs3 { background: #F3E8FF; color: #6B21A8; border: 1px solid #DDD6FE; }
-    .tag-core { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
-    .tag-aux { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
-    .tag-chal { background: #E0E7FF; color: #3730A3; border: 1px solid #A5B4FC; }
+    /* SICA GS1~GS3 & 필독서/권장도서/심화도서 */
+    .tag-gs1 { background: #EEF8EA; color: #2A7510; border: 1px solid #C4E6B7; }
+    .tag-gs2 { background: #EEF0FA; color: #3D4299; border: 1px solid #C7CBEF; }
+    .tag-gs3 { background: #F4EFFB; color: #5E2B97; border: 1px solid #D9C4F2; }
+    .tag-core { background: #FFF0F0; color: #C92A2A; border: 1px solid #F7BDBD; }
+    .tag-aux { background: #FFF8E6; color: #9A6700; border: 1px solid #F2D89B; }
+    .tag-chal { background: #EEF0FA; color: #3730A3; border: 1px solid #C2C7F2; }
 
-    .sica-quick-bar {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 10px;
-      margin-bottom: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      scrollbar-width: none;
-    }
-    .sica-quick-bar::-webkit-scrollbar { display: none; }
-    .sica-divider {
-      width: 1px;
-      height: 16px;
-      background: var(--border);
-      margin: 0 3px;
-      flex-shrink: 0;
-    }
-    .sq-pill {
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-      background: var(--parchment);
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 800;
       color: var(--ink);
-      border: 1px solid var(--border);
-      transition: all 0.14s;
+      line-height: 1.38;
+      margin: 2px 0 1px;
     }
-    .sq-pill:hover { border-color: var(--forest); }
-    .sq-pill.on-gs1 { background: #0F5C4E; color: #FFF; border-color: #0F5C4E; }
-    .sq-pill.on-gs2 { background: #1D4ED8; color: #FFF; border-color: #1D4ED8; }
-    .sq-pill.on-gs3 { background: #6B21A8; color: #FFF; border-color: #6B21A8; }
-    .sq-pill.on-core { background: #B91C1C; color: #FFF; border-color: #B91C1C; }
-    .sq-pill.on-aux { background: #B45309; color: #FFF; border-color: #B45309; }
-    .sq-pill.on-chal { background: #3730A3; color: #FFF; border-color: #3730A3; }
+    .book-card:hover .card-title { text-decoration: underline; text-underline-offset: 3px; }
+    .card-author { font-size: 12.5px; color: var(--muted); }
+    .card-reason {
+      font-size: 13px;
+      color: #444444;
+      line-height: 1.52;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 4px;
+    }
 
-    /* Reading Log Styles */
+    .card-libs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .lib-tag-btn {
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: opacity 0.15s, transform 0.12s;
+    }
+    .lib-tag-btn:hover { opacity: 0.85; }
+    .lib-tag-btn.songpa { background: var(--songpa-bg); color: var(--songpa-tx); border-color: var(--songpa-bd); }
+    .lib-tag-btn.gangnam { background: var(--gangnam-bg); color: var(--gangnam-tx); border-color: var(--gangnam-bd); }
+    .lib-tag-btn.seocho { background: var(--seocho-bg); color: var(--seocho-tx); border-color: var(--seocho-bd); }
+
+    /* Right Action Column (Kyobo Stacked Buttons) */
+    .kb-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-self: center;
+      width: 100%;
+    }
+    .act-btn {
+      flex: 1;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--body);
+      border: 1px solid var(--border-strong);
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .act-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .act-btn.kb-basket-btn {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
+    }
+    .act-btn.kb-basket-btn:hover { background: var(--forest-dark); border-color: var(--forest-dark); }
+    .act-btn.read-on {
+      background: var(--kyobo-green);
+      color: #FFFFFF;
+      border-color: var(--kyobo-green);
+    }
+    .act-btn.basket-on {
+      background: #2C306E;
+      color: #FFFFFF;
+      border-color: #2C306E;
+    }
+
+    /* Grid View Override (Clean Cover-Free Card) */
+    .book-grid.view-grid .book-card {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+      column-gap: 10px;
+      row-gap: 12px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .book-grid.view-grid .book-card:hover {
+      border-color: var(--forest);
+      background: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+    .book-grid.view-grid .book-card.is-read { border-color: var(--songpa-bd); background: #F8FCF6; }
+    .book-grid.view-grid .kb-actions-col {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pag-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    /* =====================================================================
+       Reading Log, Panels & Library Guide
+       ===================================================================== */
     .log-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -755,9 +1140,9 @@
       width: 100%;
       height: 38px;
       padding: 0 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
       font-size: 13px;
       color: var(--ink);
       outline: none;
@@ -766,39 +1151,31 @@
     .log-toggle-btn {
       height: 36px;
       padding: 0 10px;
-      border-radius: 9px;
+      border-radius: var(--radius-sm);
       font-size: 12px;
       font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--parchment);
-      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--body);
       transition: all 0.15s;
     }
-    .log-toggle-btn.on-log { background: var(--forest); color: #FFF; border-color: var(--forest); }
-    .log-toggle-btn.on-rep { background: var(--gangnam-tx); color: #FFF; border-color: var(--gangnam-tx); }
-    .log-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    .log-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-      min-width: 560px;
-    }
+    .log-toggle-btn.on-log { background: var(--kyobo-green); color: #FFF; border-color: var(--kyobo-green); }
+    .log-toggle-btn.on-rep { background: var(--forest); color: #FFF; border-color: var(--forest); }
+    .log-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .log-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 560px; }
     .log-table th, .log-table td {
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--parchment);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: middle;
     }
     .log-table th {
-      background: var(--bg);
-      color: var(--forest);
+      background: var(--parchment);
+      color: var(--ink);
       font-weight: 700;
-      font-size: 11.5px;
+      font-size: 12px;
       white-space: nowrap;
+      border-top: 1.5px solid var(--ink);
     }
     .log-stat-grid {
       display: grid;
@@ -810,14 +1187,14 @@
       .log-stat-grid { grid-template-columns: repeat(4, 1fr); }
     }
     .log-stat-card {
-      background: var(--bg);
+      background: var(--parchment);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
+      border-radius: 8px;
+      padding: 11px 13px;
     }
     .log-stat-card.warn {
       background: #FFF6EE;
-      border-color: #F6CFAF;
+      border-color: var(--seocho-bd);
     }
 
     /* Web Book Search Results */
@@ -834,23 +1211,20 @@
       align-items: center;
       gap: 10px;
       padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--surface);
+      border-radius: 8px;
+      background: #FFFFFF;
       border: 1px solid var(--border);
     }
     .ws-thumb {
       width: 38px;
       height: 52px;
       object-fit: cover;
-      border-radius: 5px;
+      border-radius: 4px;
       background: var(--parchment);
       flex-shrink: 0;
       border: 1px solid var(--border);
     }
-    .ws-meta {
-      flex: 1;
-      min-width: 0;
-    }
+    .ws-meta { flex: 1; min-width: 0; }
     .ws-title {
       font-size: 13px;
       font-weight: 700;
@@ -867,15 +1241,11 @@
       text-overflow: ellipsis;
       margin-top: 1px;
     }
-    .page-input-row {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-    }
+    .page-input-row { display: flex; gap: 5px; align-items: center; }
     .page-fetch-btn {
       height: 38px;
       padding: 0 9px;
-      border-radius: 9px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--songpa-bd);
       background: var(--songpa-bg);
       color: var(--songpa-tx);
@@ -884,78 +1254,16 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .page-fetch-btn:hover { background: var(--forest); color: #FFF; }
+    .page-fetch-btn:hover { background: var(--kyobo-green); color: #FFF; }
     .page-fetch-btn:disabled { opacity: 0.6; cursor: wait; }
 
-    .card-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.35;
-      margin: 4px 0 2px;
-    }
-    .card-author { font-size: 12px; color: var(--muted); }
-    .card-reason {
-      font-size: 12.5px;
-      color: #3E3A34;
-      line-height: 1.48;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .card-libs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .lib-tag-btn {
-      padding: 3px 7px;
-      border-radius: 6px;
-      font-size: 10.5px;
-      font-weight: 600;
-      border: 1px solid transparent;
-      transition: opacity 0.15s;
-    }
-    .lib-tag-btn:hover { opacity: 0.82; }
-    .lib-tag-btn.songpa { background: var(--songpa-bg); color: var(--songpa-tx); border-color: var(--songpa-bd); }
-    .lib-tag-btn.gangnam { background: var(--gangnam-bg); color: var(--gangnam-tx); border-color: var(--gangnam-bd); }
-    .lib-tag-btn.seocho { background: var(--seocho-bg); color: var(--seocho-tx); border-color: var(--seocho-bd); }
-
-    .card-actions { display: flex; gap: 6px; padding-top: 4px; }
-    .act-btn {
-      flex: 1;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--parchment);
-      color: var(--ink);
-      transition: all 0.15s;
-    }
-    .act-btn.read-on { background: var(--forest); color: #FFF; }
-    .act-btn.basket-on { background: var(--gold); color: #FFF; }
-
-    .pag-wrap {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    /* Panels & Library Guide */
     .panel-box {
-      background: var(--surface);
+      background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px;
       box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .lib-guide-grid {
@@ -970,22 +1278,24 @@
 
     .lib-card {
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 14px;
-      background: var(--bg);
+      background: #FFFFFF;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
     }
-    .lib-card.fav { border-color: var(--gold); background: var(--gold-soft); }
+    .lib-card.fav { border-color: var(--kyobo-green); background: var(--kyobo-green-soft); }
 
-    /* Modals */
+    /* =====================================================================
+       Modals (Kyobo Crisp Modal Design)
+       ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(18, 22, 19, 0.56);
+      background: rgba(0, 0, 0, 0.52);
       display: none;
       align-items: center;
       justify-content: center;
@@ -995,11 +1305,11 @@
     .modal-backdrop.open { display: flex; }
 
     .modal-box {
-      background: var(--bg);
+      background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 14px;
       width: 100%;
-      max-width: 600px;
+      max-width: 620px;
       max-height: 90vh;
       max-height: 90dvh;
       overflow-y: auto;
@@ -1007,33 +1317,19 @@
       box-shadow: var(--shadow-lg);
     }
 
-    /* Mobile: anchor modals near the top so inputs stay above the iOS keyboard
-       and never force Google Sites / parent page to scroll under its header */
     @media (max-width: 1023px) {
-      .modal-backdrop {
-        align-items: flex-start;
-        padding: 10px 12px;
-        overflow-y: auto;
-      }
-      .modal-box {
-        max-height: calc(100dvh - 20px);
-        margin: 0 auto;
-      }
-      #authModal .modal-head {
-        padding: 12px 15px;
-      }
-      #authModal .modal-body {
-        padding: 12px 14px 16px;
-        gap: 9px;
-      }
+      .modal-backdrop { align-items: flex-start; padding: 10px 12px; overflow-y: auto; }
+      .modal-box { max-height: calc(100dvh - 20px); margin: 0 auto; }
+      #authModal .modal-head { padding: 14px 16px; }
+      #authModal .modal-body { padding: 14px 16px 18px; gap: 10px; }
     }
 
     .modal-head {
       position: sticky;
       top: 0;
-      background: var(--forest);
-      color: #FAF8F4;
-      padding: 16px 18px;
+      background: #2C306E;
+      color: #FFFFFF;
+      padding: 18px 20px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -1041,27 +1337,62 @@
       z-index: 5;
     }
 
+    .modal-head-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .m-cover-wrap {
+      width: 74px;
+      height: 106px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.26);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .m-cover-wrap.loaded {
+      opacity: 1;
+    }
+    .m-cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #FFFFFF;
+    }
+    @media (max-width: 480px) {
+      .modal-head-main { gap: 11px; }
+      .m-cover-wrap { width: 62px; height: 90px; }
+    }
+
     .modal-body {
-      padding: 16px 18px 20px;
+      padding: 18px 20px 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
     .info-box {
-      background: var(--surface);
+      background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 10px;
+      padding: 13px 15px;
     }
 
     .memo-area {
       width: 100%;
       min-height: 76px;
       padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
       font-size: 13px;
       resize: vertical;
       outline: none;
@@ -1075,54 +1406,46 @@
       gap: 6px;
       background: var(--parchment);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 8px;
     }
     .auth-tab {
       padding: 8px 10px;
-      border-radius: 8px;
+      border-radius: 6px;
       font-size: 13px;
       font-weight: 700;
       color: var(--muted);
       transition: all 0.15s;
     }
     .auth-tab.active {
-      background: var(--surface);
+      background: #FFFFFF;
       color: var(--forest);
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
     }
-    .auth-field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .auth-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink);
-    }
+    .auth-field { display: flex; flex-direction: column; gap: 5px; }
+    .auth-label { font-size: 12px; font-weight: 700; color: var(--ink); }
     .auth-input {
       width: 100%;
       height: 44px;
       padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
       font-size: 16px;
       color: var(--ink);
       outline: none;
     }
     .auth-input:focus {
       border-color: var(--forest);
-      box-shadow: 0 0 0 2px rgba(45, 90, 61, 0.14);
+      box-shadow: 0 0 0 3px rgba(80, 85, 177, 0.12);
     }
     .auth-err {
-      background: #FEF2F2;
-      border: 1px solid #FECACA;
-      color: #B91C1C;
+      background: #FFF2F2;
+      border: 1px solid #F7C2C2;
+      color: #C92A2A;
       font-size: 12.5px;
       font-weight: 600;
       padding: 9px 12px;
-      border-radius: 10px;
+      border-radius: 8px;
       line-height: 1.45;
     }
     .recent-chip {
@@ -1138,7 +1461,7 @@
       color: var(--ink);
     }
     .recent-chip:hover { border-color: var(--forest); color: var(--forest); }
-    .recent-chip.current { background: var(--songpa-bg); border-color: var(--songpa-bd); color: var(--songpa-tx); }
+    .recent-chip.current { background: var(--kyobo-green-soft); border-color: var(--songpa-bd); color: var(--kyobo-green-dark); }
 
     .cloud-status-bar {
       display: flex;
@@ -1146,35 +1469,23 @@
       justify-content: space-between;
       gap: 8px;
       padding: 9px 12px;
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: 12px;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--parchment);
       color: var(--ink);
     }
-    .cloud-status-bar.ok {
-      background: var(--songpa-bg);
-      border-color: var(--songpa-bd);
-      color: var(--songpa-tx);
-    }
-    .cloud-status-bar.wait {
-      background: var(--gold-soft);
-      border-color: #E8D5A3;
-      color: #8A5A00;
-    }
-    .cloud-status-bar.off {
-      background: #FFF4EC;
-      border-color: #F6CFAF;
-      color: #9A4A0E;
-    }
+    .cloud-status-bar.ok { background: var(--kyobo-green-soft); border-color: var(--songpa-bd); color: var(--kyobo-green-dark); }
+    .cloud-status-bar.wait { background: var(--gold-soft); border-color: var(--gangnam-bd); color: var(--forest); }
+    .cloud-status-bar.off { background: #FFF4EC; border-color: var(--seocho-bd); color: var(--seocho-tx); }
 
     /* Real-time Library Holdings Panel (Data4Library API) */
     .rt-box {
       margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #F6FAF7;
+      padding: 12px 13px;
+      border-radius: 8px;
+      background: #F8FAF7;
       border: 1px solid var(--songpa-bd);
     }
     .rt-head {
@@ -1185,29 +1496,29 @@
       flex-wrap: wrap;
     }
     .rt-btn {
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: var(--forest);
-      color: #FAF8F4;
-      font-size: 11.5px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      background: var(--kyobo-green);
+      color: #FFFFFF;
+      font-size: 12px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       transition: background 0.15s;
     }
-    .rt-btn:hover { background: var(--forest-dark); }
+    .rt-btn:hover { background: var(--kyobo-green-dark); }
     .rt-btn:disabled { opacity: 0.65; cursor: wait; }
     .rt-sub-btn {
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--surface);
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #FFFFFF;
       color: var(--muted);
-      border: 1px solid var(--border);
-      font-size: 10.5px;
-      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      font-size: 11px;
+      font-weight: 600;
     }
-    .rt-sub-btn:hover { border-color: var(--forest); color: var(--forest); }
+    .rt-sub-btn:hover { border-color: var(--ink); color: var(--ink); }
     .rt-summary {
       display: flex;
       flex-wrap: wrap;
@@ -1217,18 +1528,18 @@
       font-size: 11px;
       font-weight: 700;
     }
-    .rt-dist-row {
+    .rt-dist-row { margin-top: 8px; }
+    .rt-fav-row {
       margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: #FFFFFF;
+      border: 1px solid var(--kyobo-green);
     }
-    .rt-dist-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
+    .rt-dist-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     .rt-chip {
       padding: 4px 8px;
-      border-radius: 7px;
+      border-radius: 5px;
       font-size: 11px;
       font-weight: 700;
       border: 1px solid transparent;
@@ -1238,32 +1549,23 @@
       transition: opacity 0.15s;
     }
     .rt-chip:hover { opacity: 0.85; }
-    .rt-chip.avail { background: #E3F6EA; color: #0F5C33; border-color: #9DD8B7; }
-    .rt-chip.loaned { background: #FEF3D6; color: #8F5400; border-color: #F2CE7E; }
-    .rt-chip.none { background: #F3F1EC; color: #8A8378; border-color: #E3DDD0; font-weight: 600; }
+    .rt-chip.avail { background: #EEF8EA; color: #2A7510; border-color: #BFE3B1; }
+    .rt-chip.loaned { background: #FFF6E0; color: #9A6700; border-color: #F2D89B; }
+    .rt-chip.none { background: #F5F5F5; color: #8A8A8A; border-color: #E5E5E5; font-weight: 600; }
     .rt-chip.unreg { background: #F5F5F5; color: #757575; border-color: #DFDFDF; font-weight: 600; }
-    .rt-isbn-row {
-      display: flex;
-      gap: 5px;
-      margin-top: 8px;
-    }
-    .rt-note {
-      margin-top: 8px;
-      font-size: 10.5px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
+    .rt-isbn-row { display: flex; gap: 5px; margin-top: 8px; }
+    .rt-note { margin-top: 8px; font-size: 10.5px; color: var(--sub); line-height: 1.48; }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       z-index: 300;
-      background: var(--forest-dark);
-      color: #FAF8F4;
-      padding: 10px 18px;
+      background: #222222;
+      color: #FFFFFF;
+      padding: 11px 20px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
@@ -1278,25 +1580,25 @@
 
     footer {
       border-top: 1px solid var(--border);
-      background: var(--parchment);
-      padding: 18px 14px;
+      background: #FAFAFA;
+      padding: 22px 14px;
       text-align: center;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--sub);
     }
 
     /* Basket Visit Planner & Library Picker */
     .basket-view-toggle {
       display: inline-flex;
       background: var(--parchment);
-      border: 1px solid var(--border);
-      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
       padding: 2px;
       gap: 2px;
     }
     .bvt-btn {
       padding: 5px 10px;
-      border-radius: 7px;
+      border-radius: 4px;
       font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
@@ -1304,48 +1606,47 @@
       transition: all 0.15s;
     }
     .bvt-btn.active {
-      background: var(--forest);
-      color: #FAF8F4;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      background: var(--ink);
+      color: #FFFFFF;
     }
 
     .basket-rec-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 7px;
-      margin-top: 8px;
+      gap: 8px;
+      margin-top: 10px;
     }
     @media (min-width: 640px) {
       .basket-rec-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .basket-rec-card {
-      background: var(--surface);
+      background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
+      border-radius: 8px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .basket-rec-card.songpa { border-left: 4px solid var(--songpa-tx); }
-    .basket-rec-card.gangnam { border-left: 4px solid var(--gangnam-tx); }
+    .basket-rec-card.songpa { border-left: 4px solid var(--kyobo-green); }
+    .basket-rec-card.gangnam { border-left: 4px solid var(--forest); }
     .basket-rec-card.seocho { border-left: 4px solid var(--seocho-tx); }
 
     .basket-assign-btn {
-      padding: 5px 9px;
-      border-radius: 7px;
-      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
       font-weight: 700;
       background: var(--forest);
-      color: #FAF8F4;
+      color: #FFFFFF;
       white-space: nowrap;
       flex-shrink: 0;
     }
     .basket-assign-btn:hover { background: var(--forest-dark); }
     .basket-assign-btn.done {
-      background: var(--songpa-bg);
-      color: var(--songpa-tx);
+      background: var(--kyobo-green-soft);
+      color: var(--kyobo-green-dark);
       border: 1px solid var(--songpa-bd);
     }
 
@@ -1353,18 +1654,18 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 5px;
-      padding: 8px 10px;
+      gap: 6px;
+      padding: 9px 12px;
       margin-bottom: 12px;
-      background: #F6FAF7;
+      background: #F8FAF7;
       border: 1px solid var(--songpa-bd);
-      border-radius: 10px;
-      font-size: 11.5px;
+      border-radius: 8px;
+      font-size: 12px;
     }
 
     .basket-item {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--parchment);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1387,7 +1688,7 @@
 
     .basket-pick-chip {
       padding: 4px 8px;
-      border-radius: 7px;
+      border-radius: 5px;
       font-size: 11px;
       font-weight: 700;
       border: 1px solid transparent;
@@ -1396,77 +1697,56 @@
       gap: 3px;
       transition: all 0.14s;
     }
-    .basket-pick-chip.avail {
-      background: #E3F6EA;
-      color: #0F5C33;
-      border-color: #9DD8B7;
-    }
-    .basket-pick-chip.avail:hover { border-color: #0F5C33; }
+    .basket-pick-chip.avail { background: #EEF8EA; color: #2A7510; border-color: #BFE3B1; }
+    .basket-pick-chip.avail:hover { border-color: var(--kyobo-green-dark); }
     .basket-pick-chip.avail.picked {
-      background: #146C43;
+      background: var(--kyobo-green);
       color: #FFFFFF;
-      border-color: #0F5132;
-      box-shadow: 0 1px 4px rgba(20, 108, 67, 0.28);
+      border-color: var(--kyobo-green-dark);
     }
-    .basket-pick-chip.loaned {
-      background: #FEF3D6;
-      color: #8F5400;
-      border-color: #F2CE7E;
-    }
-    .basket-pick-chip.loaned.picked {
-      background: #B45309;
-      color: #FFFFFF;
-      border-color: #92400E;
-    }
+    .basket-pick-chip.loaned { background: #FFF6E0; color: #9A6700; border-color: #F2D89B; }
+    .basket-pick-chip.loaned.picked { background: #B45309; color: #FFFFFF; border-color: #92400E; }
 
-    .basket-picker-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .basket-picker-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .basket-lib-select {
       flex: 1;
       min-width: 190px;
-      height: 34px;
+      height: 35px;
       padding: 0 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
       color: var(--ink);
       font-size: 12px;
       font-weight: 600;
       outline: none;
     }
-    .basket-lib-select:focus {
-      border-color: var(--forest);
-      background: var(--surface);
-    }
+    .basket-lib-select:focus { border-color: var(--forest); }
     .basket-lib-select.picked {
-      border-color: var(--forest);
-      background: #F4FAF6;
-      color: var(--forest-dark);
+      border-color: var(--kyobo-green);
+      background: #F8FCF6;
+      color: var(--kyobo-green-dark);
     }
 
     .basket-group-box {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 10px;
+      padding: 13px 15px;
       margin-bottom: 12px;
-      background: var(--bg);
+      background: #FFFFFF;
     }
     .basket-group-box:last-child { margin-bottom: 0; }
-    .basket-group-box.songpa { border-color: var(--songpa-bd); background: #F7FCF9; }
-    .basket-group-box.gangnam { border-color: var(--gangnam-bd); background: #F7FAFF; }
-    .basket-group-box.seocho { border-color: var(--seocho-bd); background: #FFFAF5; }
+    .basket-group-box.songpa { border-color: var(--songpa-bd); background: #FAFDF9; }
+    .basket-group-box.gangnam { border-color: var(--gangnam-bd); background: #FAFBFD; }
+    .basket-group-box.seocho { border-color: var(--seocho-bd); background: #FFFBF7; }
     .basket-group-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed var(--border);
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 2px;
     }
     .print-only-inline { display: none; }
@@ -1487,29 +1767,34 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Ultra-Slim 54px Sticky Top Bar -->
+  <!-- Kyobo-Style Sticky Top Header -->
   <header id="topBar" class="top-bar">
     <div class="container">
       <div class="top-bar-inner">
-        <div class="brand-mini serif">🌿 샬롯 메이슨 · SICA 서재</div>
+        <div class="brand-mini serif">
+          <span class="kyobo-mark">책</span>
+          <span>샬롯메이슨 서재</span>
+        </div>
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input id="searchInput" class="search-input" type="text" placeholder="제목, 작가, AR, GS1~3..." aria-label="도서 검색" />
+          <input id="searchInput" class="search-input" type="text" placeholder="도서명, 저자, 출판사, AR, GS1~3 검색..." aria-label="도서 검색" />
           <button id="clearSearchBtn" class="search-clear hidden" aria-label="검색어 지우기">✕</button>
         </div>
-        <button id="mobileFilterBtn" class="tb-btn tb-filter mobile-only pulse-hint" onclick="openFilterDrawer()">
-          <span>🎛️ 필터</span>
-          <span id="mobileFilterBadge" class="cnt-badge hidden">0</span>
-        </button>
-        <button class="tb-btn tb-basket" onclick="switchTab('basket')" aria-label="대여 바구니">
-          <span>🧺</span>
-          <span id="topBasketCount" class="cnt-badge">0</span>
-        </button>
-        <button id="authBtn" class="tb-auth" onclick="openAuthModal()" title="아이 별명 + 4자리 비밀번호로 모바일·PC 동기화">
-          <span id="authBtnIcon">👤</span>
-          <span id="authBtnLabel" class="tb-auth-label">서재</span>
-        </button>
-        <button class="tb-icon" onclick="reopenBanner()" title="사용 안내 보기" aria-label="사용 안내">?</button>
+        <div class="top-bar-utils">
+          <button id="mobileFilterBtn" class="tb-btn tb-filter mobile-only pulse-hint" onclick="openFilterDrawer()">
+            <span>🎛️ 필터</span>
+            <span id="mobileFilterBadge" class="cnt-badge hidden">0</span>
+          </button>
+          <button class="tb-btn tb-basket" onclick="switchTab('basket')" aria-label="대여 바구니">
+            <span>🧺</span>
+            <span id="topBasketCount" class="cnt-badge">0</span>
+          </button>
+          <button id="authBtn" class="tb-auth" onclick="openAuthModal()" title="아이 별명 + 4자리 비밀번호로 모바일·PC 동기화">
+            <span id="authBtnIcon">👤</span>
+            <span id="authBtnLabel" class="tb-auth-label">로그인</span>
+          </button>
+          <button class="tb-icon" onclick="reopenBanner()" title="사용 안내 보기" aria-label="사용 안내">?</button>
+        </div>
       </div>
     </div>
   </header>
@@ -1518,7 +1803,7 @@
   <div id="guideBanner" class="guide-banner">
     <div class="container">
       <div class="guide-inner">
-        <span>💡 <strong>처음이신가요?</strong> <strong>🎛️ 필터</strong>에서 도서관·연령·AR을 고르고, 우측 상단 <strong>👤 서재</strong>에서 <strong>아이 별명 + 4자리 비밀번호</strong>를 설정하면 모바일·PC가 실시간 동기화됩니다.</span>
+        <span>💡 <strong>처음이신가요?</strong> <strong>🎛️ 필터</strong>에서 분야·연령·AR을 골라 책을 바구니에 담고, <strong>🧺 대여 바구니</strong>에서 18개 도서관 실시간 대출 가능 여부를 확인해 보세요.</span>
         <div class="guide-actions">
           <button class="guide-open-btn mobile-only" onclick="openFilterDrawer()">필터 열기</button>
           <button class="guide-close-btn" onclick="dismissBanner()" aria-label="안내 닫기">✕</button>
@@ -1527,17 +1812,24 @@
     </div>
   </div>
 
-  <!-- Non-Sticky Compact Tab Strip -->
+  <!-- Non-Sticky Compact Tab Strip with Mobile Scroll Indicator -->
   <nav class="tab-strip-wrap" aria-label="주요 탭">
     <div class="container">
-      <div class="tab-strip" id="tabStrip">
-        <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">전체 <span id="tabAllCnt">367</span></button>
-        <button class="tab-btn" data-tab="en" onclick="switchTab('en')">영어 <span id="tabEnCnt">110</span></button>
-        <button class="tab-btn" data-tab="ko" onclick="switchTab('ko')">한국어 <span id="tabKoCnt">257</span></button>
-        <button class="tab-btn" data-tab="basket" onclick="switchTab('basket')">🧺 대여 바구니 (<span id="tabBasketCnt">0</span>)</button>
-        <button class="tab-btn" data-tab="read" onclick="switchTab('read')">✓ 읽은 책 (<span id="tabReadCnt">0</span>)</button>
-        <button class="tab-btn" data-tab="log" onclick="switchTab('log')">📓 독서기록장 (<span id="tabLogTodoCnt">0</span>)</button>
-        <button class="tab-btn" data-tab="libraries" onclick="switchTab('libraries')">🏛️ 도서관 안내·백업</button>
+      <div class="tab-strip-outer">
+        <button type="button" id="tabScrollLeft" class="tab-scroll-cue left hidden" onclick="scrollTabStrip(-1)" aria-label="왼쪽 메뉴 보기">
+          <span class="tab-cue-circle">‹</span>
+        </button>
+        <div class="tab-strip" id="tabStrip">
+          <button class="tab-btn active" data-tab="ko" onclick="switchTab('ko')">한국어 <span id="tabKoCnt">257</span></button>
+          <button class="tab-btn" data-tab="en" onclick="switchTab('en')">영어 <span id="tabEnCnt">257</span></button>
+          <button class="tab-btn" data-tab="basket" onclick="switchTab('basket')">🧺 대여 바구니 <span id="tabBasketCnt">0</span></button>
+          <button class="tab-btn" data-tab="read" onclick="switchTab('read')">✓ 읽은 책 <span id="tabReadCnt">0</span></button>
+          <button class="tab-btn" data-tab="log" onclick="switchTab('log')">📓 독서기록장 <span id="tabLogTodoCnt">0</span></button>
+          <button class="tab-btn" data-tab="libraries" onclick="switchTab('libraries')">🏛️ 도서관 안내·백업</button>
+        </div>
+        <button type="button" id="tabScrollRight" class="tab-scroll-cue right hidden" onclick="scrollTabStrip(1)" aria-label="오른쪽 메뉴 더 보기">
+          <span class="tab-cue-circle accent"><span class="tab-cue-arrow">›</span></span>
+        </button>
       </div>
     </div>
   </nav>
@@ -1554,36 +1846,24 @@
         <div class="drawer-head">
           <div class="drawer-bar"></div>
           <div class="drawer-head-row">
-            <span>🎛️ 도서관 · AR · 상세 필터</span>
+            <span>🎛️ 분야 · AR · 상세 필터</span>
             <button onclick="closeFilterDrawer()" style="font-size:18px;color:var(--muted);padding:2px 6px;">✕</button>
           </div>
         </div>
 
         <div class="filter-scroll">
-          <!-- 1. District Filter -->
+          <!-- 1. Category Filter Chips (Kyobo Category Style) -->
           <div>
             <div class="f-group-title">
-              <span>🏛️ 1단계 자치구</span>
-              <button onclick="resetFilters()" style="font-size:11px;color:var(--gold);font-weight:700;">전체 초기화</button>
+              <span>📚 분야별 보기</span>
+              <button onclick="resetFilters()" style="font-size:11px;color:var(--forest);font-weight:700;">전체 초기화</button>
             </div>
-            <div class="pill-wrap" id="districtPills">
-              <button class="dist-pill act-all" data-dist="all" onclick="setDistrict('all')">전체 구</button>
-              <button class="dist-pill" data-dist="songpa" onclick="setDistrict('songpa')">🟢 송파구</button>
-              <button class="dist-pill" data-dist="gangnam" onclick="setDistrict('gangnam')">🔵 강남구</button>
-              <button class="dist-pill" data-dist="seocho" onclick="setDistrict('seocho')">🟠 서초구</button>
-              <button class="dist-pill" data-dist="fav" onclick="setDistrict('fav')">⭐ 내 단골</button>
-            </div>
+            <div id="categoryChips" class="pill-wrap"></div>
           </div>
 
-          <!-- 2. Individual Library Holding Chips -->
+          <!-- 2. Detailed Book Discovery Filters -->
           <div>
-            <div class="f-group-title"><span>📚 2단계 도서관별 소장 리스트</span></div>
-            <div id="libraryChips" class="pill-wrap"></div>
-          </div>
-
-          <!-- 3. Detailed Select Filters -->
-          <div>
-            <div class="f-group-title"><span>🔎 3단계 세부 조건</span></div>
+            <div class="f-group-title"><span>🔎 세부 조건</span></div>
             <div class="f-stack">
               <select id="fSicaGrade" class="f-select" onchange="onFilterChange()">
                 <option value="all">🏫 SICA 학년 전체 (GS1~GS3)</option>
@@ -1623,22 +1903,6 @@
                 <option value="그림책 BASIC">🌱 그림책 BASIC</option>
               </select>
 
-              <select id="fProb" class="f-select" onchange="onFilterChange()">
-                <option value="all">소장확률 전체</option>
-                <option value="매우 높음">🟢 소장확률 매우 높음</option>
-                <option value="높음">🟡 소장확률 높음</option>
-              </select>
-
-              <select id="fCat" class="f-select" onchange="onFilterChange()">
-                <option value="all">분야 전체</option>
-                <option value="문학·고전">문학·고전</option>
-                <option value="역사·위인">역사·위인</option>
-                <option value="자연·과학">자연·과학</option>
-                <option value="신화·전래">신화·전래</option>
-                <option value="그림책·예술">그림책·예술</option>
-                <option value="성품·관계">성품·관계</option>
-              </select>
-
               <select id="fMode" class="f-select" onchange="onFilterChange()">
                 <option value="all">읽기 방식 전체</option>
                 <option value="독립 읽기">독립 읽기</option>
@@ -1647,11 +1911,15 @@
               </select>
             </div>
           </div>
+
+          <div class="caution-note" style="font-size:11.5px;">
+            💡 읽고 싶은 책을 <strong>+ 바구니 담기</strong>로 모아두면, <strong>🧺 대여 바구니</strong>에서 18개 도서관의 실제 대출 가능 여부를 한 번에 확인하고 방문할 도서관을 고를 수 있습니다.
+          </div>
         </div>
 
         <div class="drawer-foot">
           <button class="btn-secondary" onclick="resetFilters()">초기화</button>
-          <button id="drawerApplyBtn" class="btn-primary" onclick="closeFilterDrawer()">220권 결과 보기</button>
+          <button id="drawerApplyBtn" class="btn-primary" onclick="closeFilterDrawer()">결과 보기</button>
         </div>
       </aside>
 
@@ -1659,15 +1927,23 @@
       <div>
         <!-- Catalog Section -->
         <section id="catalogSection">
+          <div class="kyobo-section-head">
+            <h1 id="catalogHeading" class="kyobo-section-title">살아있는 책 · SICA 추천도서 베스트</h1>
+            <span id="catalogSubHeading" class="kyobo-section-sub">송파 · 강남 · 서초 18개 도서관 연계</span>
+          </div>
           <div id="sicaQuickBar" class="sica-quick-bar"></div>
           <div id="activeChips" class="active-chips hidden"></div>
           <div class="meta-row">
             <div>
-              <span id="resultCount" style="font-weight:700;color:var(--ink);">총 367권</span>
-              <span id="readProgressMini" style="margin-left:8px;font-size:12px;">읽은 책 0 / 367</span>
+              <span id="resultCount" style="font-weight:800;color:var(--kyobo-green-dark);">총 257권</span>
+              <span id="readProgressMini" style="margin-left:8px;font-size:12px;color:var(--sub);">읽은 책 0 / 514</span>
             </div>
             <div class="meta-controls">
               <button id="hideReadBtn" type="button" class="hide-read-btn" onclick="toggleHideRead()" aria-pressed="false" title="읽음 체크한 책을 목록에서 숨기고 안 읽은 책만 봅니다">🙈 읽은 책 숨기기</button>
+              <div class="view-switch" role="group" aria-label="목록 보기 형식">
+                <button id="viewListBtn" type="button" class="vs-btn active" onclick="setCatalogViewMode('list')" title="교보문고 베스트셀러 리스트형">☰ 리스트</button>
+                <button id="viewGridBtn" type="button" class="vs-btn" onclick="setCatalogViewMode('grid')" title="카드 그리드형">⊞ 카드</button>
+              </div>
               <select id="sortSelect" class="sort-select" onchange="onSortChange()" aria-label="정렬 기준">
                 <option value="default">기본순</option>
                 <option value="unread_first">안 읽은 책 먼저</option>
@@ -1683,8 +1959,9 @@
             <p id="emptyTitle" style="font-weight:700;margin-bottom:6px;">조건에 맞는 도서가 없습니다</p>
             <p id="emptyDesc" style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">필터를 초기화하거나 다른 키워드로 검색해 보세요.</p>
             <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <button id="emptySwitchLangBtn" type="button" class="btn-primary hidden" onclick="switchToOtherLangTab()">다른 언어 도서 보기</button>
               <button id="emptyShowReadBtn" type="button" class="btn-secondary hidden" onclick="toggleHideRead()">👁️ 읽은 책 다시 보기</button>
-              <button type="button" class="btn-primary" onclick="resetFilters()">전체 도서 보기</button>
+              <button type="button" class="btn-secondary" onclick="resetFilters()">필터 초기화</button>
             </div>
           </div>
           <div id="pagWrap" class="pag-wrap hidden">
@@ -1708,7 +1985,7 @@
           <div class="panel-box">
             <h2 class="serif" style="font-size:18px;color:var(--forest);margin-bottom:6px;">🏛️ 송파·강남·서초 공공도서관 통합 검색 & 상호대차 안내</h2>
             <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
-              각 구립도서관은 같은 자치구 내 <strong>상호대차(타관 대출)</strong>를 지원하며, 교육청 도서관과 구립도서관을 함께 조회하면 소장 확률이 크게 높아집니다. 자주 가는 도서관에 <strong>⭐ 단골</strong>을 지정해 보세요.
+              자주 가는 도서관에 <strong>⭐ 단골</strong>을 지정해 두면, 책 상세 화면과 <strong>🧺 대여 바구니</strong>의 <strong>실시간 비치 확인</strong> 결과 및 도서관 선택 목록에서 내 단골 도서관이 맨 앞에 우선 표시됩니다.
             </p>
             <div class="pill-wrap">
               <a class="btn-primary" style="font-size:12px;padding:7px 12px;" href="https://www.splib.or.kr/" target="_blank" rel="noopener noreferrer">송파구립 통합 ↗</a>
@@ -1738,19 +2015,24 @@
   </main>
 
   <footer>
-    샬롯 메이슨 살아있는 책 &amp; SICA GS1~GS3 한국어 추천도서 367선 · Classical Reader · Goodreads · 그림책 박물관 · 그림책 BASIC · 송파·강남·서초 18개 도서관 연계
+    샬롯 메이슨 살아있는 책 &amp; SICA GS1~GS3 추천도서 514선 (영어 257 · 한국어 257) · Classical Reader · Goodreads · 그림책 박물관 · 그림책 BASIC · 송파·강남·서초 18개 도서관 연계
   </footer>
 
   <!-- Book Detail Modal -->
   <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeDetailModal()">
     <div class="modal-box">
       <div class="modal-head">
-        <div>
-          <div id="mBadges" class="badge-row" style="margin-bottom:6px;"></div>
-          <h2 id="mTitle" class="serif" style="font-size:18px;line-height:1.35;"></h2>
-          <p id="mAuthor" style="font-size:12.5px;opacity:0.85;margin-top:2px;"></p>
+        <div class="modal-head-main">
+          <div id="mCoverWrap" class="m-cover-wrap hidden" aria-hidden="true">
+            <img id="mCoverImg" class="m-cover-img" alt="" referrerpolicy="no-referrer" />
+          </div>
+          <div style="min-width:0;flex:1;">
+            <div id="mBadges" class="badge-row" style="margin-bottom:6px;"></div>
+            <h2 id="mTitle" class="serif" style="font-size:18px;line-height:1.35;"></h2>
+            <p id="mAuthor" style="font-size:12.5px;opacity:0.85;margin-top:2px;"></p>
+          </div>
         </div>
-        <button onclick="closeDetailModal()" style="color:#FFF;font-size:18px;padding:4px 8px;">✕</button>
+        <button onclick="closeDetailModal()" style="color:#FFF;font-size:18px;padding:4px 8px;flex-shrink:0;">✕</button>
       </div>
       <div class="modal-body">
         <div class="info-box">
@@ -1758,26 +2040,22 @@
           <p id="mReason" style="font-size:13.5px;line-height:1.55;color:var(--ink);"></p>
         </div>
 
-        <div class="info-box" style="background:var(--gold-soft);border-color:#E8D5A3;">
+        <div class="info-box" style="background:var(--gold-soft);border-color:var(--gangnam-bd);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-            <span style="font-size:11.5px;font-weight:700;color:#8A5A00;">💬 내러션(Narration) 질문 가이드</span>
-            <button id="mNarrationCycleBtn" type="button" class="hidden" onclick="cycleCustomNarration()" style="font-size:11px;font-weight:700;color:#8A5A00;background:#FFF;border:1px solid #E8D5A3;border-radius:999px;padding:2px 8px;">🔄 다른 질문</button>
+            <span style="font-size:11.5px;font-weight:700;color:var(--forest);">💬 내러션(Narration) 질문 가이드</span>
+            <button id="mNarrationCycleBtn" type="button" class="hidden" onclick="cycleCustomNarration()" style="font-size:11px;font-weight:700;color:var(--forest);background:#FFF;border:1px solid var(--gangnam-bd);border-radius:999px;padding:2px 8px;">🔄 다른 질문</button>
           </div>
           <p id="mNarration" style="font-size:13.5px;line-height:1.55;font-weight:600;color:var(--ink);"></p>
         </div>
 
         <div class="info-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-            <span id="mLibSectionTitle" style="font-size:11.5px;font-weight:700;color:var(--forest);">🏛️ 소장 예상 도서관 (방문 전 확인 필요)</span>
+            <span id="mLibSectionTitle" style="font-size:11.5px;font-weight:700;color:var(--forest);">🏛️ 18개 도서관 실시간 비치·대출 확인</span>
             <a id="mSourceLink" href="#" target="_blank" rel="noopener noreferrer" style="font-size:11px;font-weight:700;color:var(--gold);text-decoration:underline;">출처 바로가기 ↗</a>
-          </div>
-          <div id="mLibBtns" class="pill-wrap" style="margin-bottom:8px;"></div>
-          <div id="mLibCaution" class="caution-note" style="margin-bottom:10px;">
-            ⚠️ <strong>방문 전 확인 필수:</strong> 위 목록은 도서관 특성 기반 예상 추천이며 실제 비치·대출 가능 여부와 다를 수 있습니다. 헛걸음을 막기 위해 아래 <strong>실시간 비치·대출 확인</strong> 또는 <strong>도서관 검색</strong>으로 먼저 확인해 주세요.
           </div>
 
           <!-- Real-time 18 Libraries Availability Check (Data4Library API) -->
-          <div class="rt-box">
+          <div class="rt-box" style="margin-top:0;">
             <div class="rt-head">
               <button id="mCheckHoldingsBtn" type="button" class="rt-btn" onclick="checkRealTimeHoldings(false)">📡 18개 도서관 실시간 비치·대출 확인</button>
               <div style="display:flex;gap:4px;align-items:center;">
@@ -1891,7 +2169,7 @@
           </div>
 
           <!-- Guest Migration Option (Create tab only, when guest has data) -->
-          <label id="authMigrateWrap" class="hidden" style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);background:var(--gold-soft);padding:9px 11px;border-radius:10px;border:1px solid #E8D5A3;cursor:pointer;">
+          <label id="authMigrateWrap" class="hidden" style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);background:var(--gold-soft);padding:9px 11px;border-radius:10px;border:1px solid var(--gangnam-bd);cursor:pointer;">
             <input id="authMigrateCheck" type="checkbox" checked style="width:16px;height:16px;accent-color:var(--forest);" />
             <span>현재 임시 기록(읽음·바구니·메모)을 새 서재에 옮겨 저장하기</span>
           </label>
@@ -2000,7 +2278,7 @@
     // Tuple: [id, lang, title, author, cat, mode, age, ar, src, prob, libs, reason, narration]
     // =========================================================================
     const RAW_BOOKS = [
-      // ==================== ENGLISH 110 (E001 ~ E110) ====================
+      // ==================== ENGLISH 257 (E001 ~ E257) ====================
       ["E001","en","Frog and Toad Are Friends","Arnold Lobel","문학·고전","독립 읽기","8세 추천",2.9,"Classical Reader","매우 높음",EN_A,"서로 다른 성격의 개구리와 두꺼비가 나누는 깊고 따뜻한 우정을 절제된 유머와 아름다운 문장으로 그려낸 초기 챕터북의 걸작입니다.","두꺼비가 편지를 기다리며 슬퍼할 때 개구리는 친구를 위해 어떤 깜짝 선물을 준비했지?"],
       ["E002","en","Frog and Toad Together","Arnold Lobel","문학·고전","독립 읽기","8세 추천",2.9,"Classical Reader","매우 높음",EN_A,"의지력, 용기, 인내심 같은 삶의 철학을 쿠키와 정원 가꾸기 같은 일상 속 이야기로 유쾌하게 풀어냅니다.","개구리와 두꺼비가 쿠키를 그만 먹으려고 세웠던 방법들과 마지막에 어떻게 했는지 들려줄래?"],
       ["E003","en","Days with Frog and Toad","Arnold Lobel","문학·고전","독립 읽기","8세 추천",2.5,"Classical Reader","매우 높음",EN_A,"연날리기와 홀로 있는 시간의 소중함을 다루며, 진정한 친구란 서로의 공간도 존중해 주는 존재임을 보여줍니다.","개구리가 혼자 있고 싶어 했을 때 두꺼비는 왜 걱정했고, 결국 두 친구는 어떤 시간을 보냈을까?"],
@@ -2111,6 +2389,155 @@
       ["E108","en","The Magician's Nephew","C.S. Lewis","문학·고전","부모 낭독","9세 추천",5.4,"Classical Reader","매우 높음",EN_A,"나니아 세계가 사자 아슬란의 노래로 창조되는 경이로운 순간을 디고리와 폴리의 눈으로 지켜보는 나니아 연대기의 서막입니다.","아슬란이 어둠 속에서 노래를 부르자 별과 나무, 동물들이 생겨나는 장면은 어떤 느낌이었니?"],
       ["E109","en","Mr. Popper's Penguins","Richard & Florence Atwater","문학·고전","부모 낭독","9세 추천",5.6,"Classical Reader","매우 높음",EN_A,"남극 탐험을 꿈꾸던 페인트공 포퍼 씨 집에 열두 마리 펭귄이 살게 되며 벌어지는 유쾌한 소동의 뉴베리 아너작입니다.","포퍼 씨가 펭귄들을 위해 집 안을 냉장고처럼 바꾸었을 때 가족들은 어떤 생활을 하게 되었을까?"],
       ["E110","en","The Lion, the Witch and the Wardrobe","C.S. Lewis","문학·고전","부모 낭독","9세 추천",5.7,"Classical Reader","매우 높음",EN_A,"옷장 너머 영원한 겨울의 나라 나니아에서 네 남매가 사자 아슬란과 함께 용기와 희생, 용서를 배우는 판타지 걸작입니다.","실수를 저지른 에드먼드를 구하기 위해 아슬란이 돌탁자에서 내린 선택은 어떤 의미였을까?"],
+      // ==================== ENGLISH EXTRA 147 (E111 ~ E257) ====================
+      ["E111","en","Frog and Toad All Year","Arnold Lobel","문학·고전","독립 읽기","8세 추천",2.6,"Classical Reader","매우 높음",EN_A,"겨울 썰매 타기부터 여름 아이스크림, 크리스마스이브까지 사계절 일상 속 개구리와 두꺼비의 따뜻한 우정을 담은 대표 초기 챕터북입니다.","두꺼비가 녹아내린 아이스크림을 뒤집어썼을 때 개구리와 동물 친구들은 어떤 반응을 보였니?"],
+      ["E112","en","Grasshopper on the Road","Arnold Lobel","문학·고전","독립 읽기","8세 추천",2.8,"Classical Reader","매우 높음",EN_A,"여유롭게 길을 걷는 메뚜기가 고집 센 벌레 이웃들을 만나며 보여주는 느긋한 지혜와 유머가 살아있는 우화집입니다.","길을 가다 만난 여러 곤충 친구들 가운데 가장 엉뚱하거나 재미있었던 친구는 누구였니?"],
+      ["E113","en","Small Pig","Arnold Lobel","문학·고전","독립 읽기","8세 추천",2.6,"Goodreads","매우 높음",EN_B,"농장 아주머니가 돼지우리까지 깨끗이 치워버리자 부드러운 진흙을 찾아 도시로 떠난 아기 돼지의 유쾌한 모험담입니다.","아기 돼지가 도시에서 진흙인 줄 알고 들어갔던 곳은 사실 무엇이었고, 어떻게 집으로 돌아왔지?"],
+      ["E114","en","The High-Rise Private Eyes: The Case of the Missing Monkey","Cynthia Rylant","문학·고전","독립 읽기","8세 추천",2.8,"Goodreads","높음",EN_B,"너구리 버니와 고양이 잭 콤비 탐정이 유쾌한 대화와 관찰력으로 사라진 원숭이 인형을 찾아내는 초기 추리 챕터북입니다.","버니와 잭이 카페에서 사라진 원숭이 인형을 찾기 위해 어떤 단서들을 차례대로 살펴보았니?"],
+      ["E115","en","Mercy Watson Fights Crime","Kate DiCamillo","문학·고전","독립 읽기","8세 추천",2.8,"Goodreads","매우 높음",EN_A,"한밤중 토스터를 훔치러 들어온 도둑을 버터 토스트 사랑 하나로 엉뚱하게 물리치는 돼지 머시의 유쾌한 소동입니다.","도둑 리로이가 머시 등에 올라타 로데오처럼 달리게 된 사연을 네 말로 재미있게 들려줄래?"],
+      ["E116","en","Mercy Watson: Princess in Disguise","Kate DiCamillo","문학·고전","독립 읽기","8세 추천",2.8,"Goodreads","매우 높음",EN_A,"할로윈 밤 공주 드레스를 입은 돼지 머시가 동네 이웃들과 고양이까지 휘말리게 만드는 재치 넘치는 이야기입니다.","머시가 공주 옷을 입기 싫어하다가도 결국 입고 이웃집을 돌아다니게 만든 가장 큰 유혹은 무엇이었지?"],
+      ["E117","en","Nate the Great Goes Undercover","Marjorie Weinman Sharmat","문학·고전","독립 읽기","8세 추천",2.6,"Classical Reader","매우 높음",EN_A,"밤마다 이웃집 쓰레기통을 뒤지는 범인을 잡기 위해 잠복 수사에 나선 소년 탐정 네이트의 논리적 추리가 빛납니다.","네이트가 쓰레기통 안에 숨어 기다리다 밝혀낸 의외의 범인은 누구였고, 어떻게 알아차렸니?"],
+      ["E118","en","Nate the Great and the Lost List","Marjorie Weinman Sharmat","문학·고전","독립 읽기","8세 추천",2.6,"Classical Reader","매우 높음",EN_A,"방학을 즐기려던 네이트가 친구 클로드의 사라진 장보기 목록을 찾아주며 차근차근 단서를 엮어내는 추리 동화입니다.","네이트가 사라진 장보기 목록에 적혀 있던 물건들을 어떻게 추리해 냈는지 기억나니?"],
+      ["E119","en","Nate the Great and the Phony Clue","Marjorie Weinman Sharmat","문학·고전","독립 읽기","8세 추천",2.7,"Classical Reader","매우 높음",EN_A,"찢어진 종이 조각을 두고 진짜 단서와 가짜 단서를 가려내는 과정을 통해 비판적 관찰력을 길러주는 명작입니다.","네이트가 찢어진 종이 조각의 글자를 보고 그것이 가짜 단서라는 걸 어떻게 깨달았을까?"],
+      ["E120","en","Commander Toad in Space","Jane Yolen","문학·고전","독립 읽기","8세 추천",2.8,"Classical Reader","높음",EN_B,"우주선 별파리호를 이끄는 두꺼비 선장이 물의 행성에서 거대한 괴물을 지혜롭게 따돌리는 재치 있는 SF 초기 챕터북입니다.","두꺼비 선장과 대원들이 깊은 물속 괴물 앞에서 싸우지 않고 어떻게 위기를 빠져나왔지?"],
+      ["E121","en","The Giving Tree","Shel Silverstein","문학·고전","독립 읽기","8세 추천",2.6,"Goodreads","매우 높음",EN_A,"소년을 위해 열매와 가지, 밑동까지 아낌없이 내어주는 나무의 조건 없는 사랑을 간결하고 시적인 영어 문장으로 전합니다.","나무가 소년에게 모든 것을 다 주고 밑동만 남았을 때도 여전히 행복했던 이유는 무엇이었을까?"],
+      ["E122","en","Uncle Elephant","Arnold Lobel","성품·관계","독립 읽기","8세 추천",2.6,"Classical Reader","매우 높음",EN_A,"부모님을 잠시 잃어버려 슬퍼하는 아기 코끼리를 다정한 이야기와 트럼펫 노래로 돌보아 주는 삼촌 코끼리의 따뜻한 사랑입니다.","삼촌 코끼리가 슬퍼하는 아기 코끼리를 웃게 만들기 위해 해 준 일 중 가장 따뜻했던 장면은 무엇이니?"],
+      ["E123","en","Father Bear Comes Home","Else Holmelund Minarik","성품·관계","독립 읽기","8세 추천",2.6,"Classical Reader","매우 높음",EN_A,"긴 항해를 마치고 집으로 돌아오는 아빠 곰을 기다리며 인어 이야기를 상상하는 아기 곰 가족의 정겨운 일상을 그립니다.","아빠 곰이 먼 바다에서 돌아왔을 때 아기 곰과 엄마 곰이 어떤 모습으로 맞이했는지 들려줄래?"],
+      ["E124","en","A Kiss for Little Bear","Else Holmelund Minarik","성품·관계","독립 읽기","8세 추천",2.6,"Classical Reader","매우 높음",EN_A,"할머니가 그림 선물에 대한 보답으로 보낸 뽀뽀가 숲속 동물들을 거쳐 전해지며 뜻밖의 결혼식까지 이어지는 사랑스러운 이야기입니다.","할머니의 뽀뽀가 암탉, 개구리, 고양이, 스컹크를 거치면서 어떤 재미있는 일이 벌어졌지?"],
+      ["E125","en","Little Bear's Friend","Else Holmelund Minarik","성품·관계","독립 읽기","8세 추천",2.6,"Classical Reader","매우 높음",EN_A,"여름방학 동안 숲속에서 만난 소녀 에밀리와 아기 곰이 우정을 쌓고 편지로 마음을 이어가는 서정적인 리더스 고전입니다.","에밀리가 학교로 돌아갈 때 아기 곰에게 남긴 선물과, 아기 곰이 에밀리에게 보낸 첫 편지 이야기를 해 줄래?"],
+      ["E126","en","Henry and Mudge and the Bedtime Thumps","Cynthia Rylant","성품·관계","독립 읽기","8세 추천",2.6,"Goodreads","매우 높음",EN_A,"낯선 시골 할머니 댁에서 머지가 사고를 칠까 걱정하던 헨리가 따뜻한 가족의 환대 속에 편안히 잠드는 이야기입니다.","시골 할머니 댁에서 머지가 아주 얌전하게 지낸 비결과 밤중에 들렸던 '쿵쿵' 소리의 정체는 무엇이었니?"],
+      ["E127","en","Mr. Putter & Tabby Walk the Dog","Cynthia Rylant","성품·관계","독립 읽기","8세 추천",2.8,"Classical Reader","매우 높음",EN_B,"발을 다친 이웃 티베리 할머니를 대신해 장난꾸러기 강아지 지크를 산책시키며 우정을 다지는 유쾌한 이야기입니다.","퍼터 할아버지가 말썽꾸러기 강아지 지크를 차분하게 산책시키기 위해 찾아낸 기발한 방법은 무엇이었니?"],
+      ["E128","en","Mr. Putter & Tabby Bake the Cake","Cynthia Rylant","성품·관계","독립 읽기","8세 추천",2.8,"Classical Reader","매우 높음",EN_B,"이웃 할머니에게 크리스마스 선물로 케이크를 구워드리려다 실패를 거듭하지만 진심으로 마음을 전하는 따뜻한 동화입니다.","퍼터 할아버지가 만든 케이크가 자꾸 망가졌는데도 티베리 할머니가 환하게 웃으신 이유는 무엇일까?"],
+      ["E129","en","Poppleton and Friends","Cynthia Rylant","성품·관계","독립 읽기","8세 추천",2.7,"Goodreads","매우 높음",EN_B,"아픈 친구를 위해 수프를 끓이고 함께 목욕탕과 바닷가에 가는 등 시골 마을 친구들과의 다정한 우정을 그립니다.","포플턴과 이웃 친구들이 서로를 챙겨주며 보낸 이야기 가운데 가장 다정하게 느껴진 장면은 어디야?"],
+      ["E130","en","Bink & Gollie","Kate DiCamillo & Alison McGhee","성품·관계","독립 읽기","8세 추천",2.6,"Goodreads","매우 높음",EN_A,"알록달록 양말을 사랑하는 빙크와 도도하지만 마음 따뜻한 골리가 서로의 다름을 존중하며 우정을 지키는 유쾌한 작품입니다.","성격이 정반대인 빙크와 골리가 다투고 나서도 다시 둘도 없는 단짝으로 돌아오는 비결은 무엇일까?"],
+      ["E131","en","Bedtime for Frances","Russell Hoban","성품·관계","독립 읽기","8세 추천",2.7,"Classical Reader","매우 높음",EN_A,"잠들기 싫어 호랑이와 거인을 핑계 대는 꼬마 오소리 프랜시스와 이를 의연하고 다정하게 대하는 부모의 고전 그림책입니다.","프랜시스가 자지 않으려고 자꾸 거실로 나올 때 아빠 오소리는 어떻게 프랜시스를 잠들게 했지?"],
+      ["E132","en","A Bargain for Frances","Russell Hoban","성품·관계","독립 읽기","8세 추천",2.8,"Classical Reader","매우 높음",EN_A,"친구 델마의 교묘한 거래에 속은 프랜시스가 재치 있게 정직함과 진정한 우정의 의미를 일깨워 주는 생활 고전입니다.","프랜시스가 친구 델마에게 속아 낡은 찻잔 세트를 샀을 때, 어떻게 지혜롭게 진짜 우정을 되찾았니?"],
+      ["E133","en","The Quarreling Book","Charlotte Zolotow","성품·관계","독립 읽기","8세 추천",2.9,"Classical Reader","높음",EN_B,"비 오는 아침 작은 짜증이 온 가족과 이웃에게 번졌다가 강아지의 다정한 장난 하나로 다시 친절로 바뀌는 고전입니다.","화난 마음이 사람들에게 차례로 옮겨가다 다시 웃음과 친절로 바뀌게 된 순간은 언제였지?"],
+      ["E134","en","Tap-Tap","Karen Lynn Williams","성품·관계","독립 읽기","8세 추천",2.9,"Classical Reader","높음",EN_C,"아이티 소녀 사시가 엄마와 오렌지를 팔아 모은 돈으로 동경하던 화려한 버스 '탭탭'을 처음 타보는 생생한 문화 그림책입니다.","사시가 시장에서 엄마를 열심히 도운 뒤 꿈에 그리던 탭탭 버스에 올랐을 때 어떤 기분이었을까?"],
+      ["E135","en","The Fire Cat","Esther Averill","성품·관계","독립 읽기","8세 추천",2.9,"Classical Reader","매우 높음",EN_B,"큰 일을 하고 싶던 말썽꾸러기 고양이 피클스가 소방서에서 훈련을 받으며 책임감 있는 영웅으로 성장하는 명작 리더스입니다.","장난만 치던 피클스가 소방서 대장님과 함께 진짜 멋진 소방 고양이로 거듭난 과정은 어땠니?"],
+      ["E136","en","The Bravest Dog Ever: The True Story of Balto","Natalie Standiford","역사·위인","독립 읽기","8세 추천",2.6,"Classical Reader","매우 높음",EN_B,"1925년 혹한과 눈보라를 뚫고 알래스카 놈 마을 아이들에게 디프테리아 약을 배달한 썰매개 발토의 감동 실화입니다.","앞이 보이지 않는 거센 눈보라 속에서 발토가 끝까지 길을 찾아 마을 사람들을 구해낸 이야기가 왜 감동적이었니?"],
+      ["E137","en","Buddy: The First Seeing Eye Dog","Eva Moore","역사·위인","독립 읽기","8세 추천",2.8,"Classical Reader","높음",EN_B,"시각장애인 청년 모리스 프랭크와 미국 최초의 안내견 버디가 세상의 편견을 깨고 자유를 열어간 감동적인 실화입니다.","버디가 주인 모리스를 안전하게 안내하며 사람들에게 안내견의 놀라운 능력을 증명한 장면은 어땠니?"],
+      ["E138","en","Abe Lincoln's Hat","Martha Brenner","역사·위인","독립 읽기","8세 추천",2.6,"Classical Reader","매우 높음",EN_B,"중요한 편지와 서류를 까만 실크 모자 속에 넣고 다녔던 변호사 시절 에이브러햄 링컨의 정직하고 소탈한 일화를 담았습니다.","링컨이 중요한 서류를 모자 속에 넣어 두었던 습관과 정직하게 사람들을 도왔던 일화를 말해 볼래?"],
+      ["E139","en","George the Drummer Boy","Nathaniel Benchley","역사·위인","독립 읽기","8세 추천",2.7,"Classical Reader","높음",EN_B,"미국 독립전쟁의 첫 전투를 영국군 어린 북잡이 소년 조지의 시선으로 균형 있게 그려낸 살아있는 역사 동화입니다.","소년 샘의 이야기와 반대로 영국군 북잡이 조지의 눈으로 본 그날 밤의 행군은 어떤 느낌이었니?"],
+      ["E140","en","The Josephina Story Quilt","Eleanor Coerr","역사·위인","독립 읽기","8세 추천",2.8,"Classical Reader","높음",EN_B,"캘리포니아로 향하는 마차 길에서 애완 암탉 조세피나와 함께한 추억을 퀼트 조각마다 수놓는 소녀 페이스의 이야기입니다.","페이스가 긴 개척 여행길의 기억들을 퀼트 조각에 하나씩 수놓은 이유는 무엇이었을까?"],
+      ["E141","en","Chang's Paper Pony","Eleanor Coerr","역사·위인","독립 읽기","8세 추천",2.8,"Classical Reader","높음",EN_B,"골드러시 시절 식당 일을 돕던 소년 창이 우연히 발견한 금조각을 정직하게 돌려주고 꿈꾸던 조랑말을 얻는 감동 실화풍 동화입니다.","창이 바닥에서 금조각을 발견했을 때 욕심을 내지 않고 정직하게 행동하자 어떤 좋은 일이 생겼니?"],
+      ["E142","en","Prairie School","Avi","역사·위인","독립 읽기","8세 추천",2.9,"Classical Reader","높음",EN_B,"1880년 콜로라도 대초원에서 공부를 싫어하던 소년 노아가 고모와 함께 자연을 관찰하며 읽기의 기쁨에 눈뜨는 작품입니다.","책 읽기를 지루해하던 노아가 고모의 특별한 수업을 들으면서 왜 공부에 흥미를 느끼게 되었을까?"],
+      ["E143","en","Greg's Microscope","Millicent E. Selsam","자연·과학","독립 읽기","8세 추천",2.6,"Classical Reader","높음",EN_C,"현미경을 선물받은 소년 그레그가 소금·설탕·실·양파 세포를 직접 들여다보며 미시 세계의 질서에 경탄하는 살아있는 과학책입니다.","그레그가 현미경으로 소금과 설탕, 양파 껍질을 들여다보았을 때 맨눈과 어떻게 다르게 보였니?"],
+      ["E144","en","Seeds and More Seeds","Millicent E. Selsam","자연·과학","독립 읽기","8세 추천",2.7,"Goodreads","높음",EN_C,"돌멩이와 구슬, 진짜 씨앗을 직접 흙에 심어 비교 실험하며 생명의 발아 원리를 스스로 깨닫는 탐구 동화입니다.","주인공 베니가 돌멩이와 구슬 대신 진짜 씨앗에서만 싹이 난다는 걸 어떻게 실험해 보았니?"],
+      ["E145","en","A Tree Is Nice","Janice May Udry","자연·과학","독립 읽기","8세 추천",2.7,"Goodreads","매우 높음",EN_A,"나무가 그늘과 열매, 새들의 둥지, 바람 막이가 되어주는 소중함을 시적인 글과 그림으로 노래한 칼데콧 수상작입니다.","책에 나온 나무의 여러 고마운 역할 가운데 네가 가장 좋아하는 나무의 선물은 무엇이니?"],
+      ["E146","en","The Listening Walk","Paul Showers","자연·과학","독립 읽기","8세 추천",2.7,"Goodreads","매우 높음",EN_A,"아빠와 강아지 곁에서 말없이 걸으며 발소리, 새소리, 바람 소리에 귀 기울이는 샬롯 메이슨식 자연 관찰 그림책입니다.","우리가 동네를 말없이 산책하며 귀를 기울인다면 어떤 작은 자연의 소리들을 들을 수 있을까?"],
+      ["E147","en","Water Is Water","Miranda Paul","자연·과학","독립 읽기","8세 추천",2.8,"Goodreads","매우 높음",EN_A,"물 한 방울이 수증기, 구름, 안개, 비, 얼음, 눈으로 모습을 바꾸며 사계절을 순환하는 과정을 시적으로 풀어낸 과학책입니다.","물이 뜨거운 여름과 추운 겨울에 각각 어떤 모습으로 변신하는지 차례대로 말해 볼래?"],
+      ["E148","en","A Nest Full of Eggs","Priscilla Belz Jenkins","자연·과학","독립 읽기","8세 추천",2.8,"Goodreads","매우 높음",EN_B,"창밖 나무에 울새 부부가 둥지를 틀고 푸른 알을 품어 아기 새가 날갯짓하기까지의 한 계절을 따뜻하게 관찰합니다.","엄마 아빠 울새가 둥지를 만들고 알에서 깨어난 아기 새들을 어떻게 정성껏 길러냈니?"],
+      ["E149","en","From Caterpillar to Butterfly","Deborah Heiligman","자연·과학","독립 읽기","8세 추천",2.9,"Goodreads","매우 높음",EN_A,"교실 유리병 속 작은 애벌레가 허물을 벗고 번데기를 거쳐 멋진 나비로 날아오르는 과정을 생생히 기록한 과학 그림책입니다.","애벌레가 번데기 속에서 나비로 변신한 뒤 아이들이 나비를 하늘로 보내준 이유는 무엇이었을까?"],
+      ["E150","en","The Big Snow","Berta & Elmer Hader","자연·과학","독립 읽기","8세 추천",2.9,"Classical Reader","매우 높음",EN_B,"기러기가 남쪽으로 날아간 뒤 숲속 동물들이 각자 겨울잠과 먹이를 준비하고 눈 속에서 봄을 기다리는 칼데콧 수상작입니다.","큰 눈이 내린 겨울날 숲속 동물들은 어떻게 추위를 견뎠고, 언덕 위 할아버지 할머니는 어떤 도움을 주었니?"],
+      ["E151","en","Curious George","H.A. Rey","그림책·예술","독립 읽기","8세 추천",2.6,"Classical Reader","매우 높음",EN_A,"호기심이 넘쳐 소방서와 풍선 가게에서 좌충우돌 소동을 일으키지만 미워할 수 없는 아기 원숭이 조지의 영원한 고전입니다.","조지가 호기심 때문에 벌인 여러 소동 가운데 가장 아슬아슬하거나 웃겼던 장면은 어디였니?"],
+      ["E152","en","Angus and the Ducks","Marjorie Flack","그림책·예술","독립 읽기","8세 추천",2.8,"Classical Reader","매우 높음",EN_B,"울타리 너머 꽥꽥 소리가 궁금해 집 밖으로 나선 스코티시 테리어 강아지 앵거스의 귀여운 모험을 그린 고전입니다.","호기심에 울타리 밖으로 나갔던 앵거스가 오리들을 만난 뒤 왜 급히 소파 밑으로 숨어 버렸지?"],
+      ["E153","en","The Paperboy","Dav Pilkey","그림책·예술","독립 읽기","8세 추천",2.9,"Goodreads","매우 높음",EN_A,"모두가 잠든 차가운 새벽, 반려견과 함께 묵묵히 신문을 배달하며 하루를 여는 소년의 성실함을 고요하게 그린 칼데콧 아너작입니다.","새벽 어둠 속에서 신문을 배달하고 집으로 돌아와 다시 침대에 누울 때 소년의 기분은 어땠을까?"],
+      ["E154","en","The Three Billy Goats Gruff","Paul Galdone","신화·전래","독립 읽기","8세 추천",2.9,"Classical Reader","매우 높음",EN_A,"다리 밑 무서운 트롤을 지혜와 용기로 물리치고 푸른 언덕으로 건너가는 염소 삼 형제의 노르웨이 전래 고전입니다.","작은 염소와 둘째 염소가 트롤을 따돌리고 큰 형 염소가 트롤을 물리친 과정을 들려줄래?"],
+      ["E155","en","The Little Red Hen","Paul Galdone","신화·전래","독립 읽기","8세 추천",2.9,"Classical Reader","매우 높음",EN_A,"게으른 동물 친구들 사이에서 묵묵히 밀을 심고 거두어 케이크를 굽는 빨간 암탉을 통해 성실함과 책임감을 배웁니다.","고양이, 개, 생쥐가 도와달라는 부탁을 자꾸 거절했다가 마지막에 어떤 교훈을 얻게 되었니?"],
+      ["E156","en","Skylark","Patricia MacLachlan","문학·고전","함께 읽기","8~9세 공통",3.2,"Classical Reader","매우 높음",EN_A,"《Sarah, Plain and Tall》의 감동 후속작으로, 극심한 가뭄과 이별의 위기 속에서도 서로를 향한 사랑으로 다시 모이는 가족의 이야기입니다.","가뭄 때문에 잠시 메인주로 떠났던 사라와 아이들이 초원의 아빠를 그리워하며 나눈 마음은 어땠니?"],
+      ["E157","en","Caleb's Story","Patricia MacLachlan","문학·고전","함께 읽기","8~9세 공통",3.3,"Classical Reader","높음",EN_B,"사라 가족의 3부작으로, 오래전 가족을 떠났던 할아버지가 돌아오며 갈등과 용서, 세대 간의 치유를 잔잔하게 그려냅니다.","케일럽이 낯선 할아버지에게 글 읽는 법을 알려주며 두 사람 사이가 어떻게 가까워졌을까?"],
+      ["E158","en","The Magic Finger","Roald Dahl","문학·고전","독립 읽기","8~9세 공통",3.1,"Goodreads","매우 높음",EN_A,"사냥을 즐기던 이웃 그레그 가족이 소녀의 마법 손가락에 걸려 오리 크기로 변해 역지사지를 깨닫는 재치 있는 풍자 동화입니다.","그레그 가족이 오리들의 처지가 되어 나무 위 둥지에서 하룻밤을 보낸 뒤 어떤 결심을 하게 되었니?"],
+      ["E159","en","Freckle Juice","Judy Blume","문학·고전","독립 읽기","8세 추천",3.1,"Goodreads","매우 높음",EN_A,"친구처럼 멋진 주근깨를 갖고 싶어 엉뚱한 비밀 주스를 사 마신 소년 앤드루가 자기 모습 그대로를 사랑하게 되는 유쾌한 챕터북입니다.","앤드루가 50센트를 주고 산 주근깨 주스를 마신 뒤 배탈이 나고 나서 무엇을 깨달았을까?"],
+      ["E160","en","The Littles","John Peterson","문학·고전","독립 읽기","8~9세 공통",3.3,"Goodreads","매우 높음",EN_A,"인간 가족의 집 벽 속에 사는 꼬마 리틀 가족이 새로 온 고양이와 생쥐에 맞서 지혜롭게 집을 지켜내는 아기자기한 모험담입니다.","몸집이 아주 작은 리틀 가족이 커다란 인간 집 속에서 살아남기 위해 지키는 규칙과 지혜는 무엇이었니?"],
+      ["E161","en","Jenny's Birthday Book","Esther Averill","문학·고전","독립 읽기","8세 추천",3.3,"Classical Reader","높음",EN_C,"빨간 스카프를 두른 고양이 제니가 고양이 클럽 친구들과 공원에서 흥겨운 생일 소풍을 즐기는 사랑스러운 고전 그림책입니다.","고양이 친구들이 제니의 생일을 축하하기 위해 공원에서 함께한 가장 즐거운 장면은 무엇이었니?"],
+      ["E162","en","Jenny and the Cat Club","Esther Averill","문학·고전","함께 읽기","8~9세 공통",3.7,"Classical Reader","높음",EN_C,"수줍음 많은 고양이 제니가 자신만의 특별한 재능인 피리 연주와 용기로 당당히 고양이 클럽의 일원이 되는 따뜻한 이야기입니다.","제니가 고양이 클럽에 들어가기 위해 두려움을 이겨내고 보여 준 자신만의 재능은 무엇이었니?"],
+      ["E163","en","The Yellow House Mystery","Gertrude Chandler Warner","문학·고전","함께 읽기","8~9세 공통",3.5,"Goodreads","매우 높음",EN_A,"박스카 네 남매가 할아버지 섬의 빈 노란 집에 숨겨진 40년 전 실종 사건의 단서를 차근차근 추적하는 건전한 추리 모험입니다.","네 남매가 노란 집에서 발견한 편지와 단서들을 따라가며 결국 누구를 찾아냈는지 이야기해 볼래?"],
+      ["E164","en","Surprise Island","Gertrude Chandler Warner","문학·고전","함께 읽기","8~9세 공통",3.8,"Classical Reader","매우 높음",EN_A,"할아버지 소유의 작은 섬에서 여름을 보내며 스스로 헛간을 꾸미고 박물관을 만드는 박스카 남매의 자립심 넘치는 모험입니다.","네 남매가 섬에서 만난 일꾼 조 아저씨의 진짜 정체가 밝혀졌을 때 어떤 기분이었을까?"],
+      ["E165","en","The Tale of Tom Kitten","Beatrix Potter","문학·고전","독립 읽기","8세 추천",3.6,"Classical Reader","매우 높음",EN_A,"손님을 맞으려 말끔히 차려입은 아기 고양이 남매가 정원에서 장난치다 오리들에게 옷을 빼앗기는 유쾌한 영국 고전입니다.","엄마가 곱게 입혀 준 옷을 다 잃어버린 톰과 여동생들에게 엄마는 어떤 처분을 내렸지?"],
+      ["E166","en","The Tale of Squirrel Nutkin","Beatrix Potter","문학·고전","함께 읽기","8~9세 공통",3.7,"Classical Reader","매우 높음",EN_B,"예의 바르게 도토리를 얻는 다른 다람쥐들과 달리 올빼미에게 수수께끼로 장난치다 꼬리를 잃는 넛킨의 교훈적인 우화입니다.","다른 다람쥐들은 올빼미에게 정중히 선물을 바쳤는데, 넛킨은 왜 자꾸 장난을 치다 혼이 났을까?"],
+      ["E167","en","The Tale of Benjamin Bunny","Beatrix Potter","문학·고전","함께 읽기","8~9세 공통",3.9,"Classical Reader","매우 높음",EN_A,"피터 래빗이 사촌 벤저민과 함께 맥그레거 아저씨 텃밭에 다시 몰래 들어가 잃어버린 외투와 신발을 되찾는 아슬아슬한 모험입니다.","고양이 때문에 바구니 아래 갇힌 피터와 벤저민을 누가 어떻게 구해 주었는지 들려줄래?"],
+      ["E168","en","The Tale of Two Bad Mice","Beatrix Potter","문학·고전","함께 읽기","8~9세 공통",3.9,"Classical Reader","높음",EN_B,"인형의 집 식탁에 놓인 음식이 석고 모형인 걸 알고 화가 나 소동을 벌였다가 나중에 은화로 값을 치르는 생쥐 부부 이야기입니다.","인형의 집을 어질러 놓았던 생쥐 부부가 나중에 잘못을 뉘우치고 어떤 방법으로 갚아 나갔니?"],
+      ["E169","en","The Tale of Johnny Town-Mouse","Beatrix Potter","문학·고전","함께 읽기","8~9세 공통",3.9,"Classical Reader","높음",EN_B,"우연히 도시로 가게 된 시골 쥐 티미와 시골을 방문한 도시 쥐 조니의 대조를 통해 각자 삶의 터전의 소중함을 유머러스하게 그립니다.","시골 쥐 티미와 도시 쥐 조니가 서로의 집에 놀러 갔을 때 왜 자기 고향이 제일 편하다고 느꼈을까?"],
+      ["E170","en","Gooney Bird Greene","Lois Lowry","문학·고전","함께 읽기","8~9세 공통",3.9,"Goodreads","매우 높음",EN_A,"독특한 옷차림의 전학생 구니 버드가 매혹적인 실화 이야기를 들려주며 반 친구들에게 스토리텔링의 요소를 깨닫게 해주는 작품입니다.","구니 버드가 들려준 '완전히 진짜인 이야기'들 가운데 가장 기발하고 놀라웠던 이야기는 무엇이었니?"],
+      ["E171","en","The One and Only Ivan","Katherine Applegate","문학·고전","함께 읽기","9세 추천",3.6,"Goodreads","매우 높음",EN_A,"쇼핑몰 우리에 살던 실버백 고릴라 이반이 아기 코끼리 루비에게 자유를 찾아주기 위해 그림을 그리는 실화 바탕 뉴베리 수상작입니다.","이반이 스텔라와의 약속을 지키기 위해 그림을 그려 사람들에게 전하고 싶었던 메시지는 무엇이었을까?"],
+      ["E172","en","Crenshaw","Katherine Applegate","문학·고전","함께 읽기","9세 추천",3.8,"Goodreads","매우 높음",EN_A,"가족의 경제적 어려움 속에 불안해하던 소년 잭슨 앞에 거대한 상상 고양이 크렌쇼가 나타나 진실을 마주할 용기를 주는 감동작입니다.","상상 친구 크렌쇼가 잭슨에게 다시 나타나 전해주려 했던 가장 중요한 용기는 무엇이었니?"],
+      ["E173","en","The Sword in the Tree","Clyde Robert Bulla","역사·위인","독립 읽기","8~9세 공통",3.0,"Classical Reader","높음",EN_B,"중세 영국에서 사악한 삼촌에게 성을 빼앗긴 소년 샨이 나무 속에 숨긴 아버지의 검을 들고 아서 왕에게 도움을 청하는 모험담입니다.","어린 샨이 아버지의 검을 숨겨두고 먼 길을 떠나 아서 왕 앞에서 당당히 진실을 밝힌 장면은 어땠니?"],
+      ["E174","en","Riding the Pony Express","Clyde Robert Bulla","역사·위인","독립 읽기","8~9세 공통",3.0,"Classical Reader","높음",EN_B,"1860년 서부 개척 시대, 부상당한 아버지를 대신해 소년 딕이 위험을 무릅쓰고 포니 익스프레스 우편 가방을 전달하는 역사 동화입니다.","딕이 말에 올라타 아버지를 대신해 우편물을 끝까지 전달하기로 결심했을 때 어떤 마음이었을까?"],
+      ["E175","en","Henry's Freedom Box","Ellen Levine","역사·위인","독립 읽기","8~9세 공통",3.0,"Classical Reader","매우 높음",EN_A,"노예 제도의 비극 속에서 자유를 찾아 스스로 나무 상자에 들어가 필라델피아로 우편 배송된 헨리 '박스' 브라운의 실화입니다.","헨리가 27시간 동안 어둡고 좁은 상자 속을 견뎌내고 마침내 자유의 땅에 도착했을 때 기분이 어땠을까?"],
+      ["E176","en","Me... Jane","Patrick McDonnell","역사·위인","독립 읽기","8세 추천",3.0,"Goodreads","매우 높음",EN_A,"장난감 침팬지 주빌리를 안고 마당의 닭과 나무를 관찰하던 어린 제인 구달이 아프리카로 향하는 꿈을 키운 따뜻한 전기 그림책입니다.","어린 제인이 닭장 속에 몇 시간씩 숨어 기다리면서까지 알고 싶었던 자연의 비밀은 무엇이었니?"],
+      ["E177","en","How to Make an Apple Pie and See the World","Marjorie Priceman","역사·위인","독립 읽기","8세 추천",3.1,"Classical Reader","매우 높음",EN_A,"동네 마트가 문을 닫자 이탈리아의 밀, 프랑스의 닭, 스리랑카의 계피를 구하러 세계를 일주하는 유쾌한 살아있는 지리 그림책입니다.","사과파이 재료를 구하기 위해 들른 여러 나라 가운데 네가 가장 가보고 싶은 나라와 그곳의 특산물은 무엇이니?"],
+      ["E178","en","A Lion to Guard Us","Clyde Robert Bulla","역사·위인","함께 읽기","8~9세 공통",3.2,"Classical Reader","높음",EN_B,"1609년 런던의 세 남매가 버지니아 제임스타운에 있는 아버지를 찾아 난파와 고난을 헤치고 항해하는 실화 바탕 역사 소설입니다.","세 남매가 험난한 항해와 난파선 위기 속에서도 끝까지 간직했던 사자 문고리는 어떤 의미였을까?"],
+      ["E179","en","The Secret Valley","Clyde Robert Bulla","역사·위인","독립 읽기","8~9세 공통",3.2,"Classical Reader","높음",EN_B,"1849년 금을 찾아 캘리포니아로 떠난 데이비스 가족이 사금 대신 고양이와 평화로운 계곡에서 진짜 보물을 발견하는 이야기입니다.","데이비스 가족이 황금을 찾지 못했는데도 왜 그 계곡을 세상에서 가장 소중한 보물이라고 느꼈을까?"],
+      ["E180","en","White Bird","Clyde Robert Bulla","역사·위인","함께 읽기","8~9세 공통",3.2,"Classical Reader","높음",EN_B,"외딴 테네시 계곡에서 엄격한 양아버지와 살던 소년 존 토마스가 잃어버린 흰 까마귀를 찾아 세상과 사랑을 배우는 감동 동화입니다.","존 토마스가 흰 까마귀를 되찾기 위해 낯선 도시로 나섰을 때, 양아버지와의 관계는 어떻게 바뀌었니?"],
+      ["E181","en","Viking Adventure","Clyde Robert Bulla","역사·위인","함께 읽기","8~9세 공통",3.3,"Classical Reader","높음",EN_B,"노르웨이 바이킹 소년 시구르드가 엄격한 훈련을 거쳐 전설의 땅 빈란드를 향해 거친 북대서양을 항해하는 역사 모험담입니다.","시구르드가 험난한 항해 속에서 두려움을 이겨내고 고향으로 돌아와 전한 가장 값진 이야기는 무엇이었니?"],
+      ["E182","en","Martin's Big Words","Doreen Rappaport","역사·위인","독립 읽기","8~9세 공통",3.4,"Goodreads","매우 높음",EN_A,"미움 대신 사랑과 비폭력의 힘으로 인종 차별에 맞선 마틴 루터 킹 목사의 위대한 말과 삶을 아름다운 콜라주로 담은 칼데콧 아너작입니다.","마틴 루터 킹 목사님이 세상을 바꾸기 위해 선택한 '큰 말(Big Words)' 가운데 가장 마음에 남은 문장은 무엇이니?"],
+      ["E183","en","A New Coat for Anna","Harriet Ziefert","역사·위인","독립 읽기","8~9세 공통",3.5,"Classical Reader","매우 높음",EN_A,"전쟁 직후 돈이 없던 어머니가 귀한 물건들을 양털·방적·염색·재단과 차례로 물물교환해 딸의 빨간 외투를 만들어 주는 실화입니다.","안나의 빨간 외투가 완성되기까지 어머니와 마을 장인들이 어떤 과정을 거쳐 힘을 보태어 주었니?"],
+      ["E184","en","Boxes for Katje","Candace Fleming","역사·위인","독립 읽기","8~9세 공통",3.5,"Classical Reader","매우 높음",EN_B,"2차 대전 직후 궁핍한 네덜란드 소녀 카티에와 미국 소녀 로지가 구호 소포와 튤립 구근으로 국경을 넘어 나눈 감동 실화입니다.","카티에와 마을 사람들이 로지에게 보낸 소포에 대한 감사를 어떤 아름다운 방법으로 전했는지 들려줄래?"],
+      ["E185","en","Squanto, Friend of the Pilgrims","Clyde Robert Bulla","역사·위인","함께 읽기","8~9세 공통",3.6,"Classical Reader","높음",EN_B,"유럽으로 끌려가는 고난을 겪고도 고향으로 돌아와 굶주린 순례자들에게 농사법과 생존 지혜를 나누어 준 스콴토의 감동 전기입니다.","스콴토가 많은 어려움을 겪고도 플리머스에 도착한 순례자들을 기꺼이 도와준 마음은 어떤 것이었을까?"],
+      ["E186","en","The Watcher: Jane Goodall's Life with the Chimps","Jeanette Winter","역사·위인","함께 읽기","8~9세 공통",3.8,"Goodreads","매우 높음",EN_A,"곰베 숲에서 조용히 기다리며 침팬지들의 친구가 되고, 자연 보호를 위해 전 세계를 누빈 제인 구달 박사의 삶을 시적으로 담았습니다.","제인 구달이 숲속에서 침팬지들과 친구가 되기 위해 가장 중요하게 지킨 태도는 무엇이었니?"],
+      ["E187","en","The Thanksgiving Story","Alice Dalgliesh","역사·위인","함께 읽기","8~9세 공통",3.9,"Classical Reader","높음",EN_B,"메이플라워호에 탄 홉킨스 가족의 시선으로 대서양 항해, 힘든 첫 겨울, 그리고 감사의 축제를 생생히 그려낸 칼데콧 아너작입니다.","홉킨스 가족이 긴 항해와 추운 첫 겨울을 이겨내고 첫 수확 잔치를 열었을 때 어떤 마음이었을까?"],
+      ["E188","en","An Egg Is Quiet","Dianna Hutts Aston","자연·과학","독립 읽기","8~9세 공통",3.2,"Goodreads","매우 높음",EN_A,"벌새의 작은 알부터 타조와 상어, 곤충의 알까지 다양한 크기·색깔·모양 속에 숨은 생명의 신비를 정밀한 세밀화로 담은 명작입니다.","책 속에 나온 수많은 알들 가운데 가장 신기한 모양이나 위장 색깔을 가진 알은 어떤 동물의 알이었니?"],
+      ["E189","en","Feel the Wind","Arthur Dorros","자연·과학","독립 읽기","8~9세 공통",3.3,"Goodreads","매우 높음",EN_B,"공기가 데워지고 움직이며 바람이 생기는 원리와 바람이 씨앗을 퍼뜨리고 풍차를 돌리는 힘을 명쾌하게 설명하는 과학 그림책입니다.","눈에 보이지 않는 바람이 왜 생기는지, 그리고 바람이 우리 생활과 자연에 어떤 일을 하는지 설명해 볼래?"],
+      ["E190","en","What Makes a Magnet?","Franklyn M. Branley","자연·과학","독립 읽기","8~9세 공통",3.3,"Goodreads","매우 높음",EN_A,"클립과 나침반을 활용한 즐거운 실험을 통해 자석의 극성과 지구 자기장의 비밀을 스스로 발견하게 하는 살아있는 과학 입문서입니다.","자석이 끌어당기는 물건과 끌어당기지 못하는 물건의 차이, 그리고 나침반이 항상 북쪽을 가리키는 이유를 말해 볼래?"],
+      ["E191","en","Follow the Water from Brook to Ocean","Arthur Dorros","자연·과학","독립 읽기","8~9세 공통",3.4,"Goodreads","매우 높음",EN_B,"산속 작은 옹달샘과 시냇물이 모여 강이 되고 협곡을 깎아 바다에 이르기까지의 여정을 생생한 지리 개념과 함께 들려줍니다.","작은 시냇물이 바다까지 흘러가는 동안 지형과 물줄기의 모습이 어떻게 달라졌는지 차례대로 말해 줄래?"],
+      ["E192","en","What Is the World Made Of?","Kathleen Weidner Zoehfeld","자연·과학","독립 읽기","8~9세 공통",3.4,"Goodreads","매우 높음",EN_A,"고체·액체·기체 세 가지 물질의 상태가 온도에 따라 어떻게 변하는지 일상 속 친숙한 비유와 유머로 풀어낸 물리 그림책입니다.","우리 집 부엌에서 찾아볼 수 있는 고체, 액체, 기체의 예를 하나씩 들어 설명해 줄래?"],
+      ["E193","en","Monarch Butterfly","Gail Gibbons","자연·과학","독립 읽기","8~9세 공통",3.4,"Goodreads","매우 높음",EN_A,"제왕나비의 알·애벌레·번데기·성충 한살이와 겨울을 나기 위해 수천 km를 날아가는 경이로운 대이동을 명료한 그림으로 보여줍니다.","작고 가벼운 제왕나비가 가을마다 수천 킬로미터를 날아 따뜻한 남쪽으로 이동하는 여정이 어땠니?"],
+      ["E194","en","Verdi","Janell Cannon","자연·과학","독립 읽기","8~9세 공통",3.4,"Goodreads","매우 높음",EN_A,"느릿느릿한 초록 어른 뱀이 되기 싫어 노란 몸을 유지하려 애쓰던 아기 비단뱀 베르디가 성장의 지혜를 배우는 생태 이야기입니다.","베르디가 초록색 어른 뱀으로 변해가면서도 어릴 적의 호기심과 용기를 잃지 않은 모습은 어땠니?"],
+      ["E195","en","Stellaluna","Janell Cannon","자연·과학","독립 읽기","8~9세 공통",3.5,"Goodreads","매우 높음",EN_A,"부엉이 공격으로 엄마를 잃고 새 둥지에서 자란 아기 과일박쥐 스텔라루나가 새 친구들과 다름을 넘어 깊은 우정을 나누는 걸작입니다.","박쥐인 스텔라루나와 아기 새들은 서로 어떤 점이 달랐지만 어떻게 계속 소중한 친구로 지낼 수 있었을까?"],
+      ["E196","en","Over and Under the Snow","Kate Messner","자연·과학","독립 읽기","8~9세 공통",3.5,"Goodreads","매우 높음",EN_A,"아빠와 스키를 타며 걷는 고요한 설원 위, 그리고 눈 이불 아래 비밀 공간(Subnivean zone)에서 살아 숨 쉬는 동물들의 생태를 그립니다.","우리가 밟고 지나가는 차가운 눈밭 아래에서 작은 동물들은 어떻게 따뜻하게 겨울을 보내고 있었니?"],
+      ["E197","en","Up in the Garden and Down in the Dirt","Kate Messner","자연·과학","독립 읽기","8~9세 공통",3.5,"Goodreads","매우 높음",EN_A,"할머니와 가꾸는 텃밭 위의 꽃과 채소, 그리고 흙 속에서 묵묵히 땅을 살리는 지렁이·곤충들의 공생을 계절 따라 관찰합니다.","우리가 잘 보지 못하는 흙 속의 지렁이와 벌레들이 텃밭 식물들을 위해 어떤 중요한 일을 하고 있었니?"],
+      ["E198","en","Sunshine Makes the Seasons","Franklyn M. Branley","자연·과학","독립 읽기","8~9세 공통",3.5,"Goodreads","매우 높음",EN_B,"오렌지와 연필, 손전등 비유를 통해 기울어진 지구가 태양 주위를 돌며 사계절을 만들어 내는 천문 원리를 명쾌하게 알려줍니다.","지구가 태양에 가까워서가 아니라 기울어져 돌기 때문에 여름과 겨울이 생긴다는 원리를 네 말로 설명해 볼래?"],
+      ["E199","en","Chickens Aren't the Only Ones","Ruth Heller","자연·과학","독립 읽기","8~9세 공통",3.5,"Goodreads","매우 높음",EN_A,"새뿐만 아니라 파충류, 양서류, 물고기, 곤충, 심지어 오리너구리까지 알을 낳는 모든 난생 동물의 세계를 리듬감 있게 소개합니다.","닭과 새 말고도 알을 낳아 새끼를 기르는 동물들 중 네가 가장 의외라고 느낀 동물은 누구였니?"],
+      ["E200","en","The Magic School Bus Inside the Earth","Joanna Cole","자연·과학","독립 읽기","8~9세 공통",3.6,"Goodreads","매우 높음",EN_A,"프리즐 선생님의 마법 스쿨버스를 타고 지각·화성암·퇴적암·맨틀을 지나 화산으로 분출되기까지 지구과학을 신나게 탐험합니다.","땅속 깊이 내려가면서 만난 세 가지 암석(화성암·퇴적암·변성암)이나 지구 중심의 모습 중 가장 신기했던 것은 무엇이니?"],
+      ["E201","en","Crinkleroot's Guide to Knowing Animal Habitats","Jim Arnosky","자연·과학","함께 읽기","8~9세 공통",3.8,"Goodreads","높음",EN_C,"자연 박사 크링클루트 할아버지와 습지·숲·초원·산악 지대를 걸으며 각 서식지에 알맞게 살아가는 야생동물들을 만나는 관찰서입니다.","습지, 숲, 초원처럼 서로 다른 서식지에는 각각 어떤 동물들이 왜 그곳을 집으로 삼아 살아가고 있었니?"],
+      ["E202","en","The Planets in Our Solar System","Franklyn M. Branley","자연·과학","함께 읽기","8~9세 공통",3.8,"Goodreads","매우 높음",EN_A,"태양계 여덟 행성의 크기와 공전 주기, 온도 차이를 생생한 비교와 모형 만들기 아이디어로 풀어낸 살아있는 우주 입문서입니다.","태양계 행성들 가운데 지구에만 생명체가 살기 좋은 조건이 갖추어진 이유는 무엇이라고 생각하니?"],
+      ["E203","en","Galimoto","Karen Lynn Williams","성품·관계","독립 읽기","8세 추천",3.0,"Classical Reader","높음",EN_C,"아프리카 말라위 소년 콘디가 동네 구석구석에서 철사 조각을 모아 자신만의 멋진 장난감 차 '갈리모토'를 완성하는 창의와 끈기의 이야기입니다.","사람들이 어렵다고 말할 때도 콘디가 포기하지 않고 철사를 모아 멋진 갈리모토를 완성한 과정은 어땠니?"],
+      ["E204","en","Shoeshine Girl","Clyde Robert Bulla","성품·관계","독립 읽기","8~9세 공통",3.0,"Classical Reader","높음",EN_B,"제멋대로였던 소녀 사라가 구두닦이 가게 알 할아버지 곁에서 스스로 일하는 보람과 타인을 배려하는 마음을 배우는 감동 성장기입니다.","처음에는 용돈만 벌려고 구두닦이 일을 시작한 사라가 알 할아버지를 도우며 어떻게 변해 갔니?"],
+      ["E205","en","The Paint Brush Kid","Clyde Robert Bulla","성품·관계","독립 읽기","8~9세 공통",3.1,"Classical Reader","높음",EN_B,"《The Chalk Box Kid》의 후속작으로, 그림을 사랑하는 그레고리가 외로운 이웃 할아버지의 집을 지켜내기 위해 붓을 드는 따뜻한 우정담입니다.","그레고리가 분필 대신 페인트 붓을 들고 이웃 할아버지를 돕기 위해 어떤 멋진 일을 해냈니?"],
+      ["E206","en","Ira Sleeps Over","Bernard Waber","성품·관계","독립 읽기","8세 추천",3.1,"Goodreads","매우 높음",EN_A,"친구 집에서 처음 자게 된 아이라가 애착 곰 인형을 챙겨갈지 고민하다 친구도 같은 비밀이 있음을 알게 되는 정겨운 성장 그림책입니다.","아이라가 친구 레지에게 놀림받을까 봐 걱정했던 곰 인형 문제가 밤중에 어떻게 유쾌하게 풀렸지?"],
+      ["E207","en","Blaze and the Forest Fire","C.W. Anderson","성품·관계","독립 읽기","8세 추천",3.2,"Classical Reader","높음",EN_C,"산책 중 숲속 산불을 발견한 소년 빌리와 조랑말 블레이즈가 위험한 돌담을 뛰어넘어 마을에 불을 알리고 농장을 구하는 이야기입니다.","빌리와 블레이즈가 산불을 발견했을 때 두려움을 이겨내고 마을 사람들을 구한 용기 있는 행동을 들려줄래?"],
+      ["E208","en","Last Stop on Market Street","Matt de la Peña","성품·관계","독립 읽기","8~9세 공통",3.3,"Goodreads","매우 높음",EN_A,"왜 차가 없냐고 투정하는 손자 CJ에게 할머니가 버스 안 음악과 이웃의 아름다움, 무료 급식소 봉사의 기쁨을 일깨워 주는 뉴베리 수상작입니다.","버스에서 불평하던 CJ가 할머니의 눈으로 세상을 바라보며 발견한 아름다운 것들은 무엇이었니?"],
+      ["E209","en","Bread and Jam for Frances","Russell Hoban","성품·관계","독립 읽기","8세 추천",3.4,"Classical Reader","매우 높음",EN_A,"빵과 잼만 먹겠다고 고집하던 꼬마 오소리 프랜시스가 엄마의 지혜로운 대처 덕분에 다양한 음식의 즐거움을 깨닫는 유쾌한 고전입니다.","엄마가 매 끼니마다 빵과 잼만 차려주자 프랜시스의 마음은 어떻게 바뀌게 되었지?"],
+      ["E210","en","The Little Engine That Could","Watty Piper","성품·관계","독립 읽기","8세 추천",3.5,"Classical Reader","매우 높음",EN_A,"산 너머 아이들에게 장난감과 음식을 전하기 위해 '나는 할 수 있어'를 되뇌며 험한 언덕을 넘는 작은 파란 기관차의 고전입니다.","크고 힘센 기관차들이 모두 거절한 일을 작고 약한 파란 기관차가 해낼 수 있었던 힘은 무엇이었을까?"],
+      ["E211","en","Thunder Cake","Patricia Polacco","성품·관계","독립 읽기","8~9세 공통",3.5,"Goodreads","매우 높음",EN_A,"천둥소리를 무서워하던 손녀와 함께 폭풍이 오기 전에 재료를 모아 케이크를 구우며 두려움을 용기로 바꾸어 주는 할머니의 사랑입니다.","할머니가 천둥 번개를 무서워하던 손녀와 함께 썬더 케이크를 만들며 가르쳐 준 용기의 비밀은 무엇이었니?"],
+      ["E212","en","When I Was Young in the Mountains","Cynthia Rylant","성품·관계","함께 읽기","8~9세 공통",3.6,"Classical Reader","매우 높음",EN_A,"애팔래치아 산골 조부모님과 함께한 소박하고 풍요로운 유년 시절의 기억을 따뜻한 시선으로 담아낸 칼데콧 아너작입니다.","산골 할아버지 할머니 댁에서 보낸 일상 가운데 주인공이 가장 소중하게 기억한 순간은 무엇이었니?"],
+      ["E213","en","The Biggest Bear","Lynd Ward","성품·관계","함께 읽기","8~9세 공통",3.7,"Classical Reader","매우 높음",EN_B,"아기 곰을 집으로 데려와 키우던 소년 조니가 거대해진 곰을 숲으로 돌려보내며 생명에 대한 책임과 사랑을 배우는 칼데콧 수상작입니다.","마을에 자꾸 말썽을 일으킨 곰을 숲에 두고 돌아서야 했을 때 조니의 마음은 어땠고, 마지막엔 어떤 결말을 맞았니?"],
+      ["E214","en","Brave Irene","William Steig","성품·관계","함께 읽기","8~9세 공통",3.9,"Classical Reader","매우 높음",EN_A,"병든 엄마를 대신해 거센 눈보라를 뚫고 공작 부인의 무도회 드레스를 배달해 내는 소녀 아이린의 불굴의 용기를 그린 명작입니다.","눈보라가 드레스 상자를 날려버리고 발목까지 다쳤는데도 아이린이 끝까지 포기하지 않았던 힘은 무엇이었을까?"],
+      ["E215","en","Harold and the Purple Crayon","Crockett Johnson","그림책·예술","독립 읽기","8세 추천",3.0,"Classical Reader","매우 높음",EN_A,"보라색 크레파스 한 자루로 달과 길, 바다와 용, 그리고 돌아올 침대까지 스스로 그려내는 무한한 상상력의 고전입니다.","해럴드가 보라색 크레파스로 위기를 넘기고 마침내 자기 방 창문을 찾아낸 과정을 들려줄래?"],
+      ["E216","en","Alexander and the Wind-Up Mouse","Leo Lionni","그림책·예술","독립 읽기","8세 추천",3.0,"Goodreads","매우 높음",EN_A,"인기 많은 태엽 장난감 쥐 윌리를 부러워하던 진짜 생쥐 알렉산더가 버려질 위기에 처한 친구를 위해 소원을 양보하는 칼데콧 아너작입니다.","알렉산더가 마법 도마뱀에게 보라색 조약돌을 건네며 자기가 아니라 친구 윌리를 위해 빌었던 소원은 무엇이었지?"],
+      ["E217","en","Harry the Dirty Dog","Gene Zion","그림책·예술","독립 읽기","8세 추천",3.1,"Classical Reader","매우 높음",EN_A,"목욕이 싫어 솔을 묻고 도망쳤다 새까만 개가 되어 가족조차 못 알아보게 되자 스스로 목욕 솔을 찾아오는 해리의 유쾌한 고전입니다.","새까맣게 변한 해리가 자기가 진짜 해리라는 걸 가족들에게 증명하기 위해 마지막에 무엇을 파냈니?"],
+      ["E218","en","Madeline's Rescue","Ludwig Bemelmans","그림책·예술","독립 읽기","8세 추천",3.2,"Classical Reader","매우 높음",EN_A,"센강에 빠진 마들렌을 구해준 떠돌이 개 제네비브가 학교에서 쫓겨났다가 기쁜 소식과 함께 돌아오는 칼데콧 수상작입니다.","제네비브가 쫓겨난 뒤 다시 학교로 돌아왔을 때 열두 명의 소녀들이 더 이상 싸우지 않게 된 이유는 무엇이었지?"],
+      ["E219","en","Mirette on the High Wire","Emily Arnold McCully","그림책·예술","함께 읽기","8~9세 공통",3.6,"Classical Reader","매우 높음",EN_A,"두려움 때문에 줄타기를 멈춘 전설의 곡예사 벨리니에게 파리 하숙집 소녀 미레트가 다시 용기를 일깨워 주는 칼데콧 수상작입니다.","줄 위에서 두려움에 멈춰 선 벨리니 선생님을 위해 미레트가 한 용기 있는 행동은 무엇이었니?"],
+      ["E220","en","Lon Po Po","Ed Young","신화·전래","함께 읽기","8~9세 공통",3.5,"Classical Reader","매우 높음",EN_A,"중국판 빨간 모자 민담을 세 자매의 침착한 지혜와 신비로운 동양화풍 파스텔화로 재탄생시킨 칼데콧 수상작입니다.","할머니로 변장한 늑대의 정체를 눈치챈 큰언니 샹이 동생들과 함께 어떻게 늑대를 물리쳤지?"],
+      ["E221","en","The Empty Pot","Demi","신화·전래","독립 읽기","8~9세 공통",3.8,"Classical Reader","매우 높음",EN_A,"황제가 나눠준 씨앗에서 싹이 나지 않자 빈 화분을 정직하게 바친 소년 핑이 다음 황제로 선택받는 감동적인 중국 전래입니다.","다른 아이들이 모두 화려한 꽃을 들고 왔을 때 핑이 빈 화분을 그대로 들고 간 용기는 어떤 결과를 가져왔니?"],
+      ["E222","en","The Mitten","Jan Brett","신화·전래","독립 읽기","8세 추천",3.9,"Classical Reader","매우 높음",EN_A,"할머니가 떠주신 하얀 벙어리장갑이 눈밭에 떨어지자 두더지부터 거대한 곰까지 모여드는 우크라이나 민담을 섬세한 테두리 그림으로 담았습니다.","커다란 곰까지 들어가 있던 벙어리장갑이 마지막에 아주 작은 생쥐 때문에 어떻게 하늘로 날아올랐지?"],
+      ["E223","en","The Enormous Crocodile","Roald Dahl","문학·고전","함께 읽기","8~9세 공통",4.0,"Goodreads","매우 높음",EN_A,"아이들을 잡아먹으려 야자수와 시소, 벤치로 변장하는 욕심쟁이 악어의 계략을 숲속 동물들이 힘을 합쳐 막아내는 유쾌한 동화입니다.","욕심쟁이 악어가 펼친 변장 속임수들을 숲속 동물 친구들이 어떻게 번번이 눈치채고 막아냈지?"],
+      ["E224","en","The Hotel Cat","Esther Averill","문학·고전","함께 읽기","9세 추천",4.0,"Classical Reader","높음",EN_C,"로열 호텔 보일러실에 사는 친절한 고양이 톰이 폭풍우 속 길 잃은 고양이 가족을 도우며 펼쳐지는 따뜻하고 우아한 고전입니다.","호텔 고양이 톰이 낯선 손님 고양이들을 대접하고 어려움을 도와주는 모습에서 어떤 따뜻함이 느껴졌니?"],
+      ["E225","en","The Bears' House","Marilyn Sachs","문학·고전","함께 읽기","9세 추천",4.1,"Goodreads","높음",EN_B,"아픈 엄마와 어린 동생을 돌보며 힘겨운 현실을 버티는 소녀 프랜 엘렌이 교실의 곰 인형 집을 통해 마음을 지키는 깊은 성장 소설입니다.","프랜 엘렌이 힘겨운 현실 속에서도 아기 동생 플로라를 끝까지 지켜내려 했던 마음은 어땠을까?"],
+      ["E226","en","Lafcadio, the Lion Who Shot Back","Shel Silverstein","문학·고전","함께 읽기","9세 추천",4.3,"Goodreads","매우 높음",EN_A,"사냥꾼의 총을 빼앗아 명사수가 되고 도시의 대스타가 된 사자 라프카디오가 문명과 본성 사이에서 진짜 자아를 되묻는 철학적 우화입니다.","마시멜로를 먹고 양복을 입은 유명 스타가 된 라프카디오가 다시 초원으로 돌아갔을 때 왜 혼란스러웠을까?"],
+      ["E227","en","Esio Trot","Roald Dahl","문학·고전","함께 읽기","9세 추천",4.4,"Goodreads","매우 높음",EN_A,"수줍은 호피 씨가 아래층 실버 부인의 마음을 얻기 위해 거북이 알피가 자라는 기발한 마법(?)을 꾸미는 따뜻하고 재치 있는 동화입니다.","호피 씨가 거북이 알피가 점점 커 보이게 하려고 준비한 기발한 작전과 거꾸로 된 주문의 비밀을 말해 볼래?"],
+      ["E228","en","The Good Master","Kate Seredy","문학·고전","부모 낭독","9세 추천",4.4,"Classical Reader","높음",EN_C,"부다페스트의 말괄량이 소녀 케이트가 헝가리 대초원 큰아버지 농장에서 자연과 가족의 사랑을 통해 성장하는 뉴베리 아너작입니다.","처음엔 거칠고 고집 세던 케이트가 큰아버지의 따뜻한 기다림 속에서 어떻게 밝고 사랑스러운 아이로 바뀌었니?"],
+      ["E229","en","Toys Go Out","Emily Jenkins","문학·고전","함께 읽기","8~9세 공통",4.4,"Goodreads","매우 높음",EN_A,"배낭 속에서 소곤대는 가오리·물소·공 인형 세 친구가 세상과 우정, 변화에 대한 두려움을 함께 헤쳐 나가는 사랑스러운 챕터북입니다.","세 장난감 친구들이 각자 어떤 성격을 가졌고, 럼피가 세탁기 속으로 들어갔을 때 어떤 모험을 겪었니?"],
+      ["E230","en","The House at Pooh Corner","A.A. Milne","문학·고전","부모 낭독","9세 추천",4.5,"Classical Reader","매우 높음",EN_A,"통통 튀는 티거의 등장과 푸 막대기 놀이, 그리고 학교로 떠나는 크리스토퍼 로빈과의 애틋한 작별을 담은 100에이커 숲의 걸작입니다.","크리스토퍼 로빈이 자라면서 숲을 떠나야 할 때 푸에게 남긴 약속은 어떤 마음이었을까?"],
+      ["E231","en","Gooseberry Park","Cynthia Rylant","문학·고전","함께 읽기","9세 추천",4.5,"Classical Reader","높음",EN_B,"거대한 폭풍우로 둥지를 잃은 아기 다람쥐들을 구하기 위해 래브라도 개, 까마귀, 소라게가 힘을 합치는 가슴 뭉클한 모험 소설입니다.","폭풍우 속에서 아기 다람쥐들을 구하기 위해 스텀피의 동물 친구들이 각자 어떤 용기를 발휘했니?"],
+      ["E232","en","The Little Wooden Doll","Margery Williams Bianco","문학·고전","함께 읽기","8~9세 공통",4.5,"Classical Reader","높음",EN_C,"오랜 세월 다락방에 버려졌던 낡은 나무 인형이 생쥐와 거미, 새들의 정성 어린 도움으로 새 옷을 입고 소녀를 만나는 아름다운 고전입니다.","다락방의 작은 생물들이 낡은 나무 인형을 위해 거미줄과 꽃잎으로 어떤 선물을 만들어 주었니?"],
+      ["E233","en","Twenty and Ten","Claire Huchet Bishop","역사·위인","함께 읽기","9세 추천",4.0,"Classical Reader","높음",EN_B,"2차 세계대전 중 프랑스 산골 학교의 아이들 스무 명이 나치 군인의 눈을 피해 유대인 아이 열 명을 지혜롭게 지켜낸 감동 실화입니다.","초콜릿으로 유혹하는 군인들 앞에서도 프랑스 아이들이 끝까지 유대인 친구들의 비밀을 지켜낸 용기는 어땠니?"],
+      ["E234","en","The Glorious Flight","Alice & Martin Provensen","역사·위인","함께 읽기","8~9세 공통",4.0,"Classical Reader","매우 높음",EN_B,"열 번 넘게 비행기가 부서지는 실패를 딛고 1909년 인류 최초로 영국 해협을 비행 횡단한 루이 블레리오의 도전 실화 (칼데콧 수상작)입니다.","블레리오 아저씨가 비행기를 만들다 계속 넘어지고 부서져도 11번째까지 포기하지 않았던 원동력은 무엇이었을까?"],
+      ["E235","en","On a Beam of Light: A Story of Albert Einstein","Jennifer Berne","역사·위인","독립 읽기","8~9세 공통",4.0,"Goodreads","매우 높음",EN_A,"말이 늦었지만 나침반과 빛에 대한 끝없는 상상과 질문으로 우주의 비밀을 열어젖힌 알베르트 아인슈타인의 호기심을 그린 그림책입니다.","어린 아인슈타인이 아빠에게 선물받은 나침반을 보며 품었던 가장 큰 궁금증은 무엇이었니?"],
+      ["E236","en","The Tree Lady","H. Joseph Hopkins","역사·위인","독립 읽기","8~9세 공통",4.1,"Goodreads","매우 높음",EN_A,"나무 한 그루 없던 메마른 사막 도시 샌디에이고에 세계 각지의 나무를 심어 울창한 발보아 공원을 만든 케이트 세션스의 실화입니다.","사막에서는 나무가 자랄 수 없다고 모두가 말할 때 케이트가 찾아낸 지혜로운 해결책은 무엇이었니?"],
+      ["E237","en","The 5,000-Year-Old Puzzle","Claudia Logan","역사·위인","함께 읽기","9세 추천",4.2,"Classical Reader","높음",EN_C,"1924년 고대 이집트 기자 피라미드 옆 비밀 무덤 발굴 현장에 동행한 소년 윌의 생생한 일기로 고고학의 탐구 과정을 엿봅니다.","발굴단 사람들이 무덤 속 낡은 금조각과 항아리들을 보며 5천 년 전 여왕의 이야기를 어떻게 퍼즐처럼 맞춰 나갔니?"],
+      ["E238","en","The Fourth of July Story","Alice Dalgliesh","역사·위인","함께 읽기","9세 추천",4.2,"Classical Reader","높음",EN_C,"토머스 제퍼슨이 독립선언서를 써 내려가고 자유의 종이 울리며 말 탄 전령들이 전국에 소식을 전하기까지의 생생한 역사 이야기입니다.","전화나 인터넷이 없던 시절, 독립선언서의 소식이 어떻게 넓은 나라 구석구석까지 전해질 수 있었니?"],
+      ["E239","en","Summer Birds: The Butterflies of Maria Merian","Margarita Engle","역사·위인","함께 읽기","8~9세 공통",4.2,"Goodreads","높음",EN_B,"17세기 곤충이 진흙에서 생긴다는 미신을 깨고, 직접 애벌레를 기르며 변태 과정을 정밀화로 증명한 소녀 과학자 마리아 메리안의 실화입니다.","사람들이 벌레를 불길하게 여기던 시대에 어린 마리아가 직접 관찰하고 그림으로 밝혀낸 진실은 무엇이었니?"],
+      ["E240","en","Follow the Drinking Gourd","Jeanette Winter","역사·위인","함께 읽기","8~9세 공통",4.3,"Classical Reader","매우 높음",EN_A,"밤하늘 북두칠성(Drinking Gourd)을 길잡이 삼아 부르던 비밀 노래에 담긴 자유의 여정을 강렬하고 따뜻한 그림으로 담은 역사 그림책입니다.","노래 가사 속에 숨겨져 있던 '큰 국자(북두칠성)'와 강물 표식들이 도망치던 가족에게 어떤 희망이 되어 주었니?"],
+      ["E241","en","The Story of Ruby Bridges","Robert Coles","역사·위인","함께 읽기","8~9세 공통",4.4,"Classical Reader","매우 높음",EN_A,"1960년 인종 분리 철폐 후 화난 군중 사이를 매일 의연하게 걸어 학교에 다니며 오히려 그들을 위해 기도한 여섯 살 루비의 실화입니다.","어린 루비가 매일 혼자 교실에 앉아 공부하면서도 자신에게 소리치는 사람들을 미워하지 않았던 마음은 어떤 용기였을까?"],
+      ["E242","en","Abraham Lincoln","Ingri & Edgar Parin d'Aulaire","역사·위인","부모 낭독","9세 추천",4.5,"Classical Reader","높음",EN_C,"켄터키 통나무집에서 독학하던 소년이 분열된 나라를 하나로 품은 대통령이 되기까지의 일생을 고전적인 석판화로 담은 칼데콧 수상작입니다.","어린 링컨이 책을 빌려 읽기 위해 멀리 걸어가고, 빗물에 젖은 책 값을 정직하게 갚았던 일화가 왜 기억에 남니?"],
+      ["E243","en","A Seed Is Sleepy","Dianna Hutts Aston","자연·과학","함께 읽기","8~9세 공통",4.3,"Goodreads","매우 높음",EN_A,"잠들어 있던 씨앗이 바람과 물, 동물을 타고 여행하며 수십 년을 기다려 싹을 틔우는 식물의 경이로운 생명력을 아름다운 세밀화로 전합니다.","씨앗이 아주 멀리까지 이동하거나 싹을 틔우기 위해 갖춘 여러 신기한 모습 가운데 가장 놀라웠던 씨앗은 무엇이니?"],
+      ["E244","en","A Butterfly Is Patient","Dianna Hutts Aston","자연·과학","함께 읽기","8~9세 공통",4.3,"Goodreads","매우 높음",EN_A,"인내심 있고, 보호색으로 몸을 숨기고, 꽃가루를 옮기는 세계 각지 나비들의 생태를 우아한 문장과 수채화로 담아낸 자연관찰 걸작입니다.","나비가 적으로부터 자신을 지키기 위해 날개 무늬를 활용하는 방법들 가운데 가장 신기했던 예는 무엇이니?"],
+      ["E245","en","Time of Wonder","Robert McCloskey","자연·과학","부모 낭독","8~9세 공통",4.3,"Classical Reader","매우 높음",EN_B,"메인주 작은 섬의 안개 낀 아침, 바다 수영, 거센 태풍이 지나간 뒤의 고요함까지 자연의 경이로움을 수채화로 노래한 칼데콧 수상작입니다.","태풍이 몰아치던 밤과 다음 날 아침 맑게 갠 섬의 풍경을 비교했을 때 어떤 느낌이 들었니?"],
+      ["E246","en","Grand Canyon","Jason Chin","자연·과학","함께 읽기","9세 추천",4.4,"Goodreads","매우 높음",EN_A,"아빠와 딸이 그랜드캐니언 바닥에서 정상까지 걸어 올라가며 수억 년 전 고대 바다와 화석, 지질층의 역사를 체험하는 칼데콧 아너작입니다.","협곡의 바위층을 따라 올라갈수록 오래전 그곳이 어떤 자연환경이었는지 어떤 화석과 단서로 알 수 있었니?"],
+      ["E247","en","Redwoods","Jason Chin","자연·과학","함께 읽기","8~9세 공통",4.5,"Goodreads","매우 높음",EN_A,"지하철역에서 주운 책을 펼친 소년이 수천 년을 살아온 거대한 미국 삼나무 숲속으로 걸어 들어가 생태계를 탐험하는 기발한 과학 그림책입니다.","하늘 높이 솟은 거대한 삼나무가 산불을 이겨내고 꼭대기까지 물을 끌어올리는 놀라운 비결은 무엇이었니?"],
+      ["E248","en","The Moon Book","Gail Gibbons","자연·과학","함께 읽기","8~9세 공통",4.5,"Goodreads","매우 높음",EN_A,"달이 스스로 빛나지 않는 이유부터 초승달·보름달 위상 변화, 밀물과 썰물, 일식·월식, 아폴로 탐사까지 한 권에 명쾌히 담은 천문서입니다.","달이 지구의 바다에 미치는 영향(밀물과 썰물)이나 달의 모양이 바뀌어 보이는 원리를 네 말로 설명해 볼래?"],
+      ["E249","en","A Drop Around the World","Barbara Shaw McKinney","자연·과학","함께 읽기","8~9세 공통",4.5,"Goodreads","높음",EN_C,"물방울 한 방울 '드롭'이 메인주에서 스페인, 스위스 알프스, 아프리카 사막, 인도 몬순을 여행하며 지구의 물 순환을 보여주는 책입니다.","작은 물방울이 전 세계 여러 나라를 여행하며 구름, 눈, 지하수, 바닷물로 변신한 여정 중 가장 인상 깊은 곳은 어디야?"],
+      ["E250","en","Why Mosquitoes Buzz in People's Ears","Verna Aardema","신화·전래","함께 읽기","8~9세 공통",4.0,"Classical Reader","매우 높음",EN_A,"모기의 허풍 한마디가 이구아나, 비단뱀, 토끼, 원숭이를 거쳐 큰 소동으로 번지는 서아프리카 민담을 강렬한 판화풍 그림으로 담은 칼데콧 수상작입니다.","모기의 작은 거짓말 하나가 숲속 동물들에게 차례차례 옮겨가며 어떻게 큰 사건으로 커지게 되었지?"],
+      ["E251","en","Thank You, Mr. Falker","Patricia Polacco","성품·관계","함께 읽기","9세 추천",4.1,"Goodreads","매우 높음",EN_A,"글자가 춤추듯 보여 놀림받던 난독증 소녀 트리샤에게 끝없는 믿음으로 읽기의 기적을 선물한 폴커 선생님의 감동적인 자전적 실화입니다.","글을 읽지 못해 자신감을 잃었던 트리샤가 폴커 선생님의 도움으로 마침내 첫 문장을 읽어냈을 때 어떤 마음이었을까?"],
+      ["E252","en","The Quiltmaker's Gift","Jeff Brumbeau","성품·관계","함께 읽기","9세 추천",4.1,"Goodreads","매우 높음",EN_A,"세상 모든 보물을 갖고도 불행했던 욕심쟁이 왕이 가난한 이들에게만 이불을 지어주는 장인을 만나 나눔의 참된 기쁨을 깨닫는 우화입니다.","보물을 하나씩 가난한 사람들에게 나누어 주던 왕이 마침내 진심으로 활짝 웃게 된 순간은 언제였니?"],
+      ["E253","en","Island Boy","Barbara Cooney","성품·관계","함께 읽기","9세 추천",4.1,"Classical Reader","높음",EN_C,"19세기 메인주 외딴 섬에서 태어난 막내 마티아스가 바다를 항해한 뒤에도 평생 고향 섬과 가족을 사랑하며 살아낸 잔잔한 일대기입니다.","마티아스가 넓은 세계를 항해하고 돌아와서도 끝내 고향 섬을 떠나지 않고 지켜낸 이유는 무엇이었을까?"],
+      ["E254","en","Tikki Tikki Tembo","Arlene Mosel","신화·전래","독립 읽기","8~9세 공통",4.2,"Classical Reader","매우 높음",EN_A,"아주 길고 화려한 이름을 가진 형이 우물에 빠지자 동생이 이름을 외우다 숨이 차 벌어지는 리듬감 넘치는 고전 동양 민담입니다.","짧은 이름을 가진 동생 창과 아주 긴 이름을 가진 형에게 똑같이 우물 사고가 났을 때 왜 결과가 다르게 나타났지?"],
+      ["E255","en","The Story About Ping","Marjorie Flack","그림책·예술","함께 읽기","8~9세 공통",4.3,"Classical Reader","매우 높음",EN_A,"양쯔강 배 위에서 가족과 살던 아기 오리 핑이 혼날까 봐 숨어 있다가 낯선 강 위에서 위기를 겪고 가족의 품으로 돌아오는 영원한 고전입니다.","핑이 매 맞는 게 무서워 도망쳤다가 결국 스스로 가족 배로 돌아가기로 결심한 이유는 무엇이었을까?"],
+      ["E256","en","One Morning in Maine","Robert McCloskey","성품·관계","함께 읽기","8~9세 공통",4.4,"Classical Reader","매우 높음",EN_A,"《Blueberries for Sal》의 살이 조금 더 자라 첫 젖니가 흔들리던 날, 아빠와 조개를 캐고 배를 타며 마을에 가는 따뜻한 칼데콧 아너작입니다.","살이 흔들리던 첫 젖니를 바닷가 모래밭에서 잃어버렸을 때 속상한 마음을 어떻게 달래고 새 소원을 빌었니?"],
+      ["E257","en","The Five Chinese Brothers","Claire Huchet Bishop","신화·전래","함께 읽기","8~9세 공통",4.4,"Classical Reader","매우 높음",EN_B,"바다를 삼키는 형, 쇠 목을 가진 형 등 각기 놀라운 재주를 지닌 똑같이 생긴 다섯 형제가 서로 자리를 바꿔 억울한 위기를 넘기는 민담입니다.","다섯 형제가 각자 가진 특별한 재주를 차례로 활용해 어떻게 모두 무사히 집으로 돌아올 수 있었지?"],
+
 
       // ==================== KOREAN 110 (K001 ~ K110) ====================
       ["K001","ko","강아지똥","권정생","성품·관계","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"아무 쓸모없다며 슬퍼하던 강아지똥이 민들레꽃을 피우는 거름이 되며 존재의 존귀함을 깨닫는 한국 아동문학의 보석입니다.","자신을 하찮게 여기던 강아지똥이 민들레 싹을 만나 온몸을 녹여주며 느꼈던 기쁨은 어땠을까?"],
@@ -2553,7 +2980,8 @@
       SESSION: "cm220_session_v1",
       GUEST: "cm220_guest_v1",
       OFFLINE_LIBS: "cm220_offline_libs_v1",
-      TEST_DRIVE_URL: "cm220_test_drive_url_v1"
+      TEST_DRIVE_URL: "cm220_test_drive_url_v1",
+      COVER_CACHE: "cm220_cover_cache_v1"
     };
 
     const APPS_SCRIPT_TEMPLATE = `// [선택 1] 카카오 디벨로퍼스 무료 REST API 키 (국내 도서 검색 + ISBN 정확도 향상)
@@ -3468,6 +3896,7 @@ function testData4Library() {
     let basketSet = new Set();
     let basketPlan = {}; // { [bookId]: libId }
     let basketViewMode = "list"; // 'list' | 'grouped'
+    let catalogViewMode = "list"; // 'list' (Kyobo Bestseller style) | 'grid'
     let basketBatchBusy = false;
     let basketBatchProgress = "";
     const basketCheckingIds = new Set();
@@ -3485,15 +3914,13 @@ function testData4Library() {
     let authModalMode = "login"; // 'login' | 'create'
     const offlineLibraryStore = new Map();
 
-    let currentTab = "all";
-    let fDist = "all";
-    let fLib = "all";
+    let currentTab = "ko";
+    const BOOK_CATEGORIES = ["문학·고전", "역사·위인", "자연·과학", "신화·전래", "그림책·예술", "성품·관계"];
     let fSicaGrade = "all";
     let fSicaTier = "all";
     let fAr = "all";
     let fAge = "all";
     let fSource = "all";
-    let fProb = "all";
     let fCat = "all";
     let fMode = "all";
     let sortBy = "default";
@@ -3511,6 +3938,8 @@ function testData4Library() {
 
     // Web book search & page count cache
     const pageLookupCache = new Map();
+    const coverLookupCache = new Map();
+    let coverCacheHydrated = false;
     let webSearchItems = [];
     let selectedWebBookMeta = null;
 
@@ -3599,9 +4028,10 @@ function testData4Library() {
       if (!json || !Array.isArray(json.items)) return [];
       return json.items.map(item => {
         const v = item.volumeInfo || {};
-        const thumb = v.imageLinks && (v.imageLinks.smallThumbnail || v.imageLinks.thumbnail)
-          ? String(v.imageLinks.smallThumbnail || v.imageLinks.thumbnail).replace(/^http:/, "https:")
+        const rawThumb = v.imageLinks && (v.imageLinks.thumbnail || v.imageLinks.smallThumbnail)
+          ? String(v.imageLinks.thumbnail || v.imageLinks.smallThumbnail).replace(/^http:/, "https:").replace(/&edge=curl/g, "")
           : "";
+        const thumb = rawThumb;
         return {
           title: v.title || "",
           author: Array.isArray(v.authors) ? v.authors.join(", ") : "",
@@ -3676,6 +4106,167 @@ function testData4Library() {
 
       pageLookupCache.set(cacheKey, "");
       return "";
+    }
+
+    function hydrateCoverCache() {
+      if (coverCacheHydrated) return;
+      coverCacheHydrated = true;
+      const saved = safeStorageGet(LS_KEYS.COVER_CACHE);
+      if (saved && typeof saved === "object") {
+        Object.entries(saved).forEach(([k, v]) => {
+          if (typeof v === "string" && v.startsWith("http")) {
+            coverLookupCache.set(k, v);
+          }
+        });
+      }
+    }
+
+    function saveCoverToPersistentCache(key, url) {
+      if (!url || !url.startsWith("http")) return;
+      coverLookupCache.set(key, url);
+      try {
+        const obj = safeStorageGet(LS_KEYS.COVER_CACHE) || {};
+        obj[key] = url;
+        const keys = Object.keys(obj);
+        if (keys.length > 450) {
+          delete obj[keys[0]];
+        }
+        safeStorageSet(LS_KEYS.COVER_CACHE, obj);
+      } catch (e) {}
+    }
+
+    function pickBestCoverFromItems(items, cleanTitle, cleanPub) {
+      if (!Array.isArray(items) || items.length === 0) return "";
+      const withThumb = items.filter(x => x && x.thumb && String(x.thumb).startsWith("http"));
+      if (withThumb.length === 0) return "";
+
+      if (cleanPub) {
+        const pubMatch = withThumb.find(x => x.publisher && String(x.publisher).includes(cleanPub));
+        if (pubMatch) return pubMatch.thumb;
+      }
+
+      const normTarget = cleanTitle.toLowerCase().replace(/[^a-z0-9가-힣]/g, "");
+      if (normTarget) {
+        const titleMatch = withThumb.find(x => {
+          const normItem = String(x.title || "").toLowerCase().replace(/[^a-z0-9가-힣]/g, "");
+          return normItem && (normItem.includes(normTarget) || normTarget.includes(normItem));
+        });
+        if (titleMatch) return titleMatch.thumb;
+      }
+
+      return withThumb[0].thumb;
+    }
+
+    async function fetchBookCoverUrl(book) {
+      if (!book) return "";
+      if (book.thumb && String(book.thumb).startsWith("http")) return String(book.thumb);
+
+      hydrateCoverCache();
+      const cacheKey = book.id || `${String(book.title || "").toLowerCase()}::${String(book.author || "").toLowerCase()}`;
+      if (coverLookupCache.has(cacheKey)) {
+        return coverLookupCache.get(cacheKey);
+      }
+
+      const cleanTitle = String(book.title || "").replace(/\([^)]*\)/g, "").trim();
+      const firstAuthor = String(book.author || "").split(/[,/&]/)[0].trim();
+      const cleanPub = String(book.pub || "").trim();
+      const isEn = book.lang === "en";
+      let foundUrl = "";
+
+      const tryKakao = async () => {
+        if (!kakaoEnabled || !getActiveDriveUrl()) return "";
+        const kQueries = [];
+        if (!isEn && cleanPub) kQueries.push(`${cleanTitle} ${cleanPub}`);
+        if (firstAuthor) kQueries.push(`${cleanTitle} ${firstAuthor}`);
+        kQueries.push(cleanTitle);
+        for (const q of kQueries) {
+          try {
+            const kRes = await searchKakaoRaw(q, 5);
+            const url = pickBestCoverFromItems(kRes.items, cleanTitle, cleanPub);
+            if (url) return url;
+          } catch (e) {}
+        }
+        return "";
+      };
+
+      const tryGoogleBooks = async () => {
+        const gQueries = [];
+        if (firstAuthor) gQueries.push(`intitle:${cleanTitle} inauthor:${firstAuthor}`);
+        gQueries.push(`intitle:${cleanTitle}`);
+        for (const q of gQueries) {
+          try {
+            const gItems = await searchGoogleBooksRaw(q, 5);
+            const url = pickBestCoverFromItems(gItems, cleanTitle, cleanPub);
+            if (url) return url;
+          } catch (e) {}
+        }
+        return "";
+      };
+
+      const tryOpenLibrary = async () => {
+        const olQueries = [];
+        if (firstAuthor) olQueries.push(`${cleanTitle} ${firstAuthor}`);
+        olQueries.push(cleanTitle);
+        for (const q of olQueries) {
+          try {
+            const olItems = await searchOpenLibraryRaw(q, 5);
+            const url = pickBestCoverFromItems(olItems, cleanTitle, cleanPub);
+            if (url) return url.replace(/-S\.jpg$/, "-M.jpg");
+          } catch (e) {}
+        }
+        return "";
+      };
+
+      if (isEn) {
+        foundUrl = (await tryGoogleBooks()) || (await tryOpenLibrary()) || (await tryKakao());
+      } else {
+        foundUrl = (await tryKakao()) || (await tryGoogleBooks()) || (await tryOpenLibrary());
+      }
+
+      if (foundUrl) {
+        saveCoverToPersistentCache(cacheKey, foundUrl);
+        return foundUrl;
+      }
+
+      // Session-only miss cache so we don't spam APIs if user reopens same book immediately
+      coverLookupCache.set(cacheKey, "");
+      return "";
+    }
+
+    async function loadDetailModalCover(book) {
+      const wrap = document.getElementById("mCoverWrap");
+      const img = document.getElementById("mCoverImg");
+      if (!wrap || !img || !book) return;
+
+      const targetId = book.id;
+      wrap.classList.add("hidden");
+      wrap.classList.remove("loaded");
+      img.onload = null;
+      img.onerror = null;
+      img.removeAttribute("src");
+      img.alt = "";
+
+      const url = await fetchBookCoverUrl(book);
+      if (activeBookId !== targetId || !url) return;
+
+      img.onload = () => {
+        if (activeBookId !== targetId) return;
+        // Reject tiny 1x1 blank placeholder images from external cover APIs
+        if (img.naturalWidth > 20 && img.naturalHeight > 20) {
+          wrap.classList.remove("hidden");
+          requestAnimationFrame(() => wrap.classList.add("loaded"));
+        } else {
+          wrap.classList.add("hidden");
+          wrap.classList.remove("loaded");
+        }
+      };
+      img.onerror = () => {
+        if (activeBookId !== targetId) return;
+        wrap.classList.add("hidden");
+        wrap.classList.remove("loaded");
+      };
+      img.alt = `${book.title} 책 표지`;
+      img.src = url;
     }
 
     async function searchWebBooksForAdd() {
@@ -3779,6 +4370,7 @@ function testData4Library() {
           narration,
           narrationIdx: 0,
           categories: item.categories || [],
+          thumb: item.thumb || "",
           reason: item.description || "인터넷 도서 검색으로 추가한 우리 아이 독서기록장 도서입니다."
         });
         selectedWebBookMeta = null;
@@ -4187,10 +4779,10 @@ function testData4Library() {
           lbl.textContent = "저장중";
         } else if (cloudState === "connected") {
           icon.textContent = "☁️";
-          lbl.textContent = "서재 로그인";
+          lbl.textContent = "로그인";
         } else {
           icon.textContent = "👤";
-          lbl.textContent = "서재";
+          lbl.textContent = "로그인";
         }
         return;
       }
@@ -4225,7 +4817,6 @@ function testData4Library() {
         customBooks: [...customBooks],
         hideGuide: bannerDismissed,
         hideRead: hideRead,
-        basketPlan: basketPlan,
         basketPlan: { ...basketPlan },
         updatedAt: Date.now()
       };
@@ -4324,10 +4915,8 @@ function testData4Library() {
     function applyStateToUI() {
       const enCnt = BOOKS.filter(b => b.lang === "en").length;
       const koCnt = BOOKS.filter(b => b.lang === "ko").length;
-      const elAll = document.getElementById("tabAllCnt");
       const elEn = document.getElementById("tabEnCnt");
       const elKo = document.getElementById("tabKoCnt");
-      if (elAll) elAll.textContent = BOOKS.length;
       if (elEn) elEn.textContent = enCnt;
       if (elKo) elKo.textContent = koCnt;
 
@@ -4340,6 +4929,7 @@ function testData4Library() {
       const todoLogCount = logEntries.filter(e => !e.logDone).length;
       const tabLogEl = document.getElementById("tabLogTodoCnt");
       if (tabLogEl) tabLogEl.textContent = todoLogCount > 0 ? `미작성 ${todoLogCount}` : `${logEntries.length}`;
+      requestAnimationFrame(updateTabScrollCues);
 
       const banner = document.getElementById("guideBanner");
       const filterBtn = document.getElementById("mobileFilterBtn");
@@ -5103,7 +5693,7 @@ function testData4Library() {
       return `<span class="tag tag-ar-o">🟠 AR ${ar.toFixed(1)}</span>`;
     }
 
-    function matchesBase(b) {
+    function matchesBase(b, ignoreCat = false) {
       if (currentTab === "en" && b.lang !== "en") return false;
       if (currentTab === "ko" && b.lang !== "ko") return false;
       if (currentTab === "read" && !readSet.has(b.id)) return false;
@@ -5128,8 +5718,7 @@ function testData4Library() {
 
       if (fAge !== "all" && b.age !== fAge) return false;
       if (fSource !== "all" && b.src !== fSource) return false;
-      if (fProb !== "all" && b.prob !== fProb) return false;
-      if (fCat !== "all" && b.cat !== fCat) return false;
+      if (!ignoreCat && fCat !== "all" && b.cat !== fCat) return false;
       if (fMode !== "all" && b.mode !== fMode) return false;
 
       if (query) {
@@ -5137,18 +5726,6 @@ function testData4Library() {
         const sicaStr = (b.sica || []).map(t => `${t.g} ${t.t} ${t.s}`).join(" ");
         const hay = `${b.id} ${b.title} ${b.author} ${b.pub || ""} ${b.cat} ${b.src} ${sicaStr} ${arStr} ${b.reason} ${b.narration}`.toLowerCase();
         if (!hay.includes(query)) return false;
-      }
-      return true;
-    }
-
-    function matchesLib(b) {
-      if (fLib !== "all") return b.libs.includes(fLib);
-      if (fDist === "fav") {
-        if (favLibSet.size === 0) return true;
-        return b.libs.some(id => favLibSet.has(id));
-      }
-      if (fDist !== "all") {
-        return b.libs.some(id => LIBRARIES[id] && LIBRARIES[id].dist === fDist);
       }
       return true;
     }
@@ -5169,11 +5746,7 @@ function testData4Library() {
 
     function getActiveFilterChips() {
       const chips = [];
-      if (fDist !== "all") {
-        const m = { songpa: "🟢 송파구", gangnam: "🔵 강남구", seocho: "🟠 서초구", fav: "⭐ 내 단골" };
-        chips.push({ k: "dist", label: m[fDist] });
-      }
-      if (fLib !== "all" && LIBRARIES[fLib]) chips.push({ k: "lib", label: `🏛️ ${LIBRARIES[fLib].short}` });
+      if (fCat !== "all") chips.push({ k: "cat", label: `📚 ${fCat}` });
       if (fSicaGrade !== "all") chips.push({ k: "sicaGrade", label: `🏫 ${fSicaGrade}` });
       if (fSicaTier !== "all") {
         const tm = { "필독서": "★ 필독서", "권장도서": "📘 권장도서", "심화도서": "🔥 심화도서" };
@@ -5185,27 +5758,41 @@ function testData4Library() {
       }
       if (fAge !== "all") chips.push({ k: "age", label: fAge });
       if (fSource !== "all") chips.push({ k: "src", label: fSource });
-      if (fProb !== "all") chips.push({ k: "prob", label: fProb === "매우 높음" ? "🟢 매우 높음" : "🟡 높음" });
-      if (fCat !== "all") chips.push({ k: "cat", label: fCat });
       if (fMode !== "all") chips.push({ k: "mode", label: fMode });
       if (hideRead && currentTab !== "read") chips.push({ k: "hideRead", label: "🙈 읽은 책 숨김" });
       return chips;
     }
 
     function removeChip(key) {
-      if (key === "dist") { fDist = "all"; fLib = "all"; }
-      else if (key === "lib") { fLib = "all"; }
+      if (key === "cat") { fCat = "all"; }
       else if (key === "sicaGrade") { fSicaGrade = "all"; document.getElementById("fSicaGrade").value = "all"; }
       else if (key === "sicaTier") { fSicaTier = "all"; document.getElementById("fSicaTier").value = "all"; }
       else if (key === "ar") { fAr = "all"; document.getElementById("fAr").value = "all"; }
       else if (key === "age") { fAge = "all"; document.getElementById("fAge").value = "all"; }
       else if (key === "src") { fSource = "all"; document.getElementById("fSource").value = "all"; }
-      else if (key === "prob") { fProb = "all"; document.getElementById("fProb").value = "all"; }
-      else if (key === "cat") { fCat = "all"; document.getElementById("fCat").value = "all"; }
       else if (key === "mode") { fMode = "all"; document.getElementById("fMode").value = "all"; }
       else if (key === "hideRead") { hideRead = false; visibleLimit = 30; persistState(false); return; }
       visibleLimit = 30;
       renderCatalog();
+    }
+
+    function selectCategoryChip(cat) {
+      fCat = (fCat === cat && cat !== "all") ? "all" : cat;
+      visibleLimit = 30;
+      renderCatalog();
+    }
+
+    function renderCategoryChips(baseNoCat) {
+      const wrap = document.getElementById("categoryChips");
+      if (!wrap) return;
+      const allSelected = fCat === "all";
+      const allBtn = `<button type="button" class="cat-pill ${allSelected ? "selected" : ""}" onclick="selectCategoryChip('all')">전체 <span class="cat-cnt">${baseNoCat.length}</span></button>`;
+      const catBtns = BOOK_CATEGORIES.map(cat => {
+        const cnt = baseNoCat.filter(b => b.cat === cat).length;
+        const sel = fCat === cat ? "selected" : "";
+        return `<button type="button" class="cat-pill ${sel}" onclick="selectCategoryChip('${cat}')">${cat} <span class="cat-cnt">${cnt}</span></button>`;
+      }).join("");
+      wrap.innerHTML = allBtn + catBtns;
     }
 
     function toggleSicaQuick(kind, val) {
@@ -5249,33 +5836,22 @@ function testData4Library() {
       `;
     }
 
-    function setDistrict(dist) {
-      if (dist === "fav" && favLibSet.size === 0) {
-        showToast("먼저 '도서관 안내·백업' 탭에서 ⭐ 단골 도서관을 지정해 주세요.");
-        return;
-      }
-      fDist = dist;
-      fLib = "all";
-      visibleLimit = 30;
-      renderCatalog();
-    }
-
-    function toggleLibChip(libId) {
-      fLib = (fLib === libId) ? "all" : libId;
-      visibleLimit = 30;
-      renderCatalog();
-    }
-
     function onFilterChange() {
       fSicaGrade = document.getElementById("fSicaGrade").value;
       fSicaTier = document.getElementById("fSicaTier").value;
       fAr = document.getElementById("fAr").value;
       fAge = document.getElementById("fAge").value;
       fSource = document.getElementById("fSource").value;
-      fProb = document.getElementById("fProb").value;
-      fCat = document.getElementById("fCat").value;
       fMode = document.getElementById("fMode").value;
       visibleLimit = 30;
+      if (fAr !== "all" && currentTab === "ko") {
+        switchTab("en");
+        return;
+      }
+      if ((fSicaGrade !== "all" || fSicaTier !== "all") && currentTab === "en") {
+        switchTab("ko");
+        return;
+      }
       renderCatalog();
     }
 
@@ -5295,8 +5871,8 @@ function testData4Library() {
 
     function resetFilters() {
       const hideReadWasOn = hideRead;
-      fDist = "all"; fLib = "all"; fSicaGrade = "all"; fSicaTier = "all";
-      fAr = "all"; fAge = "all"; fSource = "all"; fProb = "all"; fCat = "all"; fMode = "all";
+      fSicaGrade = "all"; fSicaTier = "all";
+      fAr = "all"; fAge = "all"; fSource = "all"; fCat = "all"; fMode = "all";
       hideRead = false;
       sortBy = "default"; query = ""; visibleLimit = 30;
       document.getElementById("fSicaGrade").value = "all";
@@ -5304,8 +5880,6 @@ function testData4Library() {
       document.getElementById("fAr").value = "all";
       document.getElementById("fAge").value = "all";
       document.getElementById("fSource").value = "all";
-      document.getElementById("fProb").value = "all";
-      document.getElementById("fCat").value = "all";
       document.getElementById("fMode").value = "all";
       document.getElementById("sortSelect").value = "default";
       document.getElementById("searchInput").value = "";
@@ -5317,38 +5891,43 @@ function testData4Library() {
     // =========================================================================
     // 6. RENDERING CATALOG, BASKET PAGE & LIBRARY GUIDE
     // =========================================================================
-    function renderLibraryChips(baseBooks) {
-      document.querySelectorAll("#districtPills .dist-pill").forEach(btn => {
-        const d = btn.dataset.dist;
-        btn.className = "dist-pill";
-        if (d === fDist) btn.classList.add("act-" + d);
-      });
-
-      const container = document.getElementById("libraryChips");
-      const targetLibs = LIB_ORDER.filter(id => {
-        if (fDist === "all") return true;
-        if (fDist === "fav") return favLibSet.has(id);
-        return LIBRARIES[id].dist === fDist;
-      });
-
-      container.innerHTML = targetLibs.map(id => {
-        const lib = LIBRARIES[id];
-        const count = baseBooks.filter(b => b.libs.includes(id)).length;
-        const sel = fLib === id ? "selected" : "";
-        const star = favLibSet.has(id) ? "⭐ " : "";
-        return `<button class="lib-chip ${lib.dist} ${sel}" onclick="toggleLibChip('${id}')">${star}${lib.short} <span style="opacity:0.8">(${count})</span></button>`;
-      }).join("");
+    function setCatalogViewMode(mode) {
+      catalogViewMode = (mode === "grid") ? "grid" : "list";
+      renderCatalog();
     }
 
     function renderCatalog() {
       renderSicaQuickBar();
+
+      // Update Kyobo-style section title based on active tab
+      const headingEl = document.getElementById("catalogHeading");
+      const subEl = document.getElementById("catalogSubHeading");
+      if (headingEl) {
+        const titles = {
+          en: "영어 원서 추천도서 (AR 2.3 ~ 5.9)",
+          ko: "한국어 추천도서 (SICA GS1~GS3 포함)",
+          read: "내가 읽은 책 서재"
+        };
+        headingEl.textContent = titles[currentTab] || titles.ko;
+      }
+      if (subEl) {
+        subEl.textContent = hideRead && currentTab !== "read"
+          ? "안 읽은 도서만 모아보기 중 · 송파·강남·서초 18개 도서관 연계"
+          : "송파 · 강남 · 서초 18개 도서관 연계";
+      }
+
+      // Sync list/grid toggle buttons
+      const vListBtn = document.getElementById("viewListBtn");
+      const vGridBtn = document.getElementById("viewGridBtn");
+      if (vListBtn) vListBtn.classList.toggle("active", catalogViewMode === "list");
+      if (vGridBtn) vGridBtn.classList.toggle("active", catalogViewMode === "grid");
 
       const hideBtn = document.getElementById("hideReadBtn");
       if (hideBtn) {
         const showToggle = (currentTab !== "read");
         hideBtn.classList.toggle("hidden", !showToggle);
         if (showToggle) {
-          const tabReadCnt = BOOKS.filter(b => (currentTab === "all" || b.lang === currentTab) && readSet.has(b.id)).length;
+          const tabReadCnt = BOOKS.filter(b => b.lang === currentTab && readSet.has(b.id)).length;
           hideBtn.classList.toggle("active", hideRead);
           hideBtn.setAttribute("aria-pressed", hideRead ? "true" : "false");
           if (hideRead) {
@@ -5359,10 +5938,10 @@ function testData4Library() {
         }
       }
 
-      const baseBooks = BOOKS.filter(matchesBase);
-      renderLibraryChips(baseBooks);
+      const baseNoCat = BOOKS.filter(b => matchesBase(b, true));
+      renderCategoryChips(baseNoCat);
 
-      const filtered = sortBooks(baseBooks.filter(matchesLib));
+      const filtered = sortBooks(baseNoCat.filter(b => fCat === "all" || b.cat === fCat));
       const chips = getActiveFilterChips();
 
       const badge = document.getElementById("mobileFilterBadge");
@@ -5384,6 +5963,7 @@ function testData4Library() {
       const grid = document.getElementById("bookGrid");
       const empty = document.getElementById("emptyState");
       const pagWrap = document.getElementById("pagWrap");
+      grid.className = catalogViewMode === "grid" ? "book-grid view-grid" : "book-grid";
 
       if (filtered.length === 0) {
         grid.innerHTML = "";
@@ -5391,17 +5971,47 @@ function testData4Library() {
         const emptyTitle = document.getElementById("emptyTitle");
         const emptyDesc = document.getElementById("emptyDesc");
         const emptyShowReadBtn = document.getElementById("emptyShowReadBtn");
+        const emptySwitchLangBtn = document.getElementById("emptySwitchLangBtn");
+
         let hiddenByReadOnly = false;
         if (hideRead && currentTab !== "read") {
           hideRead = false;
-          hiddenByReadOnly = BOOKS.filter(matchesBase).filter(matchesLib).length > 0;
+          hiddenByReadOnly = BOOKS.filter(b => matchesBase(b, false)).length > 0;
           hideRead = true;
         }
+
+        let otherLangCount = 0;
+        let otherLangTab = "";
+        if (!hiddenByReadOnly && (currentTab === "ko" || currentTab === "en")) {
+          const prevTab = currentTab;
+          otherLangTab = (currentTab === "ko") ? "en" : "ko";
+          currentTab = otherLangTab;
+          otherLangCount = BOOKS.filter(b => matchesBase(b, false)).length;
+          currentTab = prevTab;
+        }
+
+        if (emptySwitchLangBtn) {
+          if (otherLangCount > 0) {
+            emptySwitchLangBtn.dataset.targetTab = otherLangTab;
+            emptySwitchLangBtn.textContent = otherLangTab === "en"
+              ? `🌐 영어 탭에서 ${otherLangCount}권 보기`
+              : `🇰🇷 한국어 탭에서 ${otherLangCount}권 보기`;
+            emptySwitchLangBtn.classList.remove("hidden");
+          } else {
+            emptySwitchLangBtn.classList.add("hidden");
+          }
+        }
+
         if (hiddenByReadOnly) {
           if (emptyIcon) emptyIcon.textContent = "🎉";
           if (emptyTitle) emptyTitle.textContent = "이 조건의 도서를 모두 읽으셨어요!";
           if (emptyDesc) emptyDesc.textContent = "'읽은 책 숨김'이 켜져 있어 완독한 책이 숨겨졌습니다. 읽은 책을 다시 보거나 다른 필터를 선택해 보세요.";
           if (emptyShowReadBtn) emptyShowReadBtn.classList.remove("hidden");
+        } else if (otherLangCount > 0) {
+          if (emptyIcon) emptyIcon.textContent = "🔎";
+          if (emptyTitle) emptyTitle.textContent = `${otherLangTab === "en" ? "영어" : "한국어"} 도서에서 ${otherLangCount}권을 찾았습니다`;
+          if (emptyDesc) emptyDesc.textContent = `현재 ${currentTab === "ko" ? "한국어" : "영어"} 탭을 보고 있습니다. 아래 버튼을 누르면 바로 이동합니다.`;
+          if (emptyShowReadBtn) emptyShowReadBtn.classList.add("hidden");
         } else {
           if (emptyIcon) emptyIcon.textContent = "📚";
           if (emptyTitle) emptyTitle.textContent = "조건에 맞는 도서가 없습니다";
@@ -5416,7 +6026,10 @@ function testData4Library() {
       empty.classList.add("hidden");
       const slice = filtered.slice(0, visibleLimit);
 
-      grid.innerHTML = slice.map(b => {
+      grid.innerHTML = slice.map((b, idx) => {
+        const rankNum = idx + 1;
+        const isCore = Array.isArray(b.sica) && b.sica.some(t => t.t === "필독서");
+        const isTopRank = rankNum <= 3 || isCore;
         const isRead = readSet.has(b.id);
         const isBasket = basketSet.has(b.id);
         const hasMemo = Boolean(memoMap[b.id] && memoMap[b.id].trim());
@@ -5428,45 +6041,34 @@ function testData4Library() {
             ${logInfo.pages ? `<span class="tag tag-age">📄 ${logInfo.pages}쪽</span>` : ""}
           </div>
         ` : "";
-        const probTag = b.prob === "매우 높음"
-          ? `<span class="tag tag-vh">🟢 소장확률 매우 높음</span>`
-          : `<span class="tag tag-hi">🟡 소장확률 높음</span>`;
         const arTag = getArBadge(b.ar);
         const sicaBadges = getSicaBadgesHtml(b.sica);
-        const pubText = b.pub ? ` (${b.pub})` : "";
-        const safeTitle = b.title.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-
-        const libTags = b.libs.slice(0, 4).map(lid => {
-          const lib = LIBRARIES[lid];
-          if (!lib) return "";
-          return `<button class="lib-tag-btn ${lib.dist}" onclick="event.stopPropagation();openLibWithTitle('${lid}','${safeTitle}')">${lib.short}</button>`;
-        }).join("");
+        const pubText = b.pub ? ` · ${b.pub}` : "";
 
         return `
           <article class="book-card ${isRead ? "is-read" : ""}" onclick="openDetailModal('${b.id}')">
-            <div>
+            <div class="kb-rank-col">
+              <span class="kb-rank ${isTopRank ? "top" : ""}">${rankNum}</span>
+            </div>
+            <div class="kb-info-col">
               <div class="card-top">
                 <div class="badge-row">
-                  <span class="tag ${b.lang === "en" ? "tag-en" : "tag-ko"}">${b.lang === "en" ? "ENG" : "KOR"}</span>
+                  <span class="tag ${b.lang === "en" ? "tag-en" : "tag-ko"}">${b.lang === "en" ? "영어원서" : "한국어"}</span>
                   ${sicaBadges}
                   ${arTag}
                   <span class="tag tag-age">${b.age}</span>
                   ${!sicaBadges ? `<span class="tag tag-src">${SOURCES[b.src].label}</span>` : ""}
                 </div>
-                <span style="font-size:10.5px;color:var(--muted);font-family:monospace;">${hasMemo ? "📝 " : ""}${b.id}</span>
+                <span style="font-size:10.5px;color:var(--sub);font-family:monospace;">${hasMemo ? "📝 " : ""}${b.id}</span>
               </div>
-              <h3 class="card-title serif">${b.title}</h3>
-              <div class="card-author">${b.author}${pubText} · ${b.cat} · ${b.mode}</div>
-              <div style="margin-top:6px;">${probTag}</div>
+              <h3 class="card-title serif">${escapeHtml(b.title)}</h3>
+              <div class="card-author">${escapeHtml(b.author)}${escapeHtml(pubText)} · ${b.cat} · ${b.mode}</div>
               ${logStatusHtml}
-              <p class="card-reason">${b.reason}</p>
+              <p class="card-reason">${escapeHtml(b.reason)}</p>
             </div>
-            <div>
-              <div class="card-libs">${libTags}</div>
-              <div class="card-actions" onclick="event.stopPropagation()">
-                <button class="act-btn ${isRead ? "read-on" : ""}" onclick="toggleRead('${b.id}')">${isRead ? "✓ 읽음" : "○ 읽음 체크"}</button>
-                <button class="act-btn ${isBasket ? "basket-on" : ""}" onclick="toggleBasket('${b.id}')">${isBasket ? "🧺 담김" : "+ 바구니"}</button>
-              </div>
+            <div class="kb-actions-col" onclick="event.stopPropagation()">
+              <button class="act-btn ${isRead ? "read-on" : ""}" onclick="toggleRead('${b.id}')">${isRead ? "✓ 읽음 완료" : "○ 읽음 체크"}</button>
+              <button class="act-btn kb-basket-btn ${isBasket ? "basket-on" : ""}" onclick="toggleBasket('${b.id}')">${isBasket ? "🧺 바구니 담김" : "+ 바구니 담기"}</button>
             </div>
           </article>
         `;
@@ -5526,17 +6128,7 @@ function testData4Library() {
       const lib = LIBRARIES[libId];
       if (!lib) return;
       const items = BOOKS.filter(b => basketSet.has(b.id));
-      const checkedItems = items.filter(b => holdingsCache.has(b.id));
-
-      let targets = [];
-      let usedRealtime = false;
-      if (checkedItems.length > 0) {
-        targets = items.filter(b => getBookLibStatus(b.id, libId) === "avail");
-        usedRealtime = true;
-      }
-      if (!usedRealtime) {
-        targets = items.filter(b => b.libs.includes(libId));
-      }
+      const targets = items.filter(b => getBookLibStatus(b.id, libId) === "avail");
 
       if (targets.length === 0) {
         showToast(`${lib.short}에 일괄 선택할 수 있는 대출가능 도서가 없습니다.`);
@@ -5545,9 +6137,7 @@ function testData4Library() {
 
       targets.forEach(b => { basketPlan[b.id] = libId; });
       persistState(true);
-      showToast(usedRealtime
-        ? `✅ ${lib.short} 대출가능 ${targets.length}권을 한 번에 선택했습니다!`
-        : `✅ ${lib.short} 예상 소장 ${targets.length}권을 선택했습니다. (방문 전 비치 확인 권장)`);
+      showToast(`✅ ${lib.short} 대출가능 ${targets.length}권을 한 번에 선택했습니다!`);
     }
 
     async function checkSingleBasketBook(bookId, forceRefresh = false) {
@@ -5665,29 +6255,39 @@ function testData4Library() {
 
     function buildBasketSelectOptionsHtml(bookId, selectedLibId) {
       const hasRealtime = holdingsCache.has(bookId) && holdingsCache.get(bookId).error !== "ISBN_NOT_FOUND";
+      const renderOpt = (lib, markSelected) => {
+        const sel = (markSelected && selectedLibId === lib.id) ? " selected" : "";
+        const star = favLibSet.has(lib.id) ? "⭐ " : "";
+        let stPrefix = "";
+        let stSuffix = "";
+        if (hasRealtime) {
+          const st = getBookLibStatus(bookId, lib.id);
+          if (st === "avail") { stPrefix = "🟢 "; stSuffix = " (대출가능)"; }
+          else if (st === "loaned") { stPrefix = "🟡 "; stSuffix = " (대출중)"; }
+          else if (st === "unreg") { stPrefix = "⚙️ "; stSuffix = " (미연동)"; }
+          else { stPrefix = "⚪ "; stSuffix = " (미소장)"; }
+        }
+        return `<option value="${lib.id}"${sel}>${stPrefix}${star}${escapeHtml(lib.name)}${stSuffix}</option>`;
+      };
+
+      let html = `<option value="">🏛️ 빌릴 도서관 선택 (미지정)</option>`;
+      const favLibs = LIB_ORDER.filter(id => favLibSet.has(id)).map(id => LIBRARIES[id]).filter(Boolean);
+      const selectedInFav = favLibs.some(l => l.id === selectedLibId);
+      if (favLibs.length > 0) {
+        html += `<optgroup label="⭐ 내 단골 도서관 (${favLibs.length}곳)">`;
+        favLibs.forEach(lib => { html += renderOpt(lib, true); });
+        html += `</optgroup>`;
+      }
+
       const distGroups = [
         { key: "songpa", label: "🟢 송파구 (5곳)" },
         { key: "gangnam", label: "🔵 강남구 (7곳)" },
         { key: "seocho", label: "🟠 서초구 (6곳)" }
       ];
-      let html = `<option value="">🏛️ 빌릴 도서관 선택 (미지정)</option>`;
       distGroups.forEach(dg => {
         const libs = LIB_ORDER.map(id => LIBRARIES[id]).filter(l => l && l.dist === dg.key);
         html += `<optgroup label="${dg.label}">`;
-        libs.forEach(lib => {
-          const sel = selectedLibId === lib.id ? " selected" : "";
-          const star = favLibSet.has(lib.id) ? "⭐ " : "";
-          let stPrefix = "";
-          let stSuffix = "";
-          if (hasRealtime) {
-            const st = getBookLibStatus(bookId, lib.id);
-            if (st === "avail") { stPrefix = "🟢 "; stSuffix = " (대출가능)"; }
-            else if (st === "loaned") { stPrefix = "🟡 "; stSuffix = " (대출중)"; }
-            else if (st === "unreg") { stPrefix = "⚙️ "; stSuffix = " (미연동)"; }
-            else { stPrefix = "⚪ "; stSuffix = " (미소장)"; }
-          }
-          html += `<option value="${lib.id}"${sel}>${stPrefix}${star}${escapeHtml(lib.name)}${stSuffix}</option>`;
-        });
+        libs.forEach(lib => { html += renderOpt(lib, !selectedInFav); });
         html += `</optgroup>`;
       });
       return html;
@@ -5699,8 +6299,6 @@ function testData4Library() {
       const pubTxt = b.pub ? ` (${b.pub})` : "";
       const selectedLid = basketPlan[b.id] && LIBRARIES[basketPlan[b.id]] ? basketPlan[b.id] : "";
       const selectedLib = selectedLid ? LIBRARIES[selectedLid] : null;
-      const searchLibId = selectedLid || b.libs[0];
-      const searchLibShort = LIBRARIES[searchLibId] ? LIBRARIES[searchLibId].short : "도서관";
       const isChecking = basketCheckingIds.has(b.id);
       const cached = holdingsCache.get(b.id);
 
@@ -5714,13 +6312,15 @@ function testData4Library() {
               🔍 ISBN 자동 검색 실패 — <button type="button" onclick="openDetailModal('${b.id}')" style="color:var(--forest);font-weight:700;text-decoration:underline;">제목 클릭 → ISBN 지정</button> 또는 아래에서 직접 선택해 주세요.
             </div>`;
         } else {
-          const availLibs = LIB_ORDER.filter(lid => getBookLibStatus(b.id, lid) === "avail");
-          const loanedLibs = LIB_ORDER.filter(lid => getBookLibStatus(b.id, lid) === "loaned");
+          const byFavFirst = (a, c) => (favLibSet.has(c) ? 1 : 0) - (favLibSet.has(a) ? 1 : 0);
+          const availLibs = LIB_ORDER.filter(lid => getBookLibStatus(b.id, lid) === "avail").sort(byFavFirst);
+          const loanedLibs = LIB_ORDER.filter(lid => getBookLibStatus(b.id, lid) === "loaned").sort(byFavFirst);
           if (availLibs.length > 0) {
             const availChips = availLibs.map(lid => {
               const lib = LIBRARIES[lid];
               const isPicked = selectedLid === lid;
-              return `<button type="button" class="basket-pick-chip avail ${isPicked ? "picked" : ""}" onclick="toggleBasketBookLib('${b.id}','${lid}')" title="클릭하여 '${escapeHtml(lib.name)}' 선택">${isPicked ? "✓ " : "🟢 "}${escapeHtml(lib.short)}</button>`;
+              const star = favLibSet.has(lid) ? "⭐ " : "";
+              return `<button type="button" class="basket-pick-chip avail ${isPicked ? "picked" : ""}" onclick="toggleBasketBookLib('${b.id}','${lid}')" title="클릭하여 '${escapeHtml(lib.name)}' 선택">${isPicked ? "✓ " : "🟢 "}${star}${escapeHtml(lib.short)}</button>`;
             }).join("");
             const loanedNote = loanedLibs.length > 0
               ? `<span style="font-size:10.5px;color:var(--muted);margin-left:2px;">+ 대출중 ${loanedLibs.length}곳</span>`
@@ -5735,7 +6335,8 @@ function testData4Library() {
             const loanedChips = loanedLibs.map(lid => {
               const lib = LIBRARIES[lid];
               const isPicked = selectedLid === lid;
-              return `<button type="button" class="basket-pick-chip loaned ${isPicked ? "picked" : ""}" onclick="toggleBasketBookLib('${b.id}','${lid}')" title="클릭하여 '${escapeHtml(lib.name)}' 선택">${isPicked ? "✓ " : "🟡 "}${escapeHtml(lib.short)}</button>`;
+              const star = favLibSet.has(lid) ? "⭐ " : "";
+              return `<button type="button" class="basket-pick-chip loaned ${isPicked ? "picked" : ""}" onclick="toggleBasketBookLib('${b.id}','${lid}')" title="클릭하여 '${escapeHtml(lib.name)}' 선택">${isPicked ? "✓ " : "🟡 "}${star}${escapeHtml(lib.short)}</button>`;
             }).join("");
             rtRowHtml = `
               <div class="basket-item-rt no-print">
@@ -5774,7 +6375,9 @@ function testData4Library() {
             </div>
             <div class="no-print" style="display:flex;gap:4px;flex-shrink:0;align-items:center;">
               <button type="button" class="btn-secondary" style="padding:4px 7px;font-size:11px;" onclick="checkSingleBasketBook('${b.id}', ${Boolean(cached)})" ${isChecking ? "disabled" : ""} title="18개 도서관 실시간 비치 확인">${isChecking ? "⏳" : (cached ? "🔄" : "📡 확인")}</button>
-              <button type="button" class="lib-tag-btn ${LIBRARIES[searchLibId] ? LIBRARIES[searchLibId].dist : "songpa"}" style="padding:5px 8px;font-size:11px;" onclick="openLibWithTitle('${searchLibId}','${safeTitle}')" title="${escapeHtml(searchLibShort)}에서 검색">${selectedLib ? escapeHtml(searchLibShort) + " 검색 ↗" : "검색 ↗"}</button>
+              ${selectedLib
+                ? `<button type="button" class="lib-tag-btn ${selectedLib.dist}" style="padding:5px 8px;font-size:11px;" onclick="openLibWithTitle('${selectedLid}','${safeTitle}')" title="${escapeHtml(selectedLib.name)}에서 검색">${escapeHtml(selectedLib.short)} 검색 ↗</button>`
+                : ""}
               <button type="button" style="color:var(--muted);padding:4px 7px;font-weight:700;" onclick="toggleBasket('${b.id}')" title="바구니에서 빼기">✕</button>
             </div>
           </div>
@@ -5821,7 +6424,7 @@ function testData4Library() {
             <div style="font-size:36px;margin-bottom:10px;">🧺</div>
             <h3 class="serif" style="font-size:17px;margin-bottom:6px;">대여 바구니가 비어 있습니다</h3>
             <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">도서 목록에서 <strong>+ 바구니</strong> 버튼을 눌러 도서관 방문 리스트를 만들어 보세요.</p>
-            <button class="btn-primary" onclick="switchTab('all')">도서 둘러보기</button>
+            <button class="btn-primary" onclick="switchTab('ko')">도서 둘러보기</button>
           </div>
         `;
         return;
@@ -5843,7 +6446,7 @@ function testData4Library() {
       let cautionHtml = "";
 
       if (checkedItems.length > 0) {
-        recTitle = `📡 실제 비치 확인 기준 추천 도서관 (${checkedItems.length}/${items.length}권 조회됨)`;
+        recTitle = `📡 18개 도서관 실시간 비치 확인 결과 (${checkedItems.length}/${items.length}권 조회됨)`;
         const libStats = LIB_ORDER.map(lid => {
           let avail = 0, loaned = 0, alreadyPickedAvail = 0;
           items.forEach(b => {
@@ -5855,10 +6458,10 @@ function testData4Library() {
               loaned++;
             }
           });
-          return { lid, avail, loaned, alreadyPickedAvail };
+          return { lid, avail, loaned, alreadyPickedAvail, isFav: favLibSet.has(lid) ? 1 : 0 };
         })
         .filter(s => s.avail > 0 || s.loaned > 0)
-        .sort((a, b) => b.avail - a.avail || b.loaned - a.loaned)
+        .sort((a, b) => b.avail - a.avail || b.isFav - a.isFav || b.loaned - a.loaned)
         .slice(0, 6);
 
         if (libStats.length > 0) {
@@ -5867,11 +6470,12 @@ function testData4Library() {
               ${libStats.map((s, idx) => {
                 const lib = LIBRARIES[s.lid];
                 const allPicked = s.avail > 0 && s.alreadyPickedAvail === s.avail;
+                const favBadge = s.isFav ? `<span style="color:var(--kyobo-green-dark);font-weight:800;">⭐ </span>` : "";
                 return `
                   <div class="basket-rec-card ${lib.dist}">
                     <div style="min-width:0;">
                       <div style="font-size:13px;font-weight:700;color:var(--ink);">
-                        ${idx + 1}위 <a href="${lib.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${escapeHtml(lib.name)} ↗</a>
+                        ${idx + 1}위 ${favBadge}<a href="${lib.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${escapeHtml(lib.name)} ↗</a>
                       </div>
                       <div style="font-size:11.5px;margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;">
                         <span style="color:#0F5C33;font-weight:700;">🟢 대출가능 ${s.avail}권</span>
@@ -5889,44 +6493,25 @@ function testData4Library() {
             </div>`;
         } else {
           recSectionHtml = `
-            <div style="font-size:12.5px;color:#8A5A00;padding:8px 0;">
+            <div style="font-size:12.5px;color:var(--forest);padding:8px 0;">
               조회된 ISBN 기준으로 18개 도서관에서 소장 도서를 찾지 못했습니다. 책 제목을 눌러 <strong>[ISBN 지정]</strong>으로 다른 판본을 조회하거나, 아래 드롭다운에서 방문할 도서관을 직접 선택해 주세요.
             </div>`;
         }
         cautionHtml = `
-          <div class="caution-note" style="margin-top:10px;background:#FFFDF7;">
+          <div class="caution-note" style="margin-top:10px;background:#FFFFFF;">
             ℹ️ <strong>확인 안내:</strong> 도서관 정보나루 기준 전일 마감 데이터이며 출판사·개정판(ISBN) 차이나 당일 대출로 현장 재고와 다를 수 있습니다. 출발 전 선택한 도서관의 <strong>검색 ↗</strong> 버튼으로 최종 확인해 주세요.
           </div>`;
       } else {
-        recTitle = `🏆 담은 책(${items.length}권) 기준 추천 방문 도서관 TOP 6 (예상)`;
-        const counts = {};
-        items.forEach(b => b.libs.forEach(lid => { counts[lid] = (counts[lid] || 0) + 1; }));
-        const top6 = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+        recTitle = `📡 18개 도서관 실시간 비치·대출 확인 (${items.length}권)`;
+        const favNames = LIB_ORDER.filter(id => favLibSet.has(id)).map(id => LIBRARIES[id].short);
+        const favHint = favNames.length > 0
+          ? ` 지정해 두신 단골 도서관(<strong>⭐ ${escapeHtml(favNames.join(", "))}</strong>)이 우선 표시됩니다.`
+          : ` 자주 가는 도서관을 <strong>도서관 안내·백업</strong> 탭에서 <strong>⭐ 단골</strong>로 지정하면 조회 결과 맨 앞에 표시됩니다.`;
         recSectionHtml = `
-          <div class="basket-rec-grid">
-            ${top6.map(([lid, cnt], idx) => {
-              const lib = LIBRARIES[lid];
-              const pickedCnt = items.filter(b => b.libs.includes(lid) && basketPlan[b.id] === lid).length;
-              const allPicked = cnt > 0 && pickedCnt === cnt;
-              return `
-                <div class="basket-rec-card ${lib.dist}">
-                  <div style="min-width:0;">
-                    <div style="font-size:13px;font-weight:700;color:var(--ink);">
-                      ${idx + 1}위 <a href="${lib.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${escapeHtml(lib.name)} ↗</a>
-                    </div>
-                    <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">예상 소장 ${cnt}/${items.length}권</div>
-                  </div>
-                  <button type="button" class="basket-assign-btn no-print ${allPicked ? "done" : ""}" style="background:${allPicked ? "" : "var(--gold)"};" onclick="assignAvailableToLib('${lid}')">
-                    ${allPicked ? "✓ 선택됨" : `예상 ${cnt}권 선택`}
-                  </button>
-                </div>
-              `;
-            }).join("")}
+          <div style="font-size:12.5px;color:var(--body);line-height:1.55;padding:4px 0 2px;">
+            우측 상단의 <strong>📡 바구니 전체 비치 확인</strong>을 누르면 송파·강남·서초 18개 도서관의 <strong>실제 대출 가능 여부</strong>를 한 번에 조회하고, 도서별로 방문할 도서관을 선택할 수 있습니다.${favHint}
           </div>`;
-        cautionHtml = `
-          <div class="caution-note" style="margin-top:10px;background:#FFFDF7;">
-            ⚠️ <strong>방문 전 확인 필수:</strong> 위 추천 도서관은 소장 예상 기준이며 실제 비치·대출 가능 여부와 다를 수 있습니다. 상단의 <strong>📡 바구니 전체 비치 확인</strong>을 눌러 실제 대출 가능 도서관을 확인한 뒤, 각 책에서 빌릴 도서관을 선택해 보세요.
-          </div>`;
+        cautionHtml = "";
       }
 
       // Build selected-plan summary strip
@@ -5999,9 +6584,9 @@ function testData4Library() {
       }
 
       wrap.innerHTML = `
-        <div class="panel-box" style="background:var(--gold-soft);border-color:#E8D5A3;">
+        <div class="panel-box" style="background:var(--gold-soft);border-color:var(--gangnam-bd);">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-            <h2 class="serif" style="font-size:16.5px;color:#8A5A00;">${recTitle}</h2>
+            <h2 class="serif" style="font-size:16.5px;color:var(--forest);">${recTitle}</h2>
             <div class="no-print" style="display:flex;gap:5px;flex-wrap:wrap;">
               <button type="button" class="btn-primary" style="font-size:12px;padding:6px 11px;" onclick="checkBasketHoldings(${allChecked ? "true" : "false"})" ${basketBatchBusy ? "disabled" : ""}>
                 ${basketBatchBusy ? "⏳ " + escapeHtml(basketBatchProgress) : (allChecked ? "🔄 전체 비치 재조회" : "📡 바구니 전체 비치 확인")}
@@ -6051,19 +6636,17 @@ function testData4Library() {
             <div class="lib-guide-grid">
               ${libs.map(lib => {
                 const isFav = favLibSet.has(lib.id);
-                const cnt = BOOKS.filter(b => b.libs.includes(lib.id)).length;
                 return `
                   <div class="lib-card ${isFav ? "fav" : ""}">
                     <div>
                       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                         <strong style="font-size:14px;">${lib.name}</strong>
-                        <button class="dist-pill ${isFav ? "act-fav" : ""}" onclick="toggleFavLib('${lib.id}')">${isFav ? "⭐ 단골" : "☆ 단골"}</button>
+                        <button class="dist-pill ${isFav ? "act-fav" : ""}" onclick="toggleFavLib('${lib.id}')">${isFav ? "⭐ 단골 우선표시" : "☆ 단골 지정"}</button>
                       </div>
                       <p style="font-size:12px;color:var(--muted);margin-top:4px;">${lib.desc}</p>
                     </div>
                     <div style="display:flex;gap:6px;margin-top:6px;">
-                      <a class="btn-secondary" style="flex:1;font-size:12px;padding:6px 8px;" href="${lib.url}" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
-                      <button class="btn-primary" style="flex:1;font-size:12px;padding:6px 8px;" onclick="filterByGuideLib('${lib.id}')">소장 도서 (${cnt})</button>
+                      <a class="btn-secondary" style="flex:1;font-size:12px;padding:6px 8px;" href="${lib.url}" target="_blank" rel="noopener noreferrer">도서관 홈페이지 바로가기 ↗</a>
                     </div>
                   </div>
                 `;
@@ -6177,7 +6760,7 @@ function testData4Library() {
             </div>
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                <label for="cbNarration" style="font-size:11.5px;font-weight:700;color:#8A5A00;">💬 내러션(독후감) 질문 가이드 (비워두면 자동 생성)</label>
+                <label for="cbNarration" style="font-size:11.5px;font-weight:700;color:var(--forest);">💬 내러션(독후감) 질문 가이드 (비워두면 자동 생성)</label>
                 <button type="button" onclick="previewCustomNarration()" style="font-size:11px;font-weight:700;color:var(--forest);text-decoration:underline;">✨ 질문 자동생성/바꾸기</button>
               </div>
               <input id="cbNarration" class="log-input" type="text" placeholder="아이가 독후감을 쓸 때 도움이 될 내러션 질문이 자동으로 만들어집니다." />
@@ -6199,7 +6782,7 @@ function testData4Library() {
               <div style="font-size:32px;margin-bottom:8px;">📓</div>
               <p style="font-weight:700;margin-bottom:4px;">표시할 독서 기록이 없습니다</p>
               <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">도서 목록에서 <strong>○ 읽음 체크</strong>를 누르거나 위에서 인터넷 도서 검색으로 책을 추가해 보세요.</p>
-              <button class="btn-primary no-print" onclick="switchTab('all')">도서 목록 보기</button>
+              <button class="btn-primary no-print" onclick="switchTab('ko')">도서 목록 보기</button>
             </div>
           ` : `
             <div class="log-table-wrap">
@@ -6429,6 +7012,7 @@ function testData4Library() {
         narration,
         narrationIdx: 0,
         categories: matchedMeta ? matchedMeta.categories : [],
+        thumb: (matchedMeta && matchedMeta.thumb) || "",
         reason: (matchedMeta && matchedMeta.description) || "직접 추가한 우리 아이 독서기록장 도서입니다."
       });
       selectedWebBookMeta = null;
@@ -6500,13 +7084,6 @@ function testData4Library() {
       bannerDismissed = false;
       persistState(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function filterByGuideLib(id) {
-      fDist = LIBRARIES[id].dist;
-      fLib = id;
-      switchTab("all");
-      showToast(`${LIBRARIES[id].short} 소장 예상 도서를 표시합니다.`);
     }
 
     // =========================================================================
@@ -6658,24 +7235,34 @@ function testData4Library() {
         { key: "seocho", label: "🟠 서초구 (6)" }
       ];
 
-      const groupsHtml = distGroups.map(dg => {
+      const buildChip = (lid, showStar = false) => {
+        const lib = LIBRARIES[lid];
+        const r = results[lid];
+        let cls = "none", icon = "⚪", stTxt = "미소장";
+        if (!r || r.status === "UNREGISTERED") {
+          cls = "unreg"; icon = "⚙️"; stTxt = "미연동";
+        } else if (r.status === "ERROR") {
+          cls = "unreg"; icon = "⚠️"; stTxt = "오류";
+        } else if (r.hasBook === "Y" && r.loanAvailable === "Y") {
+          cls = "avail"; icon = "🟢"; stTxt = "대출가능";
+        } else if (r.hasBook === "Y") {
+          cls = "loaned"; icon = "🟡"; stTxt = "대출중";
+        }
+        const star = (showStar && favLibSet.has(lid)) ? "⭐ " : "";
+        return `<button type="button" class="rt-chip ${cls}" onclick="openLibWithTitle('${lid}','${safeTitle}')" title="${escapeHtml(lib.name)} 홈페이지로 이동">${icon} ${star}${escapeHtml(lib.short)} <span style="opacity:0.85;font-weight:600;">${stTxt}</span></button>`;
+      };
+
+      const favIds = LIB_ORDER.filter(lid => favLibSet.has(lid) && LIBRARIES[lid]);
+      const favRowHtml = favIds.length > 0 ? `
+        <div class="rt-fav-row">
+          <div class="rt-dist-label" style="color:var(--kyobo-green-dark);">⭐ 내 단골 도서관 (${favIds.length})</div>
+          <div class="pill-wrap">${favIds.map(lid => buildChip(lid, false)).join("")}</div>
+        </div>` : "";
+
+      const groupsHtml = favRowHtml + distGroups.map(dg => {
         const chips = LIB_ORDER
           .filter(lid => LIBRARIES[lid] && LIBRARIES[lid].dist === dg.key)
-          .map(lid => {
-            const lib = LIBRARIES[lid];
-            const r = results[lid];
-            let cls = "none", icon = "⚪", stTxt = "미소장";
-            if (!r || r.status === "UNREGISTERED") {
-              cls = "unreg"; icon = "⚙️"; stTxt = "미연동";
-            } else if (r.status === "ERROR") {
-              cls = "unreg"; icon = "⚠️"; stTxt = "오류";
-            } else if (r.hasBook === "Y" && r.loanAvailable === "Y") {
-              cls = "avail"; icon = "🟢"; stTxt = "대출가능";
-            } else if (r.hasBook === "Y") {
-              cls = "loaned"; icon = "🟡"; stTxt = "대출중";
-            }
-            return `<button type="button" class="rt-chip ${cls}" onclick="openLibWithTitle('${lid}','${safeTitle}')" title="${escapeHtml(lib.name)} 홈페이지로 이동">${icon} ${escapeHtml(lib.short)} <span style="opacity:0.85;font-weight:600;">${stTxt}</span></button>`;
-          }).join("");
+          .map(lid => buildChip(lid, true)).join("");
 
         return `
           <div class="rt-dist-row">
@@ -6708,7 +7295,6 @@ function testData4Library() {
       const cycleBtn = document.getElementById("mNarrationCycleBtn");
       const srcLink = document.getElementById("mSourceLink");
       const libTitle = document.getElementById("mLibSectionTitle");
-      const libBtns = document.getElementById("mLibBtns");
 
       if (isCustom) {
         if (!b.narration) {
@@ -6724,10 +7310,7 @@ function testData4Library() {
         document.getElementById("mNarration").textContent = `"${b.narration}"`;
         if (cycleBtn) cycleBtn.classList.remove("hidden");
         if (srcLink) srcLink.classList.add("hidden");
-        if (libTitle) libTitle.textContent = "🏛️ 도서관 통합 검색 (클릭 시 제목 복사 & 이동)";
-        if (libBtns) libBtns.innerHTML = "";
-        const libCautionC = document.getElementById("mLibCaution");
-        if (libCautionC) libCautionC.classList.add("hidden");
+        if (libTitle) libTitle.textContent = "🏛️ 18개 도서관 실시간 비치·대출 확인";
         document.getElementById("mMemo").value = b.memo || "";
       } else {
         document.getElementById("mBadges").innerHTML = `
@@ -6749,17 +7332,7 @@ function testData4Library() {
           srcLink.href = srcInfo.url;
           srcLink.textContent = `${srcInfo.label} 바로가기 ↗`;
         }
-        if (libTitle) libTitle.textContent = "🏛️ 소장 예상 도서관 (방문 전 확인 필요)";
-        const libCautionN = document.getElementById("mLibCaution");
-        if (libCautionN) libCautionN.classList.remove("hidden");
-
-        const safeTitle = b.title.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-        if (libBtns) {
-          libBtns.innerHTML = b.libs.map(lid => {
-            const lib = LIBRARIES[lid];
-            return `<button class="lib-tag-btn ${lib.dist}" style="padding:6px 10px;font-size:12px;" onclick="openLibWithTitle('${lid}','${safeTitle}')">${lib.name} ↗</button>`;
-          }).join("");
-        }
+        if (libTitle) libTitle.textContent = "🏛️ 18개 도서관 실시간 비치·대출 확인";
         document.getElementById("mMemo").value = memoMap[id] || "";
       }
 
@@ -6771,6 +7344,9 @@ function testData4Library() {
 
       lockPageScroll();
       document.getElementById("detailModal").classList.add("open");
+
+      // Automatically load real book cover image in detail modal header (hides cleanly if unavailable)
+      loadDetailModalCover(b);
 
       // Automatically look up page count from web book search if not filled yet
       autoFillDetailPagesIfEmpty(b, isCustom);
@@ -6811,6 +7387,8 @@ function testData4Library() {
       dismissMobileKeyboard();
       document.getElementById("detailModal").classList.remove("open");
       activeBookId = null;
+      const cw = document.getElementById("mCoverWrap");
+      if (cw) { cw.classList.add("hidden"); cw.classList.remove("loaded"); }
       unlockPageScroll(false);
     }
 
@@ -6898,15 +7476,55 @@ function testData4Library() {
     // =========================================================================
     // 8. TABS, DRAWER & EVENTS
     // =========================================================================
+    function updateTabScrollCues() {
+      const strip = document.getElementById("tabStrip");
+      const leftCue = document.getElementById("tabScrollLeft");
+      const rightCue = document.getElementById("tabScrollRight");
+      if (!strip || !leftCue || !rightCue) return;
+
+      const maxScroll = strip.scrollWidth - strip.clientWidth;
+      if (maxScroll <= 6) {
+        leftCue.classList.add("hidden");
+        rightCue.classList.add("hidden");
+        return;
+      }
+      leftCue.classList.toggle("hidden", strip.scrollLeft <= 6);
+      rightCue.classList.toggle("hidden", strip.scrollLeft >= maxScroll - 6);
+    }
+
+    function scrollTabStrip(dir) {
+      const strip = document.getElementById("tabStrip");
+      if (!strip) return;
+      const step = Math.max(150, Math.round(strip.clientWidth * 0.58));
+      strip.scrollBy({ left: dir * step, behavior: "smooth" });
+      setTimeout(updateTabScrollCues, 260);
+    }
+
+    function switchToOtherLangTab() {
+      const btn = document.getElementById("emptySwitchLangBtn");
+      const target = (btn && btn.dataset.targetTab) ? btn.dataset.targetTab : (currentTab === "ko" ? "en" : "ko");
+      switchTab(target);
+    }
+
     function switchTab(tab) {
+      if (tab === "all") tab = "ko";
       currentTab = tab;
       visibleLimit = 30;
       closeFilterDrawer();
+      let activeBtn = null;
       document.querySelectorAll("#tabStrip .tab-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tab);
+        const isAct = btn.dataset.tab === tab;
+        btn.classList.toggle("active", isAct);
+        if (isAct) activeBtn = btn;
       });
+      if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+        try {
+          activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        } catch (e) {}
+        setTimeout(updateTabScrollCues, 280);
+      }
 
-      const isCatalog = (tab === "all" || tab === "en" || tab === "ko" || tab === "read");
+      const isCatalog = (tab === "en" || tab === "ko" || tab === "read");
       document.getElementById("catalogSection").classList.toggle("hidden", !isCatalog);
       document.getElementById("filterPanel").classList.toggle("hidden", !isCatalog);
       document.getElementById("mobileFilterBtn").classList.toggle("hidden", !isCatalog);
@@ -6939,10 +7557,10 @@ function testData4Library() {
 
     // Expose functions for inline HTML handlers
     Object.assign(window, {
-      switchTab, openFilterDrawer, closeFilterDrawer, setDistrict, toggleLibChip, toggleSicaQuick,
+      switchTab, openFilterDrawer, closeFilterDrawer, selectCategoryChip, toggleSicaQuick,
       onFilterChange, onSortChange, resetFilters, removeChip, loadMore, showAll,
       openLibWithTitle, searchIntegrated, toggleRead, toggleBasket, toggleFavLib,
-      filterByGuideLib, openDetailModal, closeDetailModal, onMemoInput,
+      openDetailModal, closeDetailModal, onMemoInput,
       onLogMetaInput, toggleDetailLogDone, toggleDetailReportDone,
       toggleEntryLogDone, toggleEntryReportDone, updateLogPages,
       setLogFilter, addCustomLogBook, deleteCustomLogBook, copyReadingLogText,
@@ -6956,7 +7574,8 @@ function testData4Library() {
       applyDriveUrl, copyAppsScriptCode, copyDriveConfigSnippet, syncFromDriveNow,
       checkRealTimeHoldings, toggleManualIsbnBox, toggleHideRead,
       setBasketViewMode, setBasketBookLib, toggleBasketBookLib, clearBasketPlan,
-      assignAvailableToLib, checkSingleBasketBook, checkBasketHoldings, copyBasketForLib
+      assignAvailableToLib, checkSingleBasketBook, checkBasketHoldings, copyBasketForLib,
+      setCatalogViewMode, scrollTabStrip, switchToOtherLangTab
     });
 
     // Auto-pull latest record when returning to this tab on another device
@@ -6984,7 +7603,10 @@ function testData4Library() {
       query = e.target.value.trim().toLowerCase();
       clearSearchBtn.classList.toggle("hidden", query.length === 0);
       visibleLimit = 30;
-      if (currentTab === "libraries" || currentTab === "basket" || currentTab === "log") switchTab("all");
+      if (currentTab === "libraries" || currentTab === "basket" || currentTab === "log") {
+        const looksEn = /[a-zA-Z]/.test(query) && !/[가-힣]/.test(query);
+        switchTab(looksEn ? "en" : "ko");
+      }
       else renderCatalog();
     });
     clearSearchBtn.addEventListener("click", () => {
@@ -7002,9 +7624,17 @@ function testData4Library() {
       }
     });
 
+    const tabStripEl = document.getElementById("tabStrip");
+    if (tabStripEl) {
+      tabStripEl.addEventListener("scroll", updateTabScrollCues, { passive: true });
+    }
+    window.addEventListener("resize", updateTabScrollCues);
+
     // Initial render + start cloud sync
     applyGoogleSitesEmbedLayout();
     applyStateToUI();
+    updateTabScrollCues();
+    setTimeout(updateTabScrollCues, 200);
     initCloudSync();
   </script>
 </body>
