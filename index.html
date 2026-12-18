@@ -1126,6 +1126,91 @@
       color: #9A4A0E;
     }
 
+    /* Real-time Library Holdings Panel (Data4Library API) */
+    .rt-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #F6FAF7;
+      border: 1px solid var(--songpa-bd);
+    }
+    .rt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .rt-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: #FAF8F4;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+    .rt-btn:hover { background: var(--forest-dark); }
+    .rt-btn:disabled { opacity: 0.65; cursor: wait; }
+    .rt-sub-btn {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .rt-sub-btn:hover { border-color: var(--forest); color: var(--forest); }
+    .rt-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .rt-dist-row {
+      margin-top: 8px;
+    }
+    .rt-dist-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .rt-chip {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.15s;
+    }
+    .rt-chip:hover { opacity: 0.85; }
+    .rt-chip.avail { background: #E3F6EA; color: #0F5C33; border-color: #9DD8B7; }
+    .rt-chip.loaned { background: #FEF3D6; color: #8F5400; border-color: #F2CE7E; }
+    .rt-chip.none { background: #F3F1EC; color: #8A8378; border-color: #E3DDD0; font-weight: 600; }
+    .rt-chip.unreg { background: #F5F5F5; color: #757575; border-color: #DFDFDF; font-weight: 600; }
+    .rt-isbn-row {
+      display: flex;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .rt-note {
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1417,7 +1502,7 @@
   </main>
 
   <footer>
-    샬롯 메이슨 살아있는 책 &amp; SICA GS1~GS3 한국어 추천도서 367선 · Classical Reader · Goodreads · 그림책 박물관 · 그림책 BASIC · 송파·강남·서초 12개 도서관 연계
+    샬롯 메이슨 살아있는 책 &amp; SICA GS1~GS3 한국어 추천도서 367선 · Classical Reader · Goodreads · 그림책 박물관 · 그림책 BASIC · 송파·강남·서초 18개 도서관 연계
   </footer>
 
   <!-- Book Detail Modal -->
@@ -1451,7 +1536,26 @@
             <a id="mSourceLink" href="#" target="_blank" rel="noopener noreferrer" style="font-size:11px;font-weight:700;color:var(--gold);text-decoration:underline;">출처 바로가기 ↗</a>
           </div>
           <div id="mLibBtns" class="pill-wrap" style="margin-bottom:10px;"></div>
-          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;">
+
+          <!-- Real-time 18 Libraries Availability Check (Data4Library API) -->
+          <div class="rt-box">
+            <div class="rt-head">
+              <button id="mCheckHoldingsBtn" type="button" class="rt-btn" onclick="checkRealTimeHoldings(false)">📡 18개 도서관 실시간 비치·대출 확인</button>
+              <div style="display:flex;gap:4px;align-items:center;">
+                <button id="mToggleIsbnBtn" type="button" class="rt-sub-btn" onclick="toggleManualIsbnBox()" title="다른 판본(ISBN)으로 다시 조회">ISBN 지정</button>
+                <button id="mRefreshHoldingsBtn" type="button" class="rt-sub-btn hidden" onclick="checkRealTimeHoldings(true)" title="캐시 무시하고 다시 조회">🔄 재조회</button>
+              </div>
+            </div>
+            <div id="mManualIsbnWrap" class="rt-isbn-row hidden">
+              <input id="mManualIsbnInput" class="log-input" style="height:32px;font-size:12px;" type="text" inputmode="numeric" maxlength="17" placeholder="ISBN 13자리 입력 (예: 9788986621136)" onkeydown="if(event.key==='Enter'){event.preventDefault();checkRealTimeHoldings(true);}" />
+              <button type="button" class="rt-btn" style="padding:4px 10px;" onclick="checkRealTimeHoldings(true)">조회</button>
+            </div>
+            <div id="mRealtimeResult" style="margin-top:6px;font-size:11.5px;color:var(--muted);">
+              버튼을 누르면 도서관 정보나루 API로 송파·강남·서초 18개 도서관의 실제 소장 및 대출 가능 여부를 확인합니다.
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px;">
             <button type="button" class="lib-tag-btn songpa" style="padding:7px 8px;font-size:11.5px;" onclick="searchIntegrated('songpa')">송파구립 통합검색 ↗</button>
             <button type="button" class="lib-tag-btn gangnam" style="padding:7px 8px;font-size:11.5px;" onclick="searchIntegrated('gangnam')">강남구립 통합검색 ↗</button>
             <button type="button" class="lib-tag-btn seocho" style="padding:7px 8px;font-size:11.5px;" onclick="searchIntegrated('seocho')">서초구립 통합검색 ↗</button>
@@ -1613,28 +1717,44 @@
     };
 
     const LIBRARIES = {
+      // 송파구 (5곳)
       sp_edu:  { id: "sp_edu",  dist: "songpa",  distName: "송파구", name: "송파도서관(교육청)", short: "송파도서관", url: "https://splib.sen.go.kr/splib/intro/search/index.do", desc: "어린이실·한국사·문학·자연관찰 종합 장서 풍부" },
+      sp_geul: { id: "sp_geul", dist: "songpa",  distName: "송파구", name: "송파글마루도서관", short: "글마루도서관", url: "https://www.splib.or.kr/spjlib/index.do", desc: "송파구 대표 구립도서관 · 새싹마루·한/영 균형 장서 우수" },
+      sp_kid:  { id: "sp_kid",  dist: "songpa",  distName: "송파구", name: "송파어린이도서관", short: "송파어린이", url: "https://www.splib.or.kr/spclib/index.do", desc: "어린이 전용 도서관 · 국내외 그림책·창작동화·전래 풍부" },
       sp_eng:  { id: "sp_eng",  dist: "songpa",  distName: "송파구", name: "송파어린이영어도서관", short: "송파어린이영어", url: "https://www.splib.or.kr/spelib/index.do", desc: "AR 레벨별 영어 원서·초기 챕터북·뉴베리/칼데콧 특화" },
-      sp_kid:  { id: "sp_kid",  dist: "songpa",  distName: "송파구", name: "거마도서관", short: "거마도서관", url: "https://www.splib.or.kr/spmlib/index.do", desc: "송파구립 지역 거점 · 어린이 문학·전래·역사 장서 풍부" },
-      sp_geul: { id: "sp_geul", dist: "songpa",  distName: "송파구", name: "송파글마루도서관", short: "송파글마루", url: "https://www.splib.or.kr/spglib/index.do", desc: "송파구 대표 구립도서관 · 한/영 균형 장서 및 상호대차 거점" },
-      gn_edu:  { id: "gn_edu",  dist: "gangnam", distName: "강남구", name: "강남도서관(교육청)", short: "강남도서관", url: "https://gnlib.sen.go.kr/gnlib/intro/search/index.do", desc: "전통 있는 종합 장서 · 역사·문학·교양서 강점" },
+      sp_gm:   { id: "sp_gm",   dist: "songpa",  distName: "송파구", name: "가락몰도서관", short: "가락몰도서관", url: "https://www.splib.or.kr/spalib/index.do", desc: "가락몰 업무동 위치 · 유아·어린이 신간 및 생활 교양 장서" },
+
+      // 강남구 (7곳)
+      gn_dg:   { id: "gn_dg",   dist: "gangnam", distName: "강남구", name: "도곡정보문화도서관", short: "도곡정보문화", url: "https://library.gangnam.go.kr/dogoklib/index.do", desc: "강남구 대표 거점 · 아동·영어원서·인문 장서 최상" },
+      gn_hk:   { id: "gn_hk",   dist: "gangnam", distName: "강남구", name: "개포하늘꿈도서관", short: "개포하늘꿈", url: "https://library.gangnam.go.kr/hnkklib/index.do", desc: "쾌적한 신축 공간 · 어린이·청소년 주제별 북큐레이션 우수" },
+      gn_edu:  { id: "gn_edu",  dist: "gangnam", distName: "강남구", name: "강남도서관(교육청)", short: "강남도서관", url: "https://gnlib.sen.go.kr/gnlib/intro/search/index.do", desc: "전통 있는 종합 장서 · 역사·문학·고전 교양서 강점" },
+      gn_nm:   { id: "gn_nm",   dist: "gangnam", distName: "강남구", name: "논현문화마루도서관", short: "논현마루", url: "https://library.gangnam.go.kr/nmmlib/index.do", desc: "5층 어린이자료실 · 초등 추천도서 및 최신 큐레이션 충실" },
       gn_gp:   { id: "gn_gp",   dist: "gangnam", distName: "강남구", name: "강남구립 못골도서관", short: "못골도서관", url: "https://library.gangnam.go.kr/mglib/index.do", desc: "강남구립 거점 · 고전·자연·어린이 영어/한글 장서 우수" },
-      gn_dg:   { id: "gn_dg",   dist: "gangnam", distName: "강남구", name: "역삼도서관", short: "역삼도서관", url: "https://library.gangnam.go.kr/yslib/index.do", desc: "강남구립 도서관 · 어린이 영어 원서 및 인문 장서 풍부" },
-      gn_dc:   { id: "gn_dc",   dist: "gangnam", distName: "강남구", name: "대치도서관", short: "대치도서관", url: "https://library.gangnam.go.kr/dclib/index.do", desc: "초등 필독서·영어 챕터북·학습 연계 인문도서 풍부" },
+      gn_en:   { id: "gn_en",   dist: "gangnam", distName: "강남구", name: "일원라온영어도서관", short: "일원라온영어", url: "https://library.gangnam.go.kr/englib/index.do", desc: "강남구 영어 특화 도서관 · 영어 원서·리더스·오디오북 풍부" },
+      gn_dc:   { id: "gn_dc",   dist: "gangnam", distName: "강남구", name: "대치도서관", short: "대치도서관", url: "https://library.gangnam.go.kr/dchlib/index.do", desc: "초등 필독서·영어 챕터북·학습 연계 인문도서 풍부" },
+
+      // 서초구 (6곳)
       sc_bp:   { id: "sc_bp",   dist: "seocho",  distName: "서초구", name: "서초구립 반포도서관", short: "반포도서관", url: "https://www.seocholib.or.kr/", desc: "서초구 대표 구립도서관 · 영어 원서 및 어린이 문학 최상" },
-      sc_yj:   { id: "sc_yj",   dist: "seocho",  distName: "서초구", name: "서초구립 양재도서관", short: "양재도서관", url: "https://www.seocholib.or.kr/", desc: "쾌적한 어린이 자료실 · 신간 그림책 및 인문 교양 우수" },
-      sc_ng:   { id: "sc_ng",   dist: "seocho",  distName: "서초구", name: "내곡도서관", short: "내곡도서관", url: "https://www.seocholib.or.kr/", desc: "자연 친화 공간 · 생태/자연관찰·그림책 특화" },
-      sc_bb:   { id: "sc_bb",   dist: "seocho",  distName: "서초구", name: "서초어린이도서관", short: "서초어린이", url: "https://www.seocholib.or.kr/", desc: "서초구 어린이 전용 특화 도서관 · 그림책/영어 장서 충실" }
+      sc_yj:   { id: "sc_yj",   dist: "seocho",  distName: "서초구", name: "서초구립 양재도서관", short: "양재도서관", url: "https://yangjae.seocholib.or.kr/", desc: "쾌적한 어린이 자료실 · 신간 그림책 및 인문 교양 우수" },
+      sc_fs:   { id: "sc_fs",   dist: "seocho",  distName: "서초구", name: "서초구립 방배숲환경도서관", short: "방배숲도서관", url: "https://forest.seocholib.or.kr/", desc: "환경·생태 특화 도서관 · 자연관찰·과학·그림책 강점" },
+      sc_ng:   { id: "sc_ng",   dist: "seocho",  distName: "서초구", name: "서초구립 내곡도서관", short: "내곡도서관", url: "https://naegok.seocholib.or.kr/", desc: "자연 친화 공간 · 생태/자연관찰·그림책 특화" },
+      sc_yc:   { id: "sc_yc",   dist: "seocho",  distName: "서초구", name: "서초구립 서초청소년도서관", short: "청소년도서관", url: "https://seocho.seocholib.or.kr/", desc: "어린이·청소년 특화 · 꿈자람터 영어·그림책 큐레이션 우수" },
+      sc_um:   { id: "sc_um",   dist: "seocho",  distName: "서초구", name: "서초구립 우면도서관", short: "우면도서관", url: "https://umyeon.seocholib.or.kr/", desc: "AI 특화 신설 도서관 · 쾌적한 열람 환경과 신착 도서 풍부" }
     };
 
-    const LIB_ORDER = ["sp_eng","sp_edu","sp_kid","sp_geul","gn_edu","gn_gp","gn_dg","gn_dc","sc_bp","sc_yj","sc_ng","sc_bb"];
+    const LIB_ORDER = [
+      "sp_edu","sp_geul","sp_kid","sp_eng","sp_gm",
+      "gn_dg","gn_hk","gn_edu","gn_nm","gn_gp","gn_en","gn_dc",
+      "sc_bp","sc_yj","sc_fs","sc_ng","sc_yc","sc_um"
+    ];
 
-    const EN_A = ["sp_eng","sp_geul","gn_dg","gn_dc","sc_bp","sc_bb"];
-    const EN_B = ["sp_eng","sp_edu","gn_gp","gn_dc","sc_bp","sc_yj"];
-    const EN_C = ["sp_eng","sp_kid","gn_gp","gn_dg","sc_bp","sc_ng"];
-    const KO_A = ["sp_edu","sp_kid","sp_geul","gn_edu","gn_gp","sc_bp","sc_yj"];
-    const KO_B = ["sp_edu","sp_kid","gn_dg","gn_dc","sc_bp","sc_bb","sc_yj"];
-    const KO_C = ["sp_edu","sp_geul","gn_gp","gn_dg","sc_ng","sc_bb"];
+    // 도서관 특화 성격별 유력 소장 매핑 (18개 도서관 기준)
+    const EN_A = ["sp_eng","sp_geul","sp_kid","gn_en","gn_dg","gn_dc","sc_bp","sc_yc"];
+    const EN_B = ["sp_eng","sp_edu","sp_gm","gn_en","gn_gp","gn_hk","gn_edu","sc_bp","sc_yj","sc_um"];
+    const EN_C = ["sp_eng","sp_kid","sp_geul","gn_en","gn_dg","gn_nm","sc_bp","sc_fs","sc_ng"];
+    const KO_A = ["sp_edu","sp_kid","sp_geul","gn_edu","gn_dg","gn_gp","gn_hk","sc_bp","sc_yj","sc_yc"];
+    const KO_B = ["sp_edu","sp_kid","sp_gm","gn_edu","gn_dg","gn_dc","gn_nm","sc_bp","sc_yj","sc_um"];
+    const KO_C = ["sp_edu","sp_geul","sp_gm","gn_gp","gn_hk","gn_nm","sc_fs","sc_ng","sc_yc","sc_um"];
 
     // =========================================================================
     // 2. COMPLETE 220 LIVING BOOKS DATASET (110 ENGLISH + 110 KOREAN)
@@ -2197,22 +2317,47 @@
       TEST_DRIVE_URL: "cm220_test_drive_url_v1"
     };
 
-    const APPS_SCRIPT_TEMPLATE = `// [선택] 카카오 디벨로퍼스 무료 REST API 키를 입력하면 국내 그림책·창작동화 검색이 활성화됩니다.
-// 발급(1분): https://developers.kakao.com/ -> 내 애플리케이션 -> 앱 추가 -> 앱 키 -> REST API 키 복사
+    const APPS_SCRIPT_TEMPLATE = `// [선택 1] 카카오 디벨로퍼스 무료 REST API 키 (국내 도서 검색 + ISBN 정확도 향상)
+// 기존에 입력해 두신 키가 있다면 따옴표 안에 그대로 넣어주세요!
 var KAKAO_REST_API_KEY = "";
 
+// [선택 2] 국립중앙도서관 '도서관 정보나루' 무료 인증키 (18개 도서관 실제 비치·대출 가능 여부 실시간 조회)
+// 발급: https://www.data4library.kr/ -> 회원가입/로그인 -> 마이페이지 -> 인증키 신청
+var DATA4LIBRARY_AUTH_KEY = "";
+
+// 송파(5) · 강남(7) · 서초(6) 총 18개 도서관 자동 매칭 규칙
+var TARGET_LIBRARIES = [
+  { id: "sp_edu",  name: "송파도서관(교육청)",      inc: ["송파도서관"],           exc: ["어린이", "글마루", "가락"] },
+  { id: "sp_geul", name: "송파글마루도서관",        inc: ["글마루"],               exc: [] },
+  { id: "sp_kid",  name: "송파어린이도서관",        inc: ["송파어린이"],           exc: ["영어"] },
+  { id: "sp_eng",  name: "송파어린이영어도서관",    inc: ["송파어린이영어"],       exc: [] },
+  { id: "sp_gm",   name: "가락몰도서관",            inc: ["가락몰"],               exc: [] },
+  { id: "gn_dg",   name: "도곡정보문화도서관",      inc: ["도곡정보문화"],         exc: [] },
+  { id: "gn_hk",   name: "개포하늘꿈도서관",        inc: ["개포하늘꿈", "하늘꿈"], exc: [] },
+  { id: "gn_edu",  name: "강남도서관(교육청)",      inc: ["강남도서관"],           exc: ["구립"] },
+  { id: "gn_nm",   name: "논현문화마루도서관",      inc: ["논현문화마루", "논현마루"], exc: [] },
+  { id: "gn_gp",   name: "강남구립 못골도서관",     inc: ["못골"],                 exc: [] },
+  { id: "gn_en",   name: "일원라온영어도서관",      inc: ["일원라온"],             exc: [] },
+  { id: "gn_dc",   name: "대치도서관",              inc: ["대치도서관"],           exc: ["작은"] },
+  { id: "sc_bp",   name: "서초구립 반포도서관",     inc: ["반포도서관"],           exc: [] },
+  { id: "sc_yj",   name: "서초구립 양재도서관",     inc: ["양재도서관"],           exc: [] },
+  { id: "sc_fs",   name: "서초구립 방배숲환경도서관", inc: ["방배숲"],             exc: [] },
+  { id: "sc_ng",   name: "서초구립 내곡도서관",     inc: ["내곡도서관"],           exc: [] },
+  { id: "sc_yc",   name: "서초구립 서초청소년도서관", inc: ["서초청소년"],         exc: [] },
+  { id: "sc_um",   name: "서초구립 우면도서관",     inc: ["우면도서관"],           exc: [] }
+];
+
 function doPost(e) {
-  var lock = LockService.getScriptLock();
-  lock.waitLock(10000);
   try {
-    var req = JSON.parse(e.postData.contents || "{}");
+    var req = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     var action = req.action || "";
 
     if (action === "ping") {
       return jsonOut({
         ok: true,
         message: "CONNECTED",
-        kakaoEnabled: Boolean(KAKAO_REST_API_KEY && String(KAKAO_REST_API_KEY).trim())
+        kakaoEnabled: Boolean(KAKAO_REST_API_KEY && String(KAKAO_REST_API_KEY).trim()),
+        naraEnabled: Boolean(DATA4LIBRARY_AUTH_KEY && String(DATA4LIBRARY_AUTH_KEY).trim())
       });
     }
 
@@ -2224,64 +2369,82 @@ function doPost(e) {
       return jsonOut(handleKakaoPages(req.title || "", req.author || ""));
     }
 
-    var sheet = getOrCreateSheet();
-    var docId = String(req.docId || "").trim();
-    if (!docId) return jsonOut({ ok: false, error: "MISSING_ID" });
+    if (action === "checkHoldings") {
+      return jsonOut(handleCheckHoldings(req));
+    }
 
-    var rows = sheet.getDataRange().getValues();
-    var foundRow = -1;
-    for (var i = 1; i < rows.length; i++) {
-      if (String(rows[i][0]) === docId) {
-        foundRow = i + 1;
-        break;
+    if (action === "refreshLibCodes") {
+      var naraKey = String(DATA4LIBRARY_AUTH_KEY || "").trim();
+      if (!naraKey) return jsonOut({ ok: false, error: "NO_NARA_KEY" });
+      var map = getLibCodeMap(naraKey, true);
+      var cnt = 0;
+      for (var k in map) { if (map[k] && map[k].libCode) cnt++; }
+      return jsonOut({ ok: true, matchedCount: cnt, total: TARGET_LIBRARIES.length, map: map });
+    }
+
+    // 서재 데이터 읽기/쓰기는 동시성 보호를 위해 Lock 사용
+    var lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      var sheet = getOrCreateSheet();
+      var docId = String(req.docId || "").trim();
+      if (!docId) return jsonOut({ ok: false, error: "MISSING_ID" });
+
+      var rows = sheet.getDataRange().getValues();
+      var foundRow = -1;
+      for (var i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]) === docId) {
+          foundRow = i + 1;
+          break;
+        }
       }
-    }
 
-    if (action === "get") {
-      if (foundRow === -1) return jsonOut({ ok: false, error: "NOT_FOUND" });
-      var data = JSON.parse(rows[foundRow - 1][5] || "{}");
-      return jsonOut({ ok: true, data: data });
-    }
-
-    if (action === "create") {
-      if (foundRow !== -1) return jsonOut({ ok: false, error: "ALREADY_EXISTS" });
-      var p = req.payload || {};
-      var nowStr = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
-      sheet.appendRow([
-        docId,
-        p.nickname || "",
-        (p.readIds || []).length,
-        (p.basketIds || []).length,
-        nowStr,
-        JSON.stringify(p)
-      ]);
-      return jsonOut({ ok: true, data: p });
-    }
-
-    if (action === "save") {
-      var sp = req.payload || {};
-      var saveTime = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
-      var rowVals = [
-        docId,
-        sp.nickname || "",
-        (sp.readIds || []).length,
-        (sp.basketIds || []).length,
-        saveTime,
-        JSON.stringify(sp)
-      ];
-      if (foundRow === -1) {
-        sheet.appendRow(rowVals);
-      } else {
-        sheet.getRange(foundRow, 1, 1, 6).setValues([rowVals]);
+      if (action === "get") {
+        if (foundRow === -1) return jsonOut({ ok: false, error: "NOT_FOUND" });
+        var data = JSON.parse(rows[foundRow - 1][5] || "{}");
+        return jsonOut({ ok: true, data: data });
       }
-      return jsonOut({ ok: true });
-    }
 
-    return jsonOut({ ok: false, error: "UNKNOWN_ACTION" });
+      if (action === "create") {
+        if (foundRow !== -1) return jsonOut({ ok: false, error: "ALREADY_EXISTS" });
+        var p = req.payload || {};
+        var nowStr = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
+        sheet.appendRow([
+          docId,
+          p.nickname || "",
+          (p.readIds || []).length,
+          (p.basketIds || []).length,
+          nowStr,
+          JSON.stringify(p)
+        ]);
+        return jsonOut({ ok: true, data: p });
+      }
+
+      if (action === "save") {
+        var sp = req.payload || {};
+        var saveTime = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
+        var rowVals = [
+          docId,
+          sp.nickname || "",
+          (sp.readIds || []).length,
+          (sp.basketIds || []).length,
+          saveTime,
+          JSON.stringify(sp)
+        ];
+        if (foundRow === -1) {
+          sheet.appendRow(rowVals);
+        } else {
+          sheet.getRange(foundRow, 1, 1, 6).setValues([rowVals]);
+        }
+        return jsonOut({ ok: true });
+      }
+
+      return jsonOut({ ok: false, error: "UNKNOWN_ACTION" });
+    } finally {
+      lock.releaseLock();
+    }
   } catch (err) {
     return jsonOut({ ok: false, error: String(err) });
-  } finally {
-    lock.releaseLock();
   }
 }
 
@@ -2296,12 +2459,404 @@ function getOrCreateSheet() {
   return sheet;
 }
 
+function getOrCreateLibCodeSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("도서관코드");
+  if (!sheet) {
+    sheet = ss.insertSheet("도서관코드");
+    sheet.appendRow(["앱ID", "도서관명", "정보나루코드(libCode)", "정보나루기관명", "갱신시각"]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function getOrCreateIsbnCacheSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("ISBN캐시");
+  if (!sheet) {
+    sheet = ss.insertSheet("ISBN캐시");
+    sheet.appendRow(["캐시키", "도서명", "작가", "출판사", "ISBN13목록(쉼표구분)", "갱신시각"]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
 function jsonOut(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-// ===== 카카오 책 검색 + 내부 ISBN 자동 쪽수 보완 (사용자는 제목/작가만 검색) =====
+// =========================================================================
+// 도서관 정보나루(data4library.kr) 18개 도서관 실시간 소장·대출 여부 조회
+// =========================================================================
+function normalizeLibName(s) {
+  return String(s || "").replace(/\\s+/g, "").toLowerCase();
+}
+
+function matchTargetLibrary(rawLibName, rule) {
+  var norm = normalizeLibName(rawLibName);
+  if (!norm) return false;
+  var matchedInc = false;
+  for (var i = 0; i < rule.inc.length; i++) {
+    if (norm.indexOf(normalizeLibName(rule.inc[i])) !== -1) {
+      matchedInc = true;
+      break;
+    }
+  }
+  if (!matchedInc) return false;
+  for (var j = 0; j < rule.exc.length; j++) {
+    if (norm.indexOf(normalizeLibName(rule.exc[j])) !== -1) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function getLibCodeMap(naraKey, forceRefresh) {
+  var sheet = getOrCreateLibCodeSheet();
+  var rows = sheet.getDataRange().getValues();
+  var map = {};
+
+  // 14일 이내 캐시된 도서관코드 시트가 있으면 바로 사용 (사용자가 시트에서 직접 수정한 코드도 존중)
+  if (!forceRefresh && rows.length >= TARGET_LIBRARIES.length + 1) {
+    var hasAny = false;
+    var fresh = true;
+    for (var i = 1; i < rows.length; i++) {
+      var id = String(rows[i][0] || "").trim();
+      var code = String(rows[i][2] || "").trim();
+      var officialName = String(rows[i][3] || "").trim();
+      var ts = String(rows[i][4] || "").trim();
+      if (id) {
+        map[id] = { libCode: code, libName: officialName };
+        if (code) hasAny = true;
+        if (i === 1 && ts) {
+          var parsedDate = new Date(ts.replace(" ", "T") + "+09:00");
+          if (!isNaN(parsedDate.getTime()) && (Date.now() - parsedDate.getTime()) > 14 * 24 * 60 * 60 * 1000) {
+            fresh = false;
+          }
+        }
+      }
+    }
+    if (hasAny && fresh) return map;
+  }
+
+  // 정보나루 API에서 서울(region=11) 공공도서관 목록 조회
+  var allLibs = [];
+  var pageNo = 1;
+  var totalPages = 1;
+  while (pageNo <= totalPages && pageNo <= 3) {
+    var url = "http://data4library.kr/api/libSrch?authKey=" + encodeURIComponent(naraKey)
+      + "&region=11&pageNo=" + pageNo + "&pageSize=300&format=json";
+    var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true });
+    if (res.getResponseCode() !== 200) {
+      throw new Error("정보나루 도서관 조회 실패 (HTTP " + res.getResponseCode() + ")");
+    }
+    var parsed = JSON.parse(res.getContentText() || "{}");
+    if (parsed && parsed.response && parsed.response.error) {
+      throw new Error("정보나루 API 오류: " + parsed.response.error);
+    }
+    var libs = (parsed && parsed.response && Array.isArray(parsed.response.libs)) ? parsed.response.libs : [];
+    for (var j = 0; j < libs.length; j++) {
+      if (libs[j] && libs[j].lib) allLibs.push(libs[j].lib);
+    }
+    var numFound = Number((parsed && parsed.response && parsed.response.numFound) || 0);
+    totalPages = Math.max(1, Math.ceil(numFound / 300));
+    pageNo++;
+  }
+
+  var nowStr = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
+  var newRows = [];
+  map = {};
+
+  for (var t = 0; t < TARGET_LIBRARIES.length; t++) {
+    var rule = TARGET_LIBRARIES[t];
+    var found = null;
+    for (var k = 0; k < allLibs.length; k++) {
+      if (matchTargetLibrary(allLibs[k].libName, rule)) {
+        found = allLibs[k];
+        break;
+      }
+    }
+    var libCode = found ? String(found.libCode || "").trim() : "";
+    var libName = found ? String(found.libName || "").trim() : "";
+    map[rule.id] = { libCode: libCode, libName: libName };
+    newRows.push([rule.id, rule.name, libCode, libName || "(정보나루 미등록)", nowStr]);
+  }
+
+  var lock = LockService.getScriptLock();
+  if (lock.tryLock(5000)) {
+    try {
+      if (sheet.getLastRow() > 1) {
+        sheet.getRange(2, 1, sheet.getLastRow() - 1, 5).clearContent();
+      }
+      sheet.getRange(2, 1, newRows.length, 5).setValues(newRows);
+    } finally {
+      lock.releaseLock();
+    }
+  }
+  return map;
+}
+
+function cleanIsbn13(raw) {
+  var digits = String(raw || "").replace(/[^0-9]/g, "");
+  if (digits.length === 13 && (digits.indexOf("978") === 0 || digits.indexOf("979") === 0)) {
+    return digits;
+  }
+  return "";
+}
+
+function pushUniqueIsbn(list, raw) {
+  var c = cleanIsbn13(raw);
+  if (c && list.indexOf(c) === -1) list.push(c);
+}
+
+function resolveBookIsbns(bookId, title, author, publisher, lang, naraKey, manualIsbn, forceRefresh) {
+  var cleanTitle = String(title || "").replace(/\\([^)]*\\)/g, "").trim();
+  var firstAuthor = String(author || "").split(/[,/&]/)[0].trim();
+  var cleanPub = String(publisher || "").trim();
+  var cacheKey = String(bookId || (cleanTitle + "::" + firstAuthor)).trim();
+
+  var sheet = getOrCreateIsbnCacheSheet();
+  var rows = sheet.getDataRange().getValues();
+  var foundRow = -1;
+  for (var i = 1; i < rows.length; i++) {
+    if (String(rows[i][0]).trim() === cacheKey) {
+      foundRow = i + 1;
+      break;
+    }
+  }
+
+  var manualClean = cleanIsbn13(manualIsbn);
+  if (manualClean) {
+    saveIsbnCacheRow(sheet, foundRow, cacheKey, title, author, publisher, [manualClean]);
+    return [manualClean];
+  }
+
+  if (!forceRefresh && foundRow !== -1) {
+    var cachedStr = String(rows[foundRow - 1][4] || "").trim();
+    if (cachedStr) {
+      var cachedList = cachedStr.split(",").map(cleanIsbn13).filter(Boolean);
+      if (cachedList.length > 0) return cachedList.slice(0, 2);
+    }
+  }
+
+  var isbns = [];
+  var kakaoKey = String(KAKAO_REST_API_KEY || "").trim();
+
+  // 1순위(한국어 도서 & 카카오 키 있을 때): 카카오 책 검색으로 정확한 출판사 판본 ISBN13 우선 추출
+  if (kakaoKey && lang !== "en") {
+    var kQueries = [];
+    if (cleanPub) kQueries.push(cleanTitle + " " + cleanPub);
+    if (firstAuthor) kQueries.push(cleanTitle + " " + firstAuthor);
+    kQueries.push(cleanTitle);
+
+    for (var qIdx = 0; qIdx < kQueries.length && isbns.length < 2; qIdx++) {
+      try {
+        var kUrl = "https://dapi.kakao.com/v3/search/book?query=" + encodeURIComponent(kQueries[qIdx]) + "&size=5";
+        var kRes = UrlFetchApp.fetch(kUrl, {
+          headers: { Authorization: "KakaoAK " + kakaoKey },
+          muteHttpExceptions: true
+        });
+        if (kRes.getResponseCode() === 200) {
+          var kJson = JSON.parse(kRes.getContentText() || "{}");
+          var docs = (kJson && Array.isArray(kJson.documents)) ? kJson.documents : [];
+          // 출판사가 일치하는 문서를 먼저 반영
+          for (var pass = 0; pass < 2 && isbns.length < 2; pass++) {
+            for (var dIdx = 0; dIdx < docs.length && isbns.length < 2; dIdx++) {
+              var docPub = String(docs[dIdx].publisher || "");
+              var pubMatched = cleanPub && docPub.indexOf(cleanPub) !== -1;
+              if ((pass === 0 && !pubMatched) || (pass === 1 && pubMatched)) continue;
+              var parts = String(docs[dIdx].isbn || "").trim().split(/\\s+/);
+              for (var pIdx = 0; pIdx < parts.length; pIdx++) {
+                pushUniqueIsbn(isbns, parts[pIdx]);
+              }
+            }
+          }
+        }
+      } catch (e1) {}
+    }
+  }
+
+  // 2순위: 도서관 정보나루 자체 도서 검색 API (srchBooks) — 도서관 DB에 실제 등록된 ISBN13을 가장 잘 찾음
+  if (isbns.length < 2) {
+    var sUrls = [];
+    if (firstAuthor) {
+      sUrls.push("http://data4library.kr/api/srchBooks?authKey=" + encodeURIComponent(naraKey)
+        + "&title=" + encodeURIComponent(cleanTitle)
+        + "&author=" + encodeURIComponent(firstAuthor)
+        + "&pageNo=1&pageSize=5&format=json");
+    }
+    sUrls.push("http://data4library.kr/api/srchBooks?authKey=" + encodeURIComponent(naraKey)
+      + "&title=" + encodeURIComponent(cleanTitle)
+      + "&pageNo=1&pageSize=5&format=json");
+
+    for (var sIdx = 0; sIdx < sUrls.length && isbns.length < 2; sIdx++) {
+      try {
+        var sRes = UrlFetchApp.fetch(sUrls[sIdx], { muteHttpExceptions: true, followRedirects: true });
+        if (sRes.getResponseCode() === 200) {
+          var sJson = JSON.parse(sRes.getContentText() || "{}");
+          var sDocs = (sJson && sJson.response && Array.isArray(sJson.response.docs)) ? sJson.response.docs : [];
+          for (var sd = 0; sd < sDocs.length && isbns.length < 2; sd++) {
+            var item = sDocs[sd] && sDocs[sd].doc ? sDocs[sd].doc : null;
+            if (item && item.isbn13) pushUniqueIsbn(isbns, item.isbn13);
+          }
+        }
+      } catch (e2) {}
+    }
+  }
+
+  // 3순위(영어 원서 등): Google Books API에서 ISBN_13 추출
+  if (isbns.length < 2) {
+    try {
+      var gq = firstAuthor ? ("intitle:" + cleanTitle + " inauthor:" + firstAuthor) : ("intitle:" + cleanTitle);
+      var gUrl = "https://www.googleapis.com/books/v1/volumes?q=" + encodeURIComponent(gq) + "&maxResults=5&printType=books";
+      var gRes = UrlFetchApp.fetch(gUrl, { muteHttpExceptions: true });
+      if (gRes.getResponseCode() === 200) {
+        var gJson = JSON.parse(gRes.getContentText() || "{}");
+        var gItems = (gJson && Array.isArray(gJson.items)) ? gJson.items : [];
+        for (var gi = 0; gi < gItems.length && isbns.length < 2; gi++) {
+          var ids = (gItems[gi].volumeInfo && Array.isArray(gItems[gi].volumeInfo.industryIdentifiers))
+            ? gItems[gi].volumeInfo.industryIdentifiers : [];
+          for (var ii = 0; ii < ids.length; ii++) {
+            if (ids[ii].type === "ISBN_13") pushUniqueIsbn(isbns, ids[ii].identifier);
+          }
+        }
+      }
+    } catch (e3) {}
+  }
+
+  var finalIsbns = isbns.slice(0, 2);
+  if (finalIsbns.length > 0) {
+    saveIsbnCacheRow(sheet, foundRow, cacheKey, title, author, publisher, finalIsbns);
+  }
+  return finalIsbns;
+}
+
+function saveIsbnCacheRow(sheet, foundRow, cacheKey, title, author, publisher, isbns) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  try {
+    var nowStr = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
+    var rowVals = [cacheKey, String(title || ""), String(author || ""), String(publisher || ""), isbns.join(","), nowStr];
+    if (foundRow === -1) {
+      sheet.appendRow(rowVals);
+    } else {
+      sheet.getRange(foundRow, 1, 1, 6).setValues([rowVals]);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleCheckHoldings(req) {
+  var naraKey = String(DATA4LIBRARY_AUTH_KEY || "").trim();
+  if (!naraKey) return { ok: false, error: "NO_NARA_KEY" };
+
+  var nowStr = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm");
+  var libMap = getLibCodeMap(naraKey, false);
+  var isbns = resolveBookIsbns(
+    req.bookId || "",
+    req.title || "",
+    req.author || "",
+    req.publisher || "",
+    req.lang || "ko",
+    naraKey,
+    req.manualIsbn || "",
+    Boolean(req.forceRefresh)
+  );
+
+  if (!isbns || isbns.length === 0) {
+    return { ok: true, isbns: [], results: {}, error: "ISBN_NOT_FOUND", checkedAt: nowStr };
+  }
+
+  var results = {};
+  var reqList1 = [];
+  var idList1 = [];
+
+  for (var i = 0; i < TARGET_LIBRARIES.length; i++) {
+    var tid = TARGET_LIBRARIES[i].id;
+    var info = libMap[tid];
+    if (!info || !info.libCode) {
+      results[tid] = { status: "UNREGISTERED" };
+      continue;
+    }
+    reqList1.push({
+      url: "http://data4library.kr/api/bookExist?authKey=" + encodeURIComponent(naraKey)
+        + "&libCode=" + encodeURIComponent(info.libCode)
+        + "&isbn13=" + encodeURIComponent(isbns[0])
+        + "&format=json",
+      muteHttpExceptions: true,
+      followRedirects: true
+    });
+    idList1.push(tid);
+  }
+
+  if (reqList1.length > 0) {
+    var responses1 = UrlFetchApp.fetchAll(reqList1);
+    for (var j = 0; j < responses1.length; j++) {
+      var lid = idList1[j];
+      try {
+        var json1 = JSON.parse(responses1[j].getContentText() || "{}");
+        if (json1 && json1.response && json1.response.error) {
+          return { ok: false, error: "NARA_API_ERROR: " + json1.response.error };
+        }
+        var r1 = (json1 && json1.response && json1.response.result) ? json1.response.result : {};
+        results[lid] = {
+          status: "OK",
+          hasBook: r1.hasBook === "Y" ? "Y" : "N",
+          loanAvailable: r1.loanAvailable === "Y" ? "Y" : "N",
+          matchedIsbn: r1.hasBook === "Y" ? isbns[0] : "",
+          libCode: libMap[lid].libCode
+        };
+      } catch (e) {
+        results[lid] = { status: "ERROR" };
+      }
+    }
+  }
+
+  // 2번째 후보 ISBN이 있으면 미소장 도서관에 한해 1회 추가 확인 (판본 차이 보완)
+  if (isbns.length > 1) {
+    var reqList2 = [];
+    var idList2 = [];
+    for (var k = 0; k < idList1.length; k++) {
+      var lid2 = idList1[k];
+      if (results[lid2] && results[lid2].status === "OK" && results[lid2].hasBook !== "Y") {
+        reqList2.push({
+          url: "http://data4library.kr/api/bookExist?authKey=" + encodeURIComponent(naraKey)
+            + "&libCode=" + encodeURIComponent(libMap[lid2].libCode)
+            + "&isbn13=" + encodeURIComponent(isbns[1])
+            + "&format=json",
+          muteHttpExceptions: true,
+          followRedirects: true
+        });
+        idList2.push(lid2);
+      }
+    }
+    if (reqList2.length > 0) {
+      var responses2 = UrlFetchApp.fetchAll(reqList2);
+      for (var m = 0; m < responses2.length; m++) {
+        var lidM = idList2[m];
+        try {
+          var json2 = JSON.parse(responses2[m].getContentText() || "{}");
+          var r2 = (json2 && json2.response && json2.response.result) ? json2.response.result : {};
+          if (r2.hasBook === "Y") {
+            results[lidM] = {
+              status: "OK",
+              hasBook: "Y",
+              loanAvailable: r2.loanAvailable === "Y" ? "Y" : "N",
+              matchedIsbn: isbns[1],
+              libCode: libMap[lidM].libCode
+            };
+          }
+        } catch (e2) {}
+      }
+    }
+  }
+
+  return { ok: true, isbns: isbns, results: results, checkedAt: nowStr };
+}
+
+// ===== 카카오 책 검색 + 내부 ISBN 자동 쪽수 보완 =====
 function extractIsbn13(isbnField) {
   var parts = String(isbnField || "").trim().split(/\\s+/);
   for (var i = 0; i < parts.length; i++) {
@@ -2339,7 +2894,6 @@ function handleKakaoSearch(query, maxResults) {
 
   if (docs.length === 0) return { ok: true, items: [] };
 
-  // 카카오가 찾아준 ISBN으로 Google Books에서 페이지 수를 병렬(fetchAll) 자동 조회
   var pageReqs = [];
   var pageIdx = [];
   for (var i = 0; i < docs.length; i++) {
@@ -2408,10 +2962,23 @@ function handleKakaoPages(title, author) {
   return { ok: true, pages: "" };
 }
 
-// Apps Script 편집기에서 바로 테스트용 (▶ 실행 후 하단 실행 로그 확인)
+// Apps Script 편집기 테스트용 1 (카카오 검색 확인)
 function testKakao() {
   var result = handleKakaoSearch("긴긴밤", 3);
   Logger.log(JSON.stringify(result));
+}
+
+// Apps Script 편집기 테스트용 2 (정보나루 18개 도서관 코드 매칭 및 실시간 비치 확인)
+function testData4Library() {
+  var result = handleCheckHoldings({
+    bookId: "K001",
+    title: "강아지똥",
+    author: "권정생",
+    publisher: "길벗어린이",
+    lang: "ko",
+    forceRefresh: true
+  });
+  Logger.log(JSON.stringify(result, null, 2));
 }`;
 
     // Safe localStorage / sessionStorage helpers (never throw in restricted WebViews/iframes)
@@ -2692,6 +3259,8 @@ function testKakao() {
     let customDriveUrl = "";
     let cloudState = "offline"; // 'connecting' | 'connected' | 'offline'
     let kakaoEnabled = false;
+    let naraEnabled = false;
+    const holdingsCache = new Map();
     let cloudFailReason = "";
     let saveDebounceTimer = null;
 
@@ -2763,6 +3332,7 @@ function testKakao() {
       }
       if (res && res.error === "NO_KAKAO_KEY") {
         kakaoEnabled = false;
+        naraEnabled = false;
       }
       return { items: [], error: (res && res.error) ? String(res.error) : "" };
     }
@@ -3331,9 +3901,10 @@ function testKakao() {
       bar.classList.remove("ok", "wait", "off");
       if (cloudState === "connected") {
         bar.classList.add("ok");
-        txt.textContent = kakaoEnabled
-          ? "🟢 구글 드라이브 + 💛 카카오 책 검색 연결됨"
-          : "🟢 공유 구글 드라이브 연결됨 (별명 + 4자리 번호로 모바일·PC 동기화)";
+        const feats = ["구글 드라이브"];
+        if (kakaoEnabled) feats.push("💛 카카오 책 검색");
+        if (naraEnabled) feats.push("📡 18개 도서관 실시간 조회");
+        txt.textContent = "🟢 " + feats.join(" + ") + " 연결됨";
         retryBtn.classList.add("hidden");
       } else if (cloudState === "connecting") {
         bar.classList.add("wait");
@@ -3411,7 +3982,7 @@ function testKakao() {
       if (mergeWithCurrent) {
         incomingRead.forEach(id => readSet.add(id));
         incomingBasket.forEach(id => basketSet.add(id));
-        incomingFav.forEach(id => favLibSet.add(id));
+        incomingFav.filter(id => LIBRARIES[id]).forEach(id => favLibSet.add(id));
         memoMap = { ...incomingNotes, ...memoMap };
         readingLogs = { ...incomingLogs, ...readingLogs };
         const existingIds = new Set(customBooks.map(x => x.id));
@@ -3420,7 +3991,7 @@ function testKakao() {
       } else {
         readSet = new Set(incomingRead);
         basketSet = new Set(incomingBasket);
-        favLibSet = new Set(incomingFav);
+        favLibSet = new Set(incomingFav.filter(id => LIBRARIES[id]));
         memoMap = { ...incomingNotes };
         readingLogs = { ...incomingLogs };
         customBooks = [...incomingCustom];
@@ -3607,6 +4178,7 @@ function testKakao() {
         if (res && res.ok) {
           cloudState = "connected";
           kakaoEnabled = Boolean(res.kakaoEnabled);
+          naraEnabled = Boolean(res.naraEnabled);
           updateCloudStatusUI();
           setSyncStatus(activeLibrary ? "saved" : "guest");
           if (currentTab === "log") renderLogPage();
@@ -4643,9 +5215,9 @@ function testKakao() {
 
     function renderLibraryGuide() {
       const districts = [
-        { key: "songpa", title: "🟢 송파구 주요 도서관 (4곳)" },
-        { key: "gangnam", title: "🔵 강남구 주요 도서관 (4곳)" },
-        { key: "seocho", title: "🟠 서초구 주요 도서관 (4곳)" }
+        { key: "songpa", title: "🟢 송파구 주요 도서관 (5곳)" },
+        { key: "gangnam", title: "🔵 강남구 주요 도서관 (7곳)" },
+        { key: "seocho", title: "🟠 서초구 주요 도서관 (6곳)" }
       ];
 
       document.getElementById("libGuideContainer").innerHTML = districts.map(d => {
@@ -5106,6 +5678,195 @@ function testKakao() {
       showToast(`${LIBRARIES[id].short} 소장 유력 도서를 표시합니다.`);
     }
 
+    // =========================================================================
+    // 7B. REAL-TIME 18 LIBRARIES HOLDINGS CHECK (DATA4LIBRARY.KR VIA APPS SCRIPT)
+    // =========================================================================
+    function toggleManualIsbnBox() {
+      const wrap = document.getElementById("mManualIsbnWrap");
+      if (!wrap) return;
+      wrap.classList.toggle("hidden");
+      if (!wrap.classList.contains("hidden")) {
+        const inp = document.getElementById("mManualIsbnInput");
+        if (inp) inp.focus();
+      }
+    }
+
+    function resetRealtimeHoldingsUI(bookId) {
+      const resEl = document.getElementById("mRealtimeResult");
+      const btn = document.getElementById("mCheckHoldingsBtn");
+      const refBtn = document.getElementById("mRefreshHoldingsBtn");
+      const isbnWrap = document.getElementById("mManualIsbnWrap");
+      const isbnInp = document.getElementById("mManualIsbnInput");
+      if (isbnWrap) isbnWrap.classList.add("hidden");
+      if (isbnInp) isbnInp.value = "";
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "📡 18개 도서관 실시간 비치·대출 확인";
+      }
+      if (holdingsCache.has(bookId)) {
+        if (refBtn) refBtn.classList.remove("hidden");
+        renderRealtimeHoldingsResult(holdingsCache.get(bookId));
+      } else {
+        if (refBtn) refBtn.classList.add("hidden");
+        if (resEl) {
+          resEl.innerHTML = `<span style="font-size:11.5px;color:var(--muted);">버튼을 누르면 도서관 정보나루 API로 송파·강남·서초 18개 도서관의 실제 소장 및 대출 가능 여부를 확인합니다.</span>`;
+        }
+      }
+    }
+
+    async function checkRealTimeHoldings(forceRefresh = false) {
+      if (!activeBookId) return;
+      const targetId = activeBookId;
+      const isCustom = isCustomBookId(targetId);
+      const book = isCustom ? customBooks.find(x => x.id === targetId) : BOOKS.find(x => x.id === targetId);
+      if (!book) return;
+
+      const resEl = document.getElementById("mRealtimeResult");
+      const btn = document.getElementById("mCheckHoldingsBtn");
+      const refBtn = document.getElementById("mRefreshHoldingsBtn");
+      const isbnInp = document.getElementById("mManualIsbnInput");
+      const manualIsbn = isbnInp ? isbnInp.value.replace(/[^0-9]/g, "").trim() : "";
+
+      if (manualIsbn && manualIsbn.length !== 13) {
+        showToast("ISBN은 하이픈 없이 숫자 13자리로 입력해 주세요.");
+        if (isbnInp) isbnInp.focus();
+        return;
+      }
+
+      if (!forceRefresh && !manualIsbn && holdingsCache.has(targetId)) {
+        renderRealtimeHoldingsResult(holdingsCache.get(targetId));
+        return;
+      }
+
+      if (!getActiveDriveUrl()) {
+        if (resEl) {
+          resEl.innerHTML = `<div style="color:#A64B00;font-weight:600;">⚠️ Google Apps Script 웹 앱이 연결되어 있어야 실시간 조회를 사용할 수 있습니다.</div>`;
+        }
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "📡 18개 도서관 조회 중...";
+      }
+      if (resEl) {
+        resEl.innerHTML = `<div style="color:var(--forest);font-weight:600;padding:6px 0;">⏳ 송파·강남·서초 18개 도서관의 실제 소장 및 대출 현황을 불러오는 중입니다... (약 1~3초)</div>`;
+      }
+
+      try {
+        const data = await callDriveApi({
+          action: "checkHoldings",
+          bookId: book.id,
+          title: book.title,
+          author: book.author || "",
+          publisher: book.pub || "",
+          lang: book.lang || "ko",
+          manualIsbn: manualIsbn,
+          forceRefresh: Boolean(forceRefresh || manualIsbn)
+        });
+
+        if (activeBookId !== targetId) return;
+
+        if (!data || !data.ok) {
+          const err = (data && data.error) || "UNKNOWN";
+          if (err === "NO_NARA_KEY") {
+            resEl.innerHTML = `<div style="color:#9A550E;line-height:1.5;">⚙️ <strong>도서관 정보나루 API 키가 아직 설정되지 않았습니다.</strong><br>Apps Script 코드 상단의 <code>DATA4LIBRARY_AUTH_KEY</code>에 무료 인증키를 입력하고 <strong>새 버전으로 배포</strong>하면 바로 활성화됩니다.</div>`;
+          } else {
+            resEl.innerHTML = `<div style="color:#B91C1C;line-height:1.5;">⚠️ 조회 오류: ${escapeHtml(err)}<br><span style="font-size:11px;color:var(--muted);">Apps Script에서 <code>testData4Library</code>를 1회 실행(▶)해 권한을 허용하고 새 버전으로 배포했는지 확인해 주세요.</span></div>`;
+          }
+          return;
+        }
+
+        naraEnabled = true;
+        holdingsCache.set(targetId, { ...data, bookTitle: book.title });
+        if (refBtn) refBtn.classList.remove("hidden");
+        renderRealtimeHoldingsResult({ ...data, bookTitle: book.title });
+      } catch (err) {
+        if (activeBookId !== targetId) return;
+        console.error("Real-time holdings check error:", err);
+        if (resEl) {
+          resEl.innerHTML = `<div style="color:#B91C1C;line-height:1.5;">⚠️ 서버 연결에 실패했습니다. 잠시 후 다시 시도하거나 Apps Script 배포 상태를 확인해 주세요.</div>`;
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "📡 18개 도서관 실시간 비치·대출 확인";
+        }
+      }
+    }
+
+    function renderRealtimeHoldingsResult(data) {
+      const resEl = document.getElementById("mRealtimeResult");
+      if (!resEl) return;
+
+      if (data.error === "ISBN_NOT_FOUND" || !Array.isArray(data.isbns) || data.isbns.length === 0) {
+        resEl.innerHTML = `
+          <div style="color:#9A550E;line-height:1.5;">
+            🔍 이 책의 <strong>ISBN13</strong>을 자동으로 찾지 못했습니다.<br>
+            우측 상단 <strong>[ISBN 지정]</strong>을 눌러 교보문고·알라딘의 ISBN 13자리를 입력하거나, 아래 구립 통합검색 버튼을 이용해 주세요.
+          </div>`;
+        return;
+      }
+
+      const results = data.results || {};
+      const safeTitle = String(data.bookTitle || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      let availCnt = 0, loanCnt = 0, noneCnt = 0, unregCnt = 0;
+
+      LIB_ORDER.forEach(lid => {
+        const r = results[lid];
+        if (!r || r.status === "UNREGISTERED") unregCnt++;
+        else if (r.status === "OK" && r.hasBook === "Y" && r.loanAvailable === "Y") availCnt++;
+        else if (r.status === "OK" && r.hasBook === "Y") loanCnt++;
+        else noneCnt++;
+      });
+
+      const distGroups = [
+        { key: "songpa", label: "🟢 송파구 (5)" },
+        { key: "gangnam", label: "🔵 강남구 (7)" },
+        { key: "seocho", label: "🟠 서초구 (6)" }
+      ];
+
+      const groupsHtml = distGroups.map(dg => {
+        const chips = LIB_ORDER
+          .filter(lid => LIBRARIES[lid] && LIBRARIES[lid].dist === dg.key)
+          .map(lid => {
+            const lib = LIBRARIES[lid];
+            const r = results[lid];
+            let cls = "none", icon = "⚪", stTxt = "미소장";
+            if (!r || r.status === "UNREGISTERED") {
+              cls = "unreg"; icon = "⚙️"; stTxt = "미연동";
+            } else if (r.status === "ERROR") {
+              cls = "unreg"; icon = "⚠️"; stTxt = "오류";
+            } else if (r.hasBook === "Y" && r.loanAvailable === "Y") {
+              cls = "avail"; icon = "🟢"; stTxt = "대출가능";
+            } else if (r.hasBook === "Y") {
+              cls = "loaned"; icon = "🟡"; stTxt = "대출중";
+            }
+            return `<button type="button" class="rt-chip ${cls}" onclick="openLibWithTitle('${lid}','${safeTitle}')" title="${escapeHtml(lib.name)} 홈페이지로 이동">${icon} ${escapeHtml(lib.short)} <span style="opacity:0.85;font-weight:600;">${stTxt}</span></button>`;
+          }).join("");
+
+        return `
+          <div class="rt-dist-row">
+            <div class="rt-dist-label">${dg.label}</div>
+            <div class="pill-wrap">${chips}</div>
+          </div>`;
+      }).join("");
+
+      resEl.innerHTML = `
+        <div class="rt-summary">
+          <span class="tag tag-vh">🟢 대출가능 ${availCnt}</span>
+          <span class="tag tag-hi">🟡 대출중 ${loanCnt}</span>
+          <span class="tag tag-age">⚪ 미소장 ${noneCnt}</span>
+          ${unregCnt > 0 ? `<span class="tag tag-src">⚙️ 미연동 ${unregCnt}</span>` : ""}
+          <span style="font-size:10.5px;color:var(--muted);font-weight:500;">ISBN: ${escapeHtml(data.isbns.join(", "))}</span>
+        </div>
+        ${groupsHtml}
+        <div class="rt-note">
+          ※ 도서관 정보나루 기준 전일 마감 대출 상태이며, 같은 책이라도 출판사·개정판(ISBN)이 다르면 미소장으로 표시될 수 있습니다. 도서관 이름을 누르면 제목이 복사되며 홈페이지로 이동합니다. (${escapeHtml(data.checkedAt || "")} 조회)
+        </div>
+      `;
+    }
+
     function openDetailModal(id) {
       const isCustom = isCustomBookId(id);
       const b = isCustom ? customBooks.find(x => x.id === id) : BOOKS.find(x => x.id === id);
@@ -5170,6 +5931,7 @@ function testKakao() {
       document.getElementById("logSavedMsg").textContent = "자동 저장";
       updateDetailButtons(id);
       updateDetailLogUI(id);
+      resetRealtimeHoldingsUI(id);
 
       lockPageScroll();
       document.getElementById("detailModal").classList.add("open");
@@ -5325,7 +6087,8 @@ function testKakao() {
       openAuthModal, closeAuthModal, switchAuthTab, handleAuthSubmit,
       logoutLibrary, switchRecentLibrary, copyAutoLoginLink,
       retryCloudConnect, copySyncCode, applySyncCode,
-      applyDriveUrl, copyAppsScriptCode, copyDriveConfigSnippet, syncFromDriveNow
+      applyDriveUrl, copyAppsScriptCode, copyDriveConfigSnippet, syncFromDriveNow,
+      checkRealTimeHoldings, toggleManualIsbnBox
     });
 
     // Auto-pull latest record when returning to this tab on another device
