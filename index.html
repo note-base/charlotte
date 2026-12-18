@@ -61,7 +61,7 @@
     /* Prevent iOS Safari / in-app browser auto-zoom on input focus (< 16px) */
     @media (max-width: 1023px) {
       input, select, textarea,
-      .search-input, .f-select, .sort-select, .memo-area, .auth-input, .log-input {
+      .search-input, .f-select, .sort-select, .memo-area, .auth-input, .log-input, .basket-lib-select {
         font-size: 16px !important;
       }
       .search-input { height: 38px; padding-left: 32px; }
@@ -1285,11 +1285,197 @@
       color: var(--muted);
     }
 
+    /* Basket Visit Planner & Library Picker */
+    .basket-view-toggle {
+      display: inline-flex;
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .bvt-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .bvt-btn.active {
+      background: var(--forest);
+      color: #FAF8F4;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .basket-rec-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    @media (min-width: 640px) {
+      .basket-rec-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .basket-rec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .basket-rec-card.songpa { border-left: 4px solid var(--songpa-tx); }
+    .basket-rec-card.gangnam { border-left: 4px solid var(--gangnam-tx); }
+    .basket-rec-card.seocho { border-left: 4px solid var(--seocho-tx); }
+
+    .basket-assign-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--forest);
+      color: #FAF8F4;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .basket-assign-btn:hover { background: var(--forest-dark); }
+    .basket-assign-btn.done {
+      background: var(--songpa-bg);
+      color: var(--songpa-tx);
+      border: 1px solid var(--songpa-bd);
+    }
+
+    .basket-plan-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      background: #F6FAF7;
+      border: 1px solid var(--songpa-bd);
+      border-radius: 10px;
+      font-size: 11.5px;
+    }
+
+    .basket-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--parchment);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .basket-item:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .basket-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .basket-item-rt {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .basket-pick-chip {
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.14s;
+    }
+    .basket-pick-chip.avail {
+      background: #E3F6EA;
+      color: #0F5C33;
+      border-color: #9DD8B7;
+    }
+    .basket-pick-chip.avail:hover { border-color: #0F5C33; }
+    .basket-pick-chip.avail.picked {
+      background: #146C43;
+      color: #FFFFFF;
+      border-color: #0F5132;
+      box-shadow: 0 1px 4px rgba(20, 108, 67, 0.28);
+    }
+    .basket-pick-chip.loaned {
+      background: #FEF3D6;
+      color: #8F5400;
+      border-color: #F2CE7E;
+    }
+    .basket-pick-chip.loaned.picked {
+      background: #B45309;
+      color: #FFFFFF;
+      border-color: #92400E;
+    }
+
+    .basket-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .basket-lib-select {
+      flex: 1;
+      min-width: 190px;
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      outline: none;
+    }
+    .basket-lib-select:focus {
+      border-color: var(--forest);
+      background: var(--surface);
+    }
+    .basket-lib-select.picked {
+      border-color: var(--forest);
+      background: #F4FAF6;
+      color: var(--forest-dark);
+    }
+
+    .basket-group-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: var(--bg);
+    }
+    .basket-group-box:last-child { margin-bottom: 0; }
+    .basket-group-box.songpa { border-color: var(--songpa-bd); background: #F7FCF9; }
+    .basket-group-box.gangnam { border-color: var(--gangnam-bd); background: #F7FAFF; }
+    .basket-group-box.seocho { border-color: var(--seocho-bd); background: #FFFAF5; }
+    .basket-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 2px;
+    }
+    .print-only-inline { display: none; }
+
     @media print {
       .top-bar, .guide-banner, .tab-strip-wrap, .filter-panel, .no-print, footer { display: none !important; }
       body { background: #FFF; }
-      .panel-box { box-shadow: none; border: 1px solid #CCC; }
-      .print-pages { display: inline !important; }
+      .panel-box, .basket-group-box { box-shadow: none; border: 1px solid #CCC; background: #FFF !important; }
+      .print-pages, .print-only-inline { display: inline !important; }
     }
   </style>
 </head>
@@ -3280,6 +3466,11 @@ function testData4Library() {
 
     let readSet = new Set();
     let basketSet = new Set();
+    let basketPlan = {}; // { [bookId]: libId }
+    let basketViewMode = "list"; // 'list' | 'grouped'
+    let basketBatchBusy = false;
+    let basketBatchProgress = "";
+    const basketCheckingIds = new Set();
     let favLibSet = new Set();
     let memoMap = {};
     let readingLogs = {}; // { [bookId]: { pages: "", readDate: "YYYY-MM-DD", logDone: false, reportDone: false } }
@@ -3753,6 +3944,15 @@ function testData4Library() {
     }
 
     // Encode/decode compact state into URL hash as secondary refresh-safe fallback
+    function sanitizeBasketPlan(raw) {
+      const out = {};
+      if (!raw || typeof raw !== "object") return out;
+      Object.entries(raw).forEach(([bid, lid]) => {
+        if (lid && LIBRARIES[lid]) out[bid] = lid;
+      });
+      return out;
+    }
+
     function saveStateToHash() {
       try {
         // Never overwrite an explicit auto-login bookmark hash (#lib=...)
@@ -3774,7 +3974,8 @@ function testData4Library() {
           l: readingLogs,
           c: customBooks,
           g: bannerDismissed ? 1 : 0,
-          h: hideRead ? 1 : 0
+          h: hideRead ? 1 : 0,
+          p: basketPlan
         };
         if (activeLibrary && stayLoggedIn) {
           compact.d = activeLibrary.docId;
@@ -3837,6 +4038,7 @@ function testData4Library() {
         customBooks = Array.isArray(parsed.c) ? parsed.c : [];
         bannerDismissed = Boolean(parsed.g);
         hideRead = Boolean(parsed.h);
+        basketPlan = sanitizeBasketPlan(parsed.p);
         return true;
       } catch (e) {
         return false;
@@ -4023,6 +4225,8 @@ function testData4Library() {
         customBooks: [...customBooks],
         hideGuide: bannerDismissed,
         hideRead: hideRead,
+        basketPlan: basketPlan,
+        basketPlan: { ...basketPlan },
         updatedAt: Date.now()
       };
     }
@@ -4046,6 +4250,7 @@ function testData4Library() {
         incomingCustom.forEach(item => { if (item && item.id && !existingIds.has(item.id)) customBooks.push(item); });
         bannerDismissed = bannerDismissed || Boolean(d.hideGuide ?? d.bannerDismissed);
         hideRead = hideRead || Boolean(d.hideRead);
+        basketPlan = { ...sanitizeBasketPlan(d.basketPlan), ...basketPlan };
       } else {
         readSet = new Set(incomingRead);
         basketSet = new Set(incomingBasket);
@@ -4055,6 +4260,7 @@ function testData4Library() {
         customBooks = [...incomingCustom];
         bannerDismissed = Boolean(d.hideGuide ?? d.bannerDismissed);
         hideRead = Boolean(d.hideRead);
+        basketPlan = sanitizeBasketPlan(d.basketPlan);
       }
     }
 
@@ -4555,6 +4761,7 @@ function testData4Library() {
             customBooks: migrate ? [...customBooks] : [],
             hideGuide: migrate ? bannerDismissed : false,
             hideRead: migrate ? hideRead : false,
+            basketPlan: migrate ? { ...basketPlan } : {},
             createdAt: Date.now(),
             updatedAt: Date.now()
           };
@@ -4651,6 +4858,7 @@ function testData4Library() {
       readingLogs = {};
       customBooks = [];
       hideRead = false;
+      basketPlan = {};
       saveSessionLocally();
       clearPersistentCookie("cm220_sess");
       safeSessionSet(LS_KEYS.SESSION, null);
@@ -5272,6 +5480,337 @@ function testData4Library() {
       }
     }
 
+    function getBookLibStatus(bookId, libId) {
+      const cached = holdingsCache.get(bookId);
+      if (!cached || cached.error === "ISBN_NOT_FOUND" || !cached.results) return null;
+      const r = cached.results[libId];
+      if (!r || r.status === "UNREGISTERED" || r.status === "ERROR") return "unreg";
+      if (r.status === "OK" && r.hasBook === "Y" && r.loanAvailable === "Y") return "avail";
+      if (r.status === "OK" && r.hasBook === "Y") return "loaned";
+      return "none";
+    }
+
+    function setBasketViewMode(mode) {
+      basketViewMode = (mode === "grouped") ? "grouped" : "list";
+      renderBasketPage();
+    }
+
+    function setBasketBookLib(bookId, libId) {
+      if (!libId || !LIBRARIES[libId]) {
+        delete basketPlan[bookId];
+        persistState(true);
+        showToast("대여 도서관 선택을 해제했습니다.");
+        return;
+      }
+      basketPlan[bookId] = libId;
+      persistState(true);
+      showToast(`🏛️ '${LIBRARIES[libId].short}'에서 빌리기로 선택했습니다.`);
+    }
+
+    function toggleBasketBookLib(bookId, libId) {
+      if (basketPlan[bookId] === libId) {
+        setBasketBookLib(bookId, "");
+      } else {
+        setBasketBookLib(bookId, libId);
+      }
+    }
+
+    function clearBasketPlan() {
+      if (Object.keys(basketPlan).length === 0) return;
+      basketPlan = {};
+      persistState(true);
+      showToast("선택한 대여 도서관을 모두 초기화했습니다.");
+    }
+
+    function assignAvailableToLib(libId) {
+      const lib = LIBRARIES[libId];
+      if (!lib) return;
+      const items = BOOKS.filter(b => basketSet.has(b.id));
+      const checkedItems = items.filter(b => holdingsCache.has(b.id));
+
+      let targets = [];
+      let usedRealtime = false;
+      if (checkedItems.length > 0) {
+        targets = items.filter(b => getBookLibStatus(b.id, libId) === "avail");
+        usedRealtime = true;
+      }
+      if (!usedRealtime) {
+        targets = items.filter(b => b.libs.includes(libId));
+      }
+
+      if (targets.length === 0) {
+        showToast(`${lib.short}에 일괄 선택할 수 있는 대출가능 도서가 없습니다.`);
+        return;
+      }
+
+      targets.forEach(b => { basketPlan[b.id] = libId; });
+      persistState(true);
+      showToast(usedRealtime
+        ? `✅ ${lib.short} 대출가능 ${targets.length}권을 한 번에 선택했습니다!`
+        : `✅ ${lib.short} 예상 소장 ${targets.length}권을 선택했습니다. (방문 전 비치 확인 권장)`);
+    }
+
+    async function checkSingleBasketBook(bookId, forceRefresh = false) {
+      if (basketCheckingIds.has(bookId)) return;
+      const book = BOOKS.find(x => x.id === bookId);
+      if (!book) return;
+      if (!getActiveDriveUrl()) {
+        showToast("⚠️ Google Apps Script 웹 앱이 연결되어 있어야 실시간 조회를 사용할 수 있습니다.");
+        return;
+      }
+
+      basketCheckingIds.add(bookId);
+      renderBasketPage();
+      try {
+        const data = await callDriveApi({
+          action: "checkHoldings",
+          bookId: book.id,
+          title: book.title,
+          author: book.author || "",
+          publisher: book.pub || "",
+          lang: book.lang || "ko",
+          forceRefresh: Boolean(forceRefresh)
+        });
+        if (!data || !data.ok) {
+          const err = (data && data.error) || "UNKNOWN";
+          if (err === "NO_NARA_KEY") {
+            showToast("⚙️ Apps Script에 도서관 정보나루 인증키(DATA4LIBRARY_AUTH_KEY)를 설정해 주세요.");
+          } else {
+            showToast(`⚠️ '${book.title}' 비치 조회 오류: ${err}`);
+          }
+          return;
+        }
+        naraEnabled = true;
+        holdingsCache.set(bookId, { ...data, bookTitle: book.title });
+        if (data.error === "ISBN_NOT_FOUND") {
+          showToast(`🔍 '${book.title}'의 ISBN을 찾지 못했습니다. 제목 클릭 후 [ISBN 지정]을 이용해 주세요.`);
+        } else {
+          const availCnt = LIB_ORDER.filter(lid => getBookLibStatus(bookId, lid) === "avail").length;
+          showToast(`📡 '${book.title}': 18개 도서관 중 ${availCnt}곳 대출가능!`);
+        }
+      } catch (err) {
+        console.error("Single basket holdings check error:", err);
+        showToast("⚠️ 서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+      } finally {
+        basketCheckingIds.delete(bookId);
+        if (currentTab === "basket") renderBasketPage();
+      }
+    }
+
+    async function checkBasketHoldings(forceRefresh = false) {
+      if (basketBatchBusy) return;
+      const items = BOOKS.filter(b => basketSet.has(b.id));
+      if (items.length === 0) return;
+
+      if (!getActiveDriveUrl()) {
+        showToast("⚠️ Google Apps Script 웹 앱이 연결되어 있어야 실시간 조회를 사용할 수 있습니다.");
+        return;
+      }
+
+      const targets = forceRefresh ? items : items.filter(b => !holdingsCache.has(b.id));
+      if (targets.length === 0) {
+        showToast("이미 바구니의 모든 도서를 확인했습니다. 최신화하려면 '🔄 전체 재조회'를 눌러주세요.");
+        return;
+      }
+
+      basketBatchBusy = true;
+      let successCnt = 0;
+      let stoppedByKey = false;
+
+      for (let i = 0; i < targets.length; i++) {
+        const book = targets[i];
+        basketBatchProgress = `조회 중 (${i + 1}/${targets.length})`;
+        basketCheckingIds.add(book.id);
+        if (currentTab === "basket") renderBasketPage();
+
+        try {
+          const data = await callDriveApi({
+            action: "checkHoldings",
+            bookId: book.id,
+            title: book.title,
+            author: book.author || "",
+            publisher: book.pub || "",
+            lang: book.lang || "ko",
+            forceRefresh: Boolean(forceRefresh)
+          });
+          if (!data || !data.ok) {
+            const err = (data && data.error) || "UNKNOWN";
+            if (err === "NO_NARA_KEY") {
+              stoppedByKey = true;
+              basketCheckingIds.delete(book.id);
+              break;
+            }
+          } else {
+            naraEnabled = true;
+            holdingsCache.set(book.id, { ...data, bookTitle: book.title });
+            successCnt++;
+          }
+        } catch (err) {
+          console.error("Batch basket check error:", book.id, err);
+        } finally {
+          basketCheckingIds.delete(book.id);
+        }
+      }
+
+      basketBatchBusy = false;
+      basketBatchProgress = "";
+      if (currentTab === "basket") renderBasketPage();
+
+      if (stoppedByKey) {
+        showToast("⚙️ 도서관 정보나루 인증키가 아직 Apps Script에 설정되지 않았습니다. 승인 후 키를 입력해 주세요.");
+      } else {
+        showToast(`📡 바구니 도서 ${successCnt}/${targets.length}권의 18개 도서관 비치 확인이 완료되었습니다!`);
+      }
+    }
+
+    function buildBasketSelectOptionsHtml(bookId, selectedLibId) {
+      const hasRealtime = holdingsCache.has(bookId) && holdingsCache.get(bookId).error !== "ISBN_NOT_FOUND";
+      const distGroups = [
+        { key: "songpa", label: "🟢 송파구 (5곳)" },
+        { key: "gangnam", label: "🔵 강남구 (7곳)" },
+        { key: "seocho", label: "🟠 서초구 (6곳)" }
+      ];
+      let html = `<option value="">🏛️ 빌릴 도서관 선택 (미지정)</option>`;
+      distGroups.forEach(dg => {
+        const libs = LIB_ORDER.map(id => LIBRARIES[id]).filter(l => l && l.dist === dg.key);
+        html += `<optgroup label="${dg.label}">`;
+        libs.forEach(lib => {
+          const sel = selectedLibId === lib.id ? " selected" : "";
+          const star = favLibSet.has(lib.id) ? "⭐ " : "";
+          let stPrefix = "";
+          let stSuffix = "";
+          if (hasRealtime) {
+            const st = getBookLibStatus(bookId, lib.id);
+            if (st === "avail") { stPrefix = "🟢 "; stSuffix = " (대출가능)"; }
+            else if (st === "loaned") { stPrefix = "🟡 "; stSuffix = " (대출중)"; }
+            else if (st === "unreg") { stPrefix = "⚙️ "; stSuffix = " (미연동)"; }
+            else { stPrefix = "⚪ "; stSuffix = " (미소장)"; }
+          }
+          html += `<option value="${lib.id}"${sel}>${stPrefix}${star}${escapeHtml(lib.name)}${stSuffix}</option>`;
+        });
+        html += `</optgroup>`;
+      });
+      return html;
+    }
+
+    function renderBasketBookRow(b, idx, isGrouped) {
+      const safeTitle = b.title.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const arTxt = b.ar !== null ? ` · AR ${b.ar.toFixed(1)}` : "";
+      const pubTxt = b.pub ? ` (${b.pub})` : "";
+      const selectedLid = basketPlan[b.id] && LIBRARIES[basketPlan[b.id]] ? basketPlan[b.id] : "";
+      const selectedLib = selectedLid ? LIBRARIES[selectedLid] : null;
+      const searchLibId = selectedLid || b.libs[0];
+      const searchLibShort = LIBRARIES[searchLibId] ? LIBRARIES[searchLibId].short : "도서관";
+      const isChecking = basketCheckingIds.has(b.id);
+      const cached = holdingsCache.get(b.id);
+
+      let rtRowHtml = "";
+      if (isChecking) {
+        rtRowHtml = `<div style="font-size:11.5px;color:var(--forest);font-weight:600;">⏳ 18개 도서관 실시간 비치·대출 현황 확인 중...</div>`;
+      } else if (cached) {
+        if (cached.error === "ISBN_NOT_FOUND") {
+          rtRowHtml = `
+            <div style="font-size:11.5px;color:#9A550E;">
+              🔍 ISBN 자동 검색 실패 — <button type="button" onclick="openDetailModal('${b.id}')" style="color:var(--forest);font-weight:700;text-decoration:underline;">제목 클릭 → ISBN 지정</button> 또는 아래에서 직접 선택해 주세요.
+            </div>`;
+        } else {
+          const availLibs = LIB_ORDER.filter(lid => getBookLibStatus(b.id, lid) === "avail");
+          const loanedLibs = LIB_ORDER.filter(lid => getBookLibStatus(b.id, lid) === "loaned");
+          if (availLibs.length > 0) {
+            const availChips = availLibs.map(lid => {
+              const lib = LIBRARIES[lid];
+              const isPicked = selectedLid === lid;
+              return `<button type="button" class="basket-pick-chip avail ${isPicked ? "picked" : ""}" onclick="toggleBasketBookLib('${b.id}','${lid}')" title="클릭하여 '${escapeHtml(lib.name)}' 선택">${isPicked ? "✓ " : "🟢 "}${escapeHtml(lib.short)}</button>`;
+            }).join("");
+            const loanedNote = loanedLibs.length > 0
+              ? `<span style="font-size:10.5px;color:var(--muted);margin-left:2px;">+ 대출중 ${loanedLibs.length}곳</span>`
+              : "";
+            rtRowHtml = `
+              <div class="basket-item-rt no-print">
+                <span style="font-size:10.5px;font-weight:700;color:#0F5C33;">대출가능(클릭 선택):</span>
+                ${availChips}
+                ${loanedNote}
+              </div>`;
+          } else if (loanedLibs.length > 0) {
+            const loanedChips = loanedLibs.map(lid => {
+              const lib = LIBRARIES[lid];
+              const isPicked = selectedLid === lid;
+              return `<button type="button" class="basket-pick-chip loaned ${isPicked ? "picked" : ""}" onclick="toggleBasketBookLib('${b.id}','${lid}')" title="클릭하여 '${escapeHtml(lib.name)}' 선택">${isPicked ? "✓ " : "🟡 "}${escapeHtml(lib.short)}</button>`;
+            }).join("");
+            rtRowHtml = `
+              <div class="basket-item-rt no-print">
+                <span style="font-size:10.5px;font-weight:700;color:#8F5400;">현재 대출가능 없음 · 대출중(예약/확인):</span>
+                ${loanedChips}
+              </div>`;
+          } else {
+            rtRowHtml = `
+              <div class="no-print" style="font-size:11px;color:var(--muted);">
+                ⚪ 조회된 ISBN(${escapeHtml((cached.isbns || []).join(", "))}) 기준 18개 관 미소장 — <button type="button" onclick="openDetailModal('${b.id}')" style="color:var(--forest);font-weight:700;text-decoration:underline;">다른 판본(ISBN) 조회</button>
+              </div>`;
+          }
+        }
+      }
+
+      let selectedStatusBadge = "";
+      if (selectedLib) {
+        const st = getBookLibStatus(b.id, selectedLid);
+        if (st === "avail") selectedStatusBadge = `<span class="tag tag-vh">🟢 대출가능</span>`;
+        else if (st === "loaned") selectedStatusBadge = `<span class="tag tag-hi">🟡 대출중</span>`;
+        else if (st === "none") selectedStatusBadge = `<span class="tag tag-age">⚪ 판본 미소장(확인 필요)</span>`;
+        else if (st === "unreg") selectedStatusBadge = `<span class="tag tag-src">⚙️ 정보나루 미연동(홈페이지 확인)</span>`;
+      }
+
+      return `
+        <div class="basket-item">
+          <div class="basket-item-top">
+            <div onclick="openDetailModal('${b.id}')" style="cursor:pointer;min-width:0;flex:1;">
+              <div style="font-size:14px;font-weight:700;line-height:1.35;">
+                ☐ ${idx + 1}. ${escapeHtml(b.title)}
+                ${selectedLib && !isGrouped ? `<span class="print-only-inline" style="font-size:11.5px;font-weight:600;color:var(--forest);"> [🏛️ ${escapeHtml(selectedLib.name)}]</span>` : ""}
+              </div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+                ${escapeHtml(b.author)}${escapeHtml(pubTxt)} · ${b.age}${arTxt} · ${b.src}
+              </div>
+            </div>
+            <div class="no-print" style="display:flex;gap:4px;flex-shrink:0;align-items:center;">
+              <button type="button" class="btn-secondary" style="padding:4px 7px;font-size:11px;" onclick="checkSingleBasketBook('${b.id}', ${Boolean(cached)})" ${isChecking ? "disabled" : ""} title="18개 도서관 실시간 비치 확인">${isChecking ? "⏳" : (cached ? "🔄" : "📡 확인")}</button>
+              <button type="button" class="lib-tag-btn ${LIBRARIES[searchLibId] ? LIBRARIES[searchLibId].dist : "songpa"}" style="padding:5px 8px;font-size:11px;" onclick="openLibWithTitle('${searchLibId}','${safeTitle}')" title="${escapeHtml(searchLibShort)}에서 검색">${selectedLib ? escapeHtml(searchLibShort) + " 검색 ↗" : "검색 ↗"}</button>
+              <button type="button" style="color:var(--muted);padding:4px 7px;font-weight:700;" onclick="toggleBasket('${b.id}')" title="바구니에서 빼기">✕</button>
+            </div>
+          </div>
+
+          ${rtRowHtml}
+
+          <div class="basket-picker-row no-print">
+            <select class="basket-lib-select ${selectedLib ? "picked" : ""}" onchange="setBasketBookLib('${b.id}', this.value)" aria-label="${escapeHtml(b.title)} 대여 도서관 선택">
+              ${buildBasketSelectOptionsHtml(b.id, selectedLid)}
+            </select>
+            ${selectedStatusBadge}
+          </div>
+        </div>
+      `;
+    }
+
+    function copyBasketForLib(libId) {
+      const lib = LIBRARIES[libId];
+      if (!lib) return;
+      const items = BOOKS.filter(b => basketSet.has(b.id) && basketPlan[b.id] === libId);
+      if (items.length === 0) {
+        showToast("해당 도서관에 선택된 도서가 없습니다.");
+        return;
+      }
+      let txt = `[${lib.name} 대여 리스트 - 총 ${items.length}권]\n`;
+      txt += `홈페이지: ${lib.url}\n\n`;
+      items.forEach((b, i) => {
+        const arStr = b.ar !== null ? ` / AR ${b.ar.toFixed(1)}` : "";
+        const st = getBookLibStatus(b.id, libId);
+        const stTxt = st === "avail" ? " [대출가능]" : (st === "loaned" ? " [대출중]" : "");
+        txt += `☐ ${i + 1}. ${b.title} (${b.author}${arStr})${stTxt}\n`;
+      });
+      copyText(txt);
+      showToast(`📋 '${lib.short}' 대여 리스트(${items.length}권)가 복사되었습니다!`);
+    }
+
     function renderBasketPage() {
       const wrap = document.getElementById("basketPageContent");
       const items = BOOKS.filter(b => basketSet.has(b.id));
@@ -5288,49 +5827,211 @@ function testData4Library() {
         return;
       }
 
-      const counts = {};
-      items.forEach(b => b.libs.forEach(lid => { counts[lid] = (counts[lid] || 0) + 1; }));
-      const top6 = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      // Clean stale plan entries for books no longer in basket
+      Object.keys(basketPlan).forEach(bid => {
+        if (!basketSet.has(bid) || !LIBRARIES[basketPlan[bid]]) delete basketPlan[bid];
+      });
+
+      const checkedItems = items.filter(b => holdingsCache.has(b.id));
+      const allChecked = checkedItems.length === items.length;
+      const assignedItems = items.filter(b => basketPlan[b.id] && LIBRARIES[basketPlan[b.id]]);
+      const unassignedItems = items.filter(b => !basketPlan[b.id] || !LIBRARIES[basketPlan[b.id]]);
+
+      // Compute top recommended libraries (real-time availability if checked, else expected holdings)
+      let recSectionHtml = "";
+      let recTitle = "";
+      let cautionHtml = "";
+
+      if (checkedItems.length > 0) {
+        recTitle = `📡 실제 비치 확인 기준 추천 도서관 (${checkedItems.length}/${items.length}권 조회됨)`;
+        const libStats = LIB_ORDER.map(lid => {
+          let avail = 0, loaned = 0, alreadyPickedAvail = 0;
+          items.forEach(b => {
+            const st = getBookLibStatus(b.id, lid);
+            if (st === "avail") {
+              avail++;
+              if (basketPlan[b.id] === lid) alreadyPickedAvail++;
+            } else if (st === "loaned") {
+              loaned++;
+            }
+          });
+          return { lid, avail, loaned, alreadyPickedAvail };
+        })
+        .filter(s => s.avail > 0 || s.loaned > 0)
+        .sort((a, b) => b.avail - a.avail || b.loaned - a.loaned)
+        .slice(0, 6);
+
+        if (libStats.length > 0) {
+          recSectionHtml = `
+            <div class="basket-rec-grid">
+              ${libStats.map((s, idx) => {
+                const lib = LIBRARIES[s.lid];
+                const allPicked = s.avail > 0 && s.alreadyPickedAvail === s.avail;
+                return `
+                  <div class="basket-rec-card ${lib.dist}">
+                    <div style="min-width:0;">
+                      <div style="font-size:13px;font-weight:700;color:var(--ink);">
+                        ${idx + 1}위 <a href="${lib.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${escapeHtml(lib.name)} ↗</a>
+                      </div>
+                      <div style="font-size:11.5px;margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;">
+                        <span style="color:#0F5C33;font-weight:700;">🟢 대출가능 ${s.avail}권</span>
+                        ${s.loaned > 0 ? `<span style="color:#8F5400;font-weight:600;">🟡 대출중 ${s.loaned}권</span>` : ""}
+                      </div>
+                    </div>
+                    ${s.avail > 0 ? `
+                      <button type="button" class="basket-assign-btn no-print ${allPicked ? "done" : ""}" onclick="assignAvailableToLib('${s.lid}')">
+                        ${allPicked ? "✓ 선택됨" : `가능 ${s.avail}권 선택`}
+                      </button>
+                    ` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>`;
+        } else {
+          recSectionHtml = `
+            <div style="font-size:12.5px;color:#8A5A00;padding:8px 0;">
+              조회된 ISBN 기준으로 18개 도서관에서 소장 도서를 찾지 못했습니다. 책 제목을 눌러 <strong>[ISBN 지정]</strong>으로 다른 판본을 조회하거나, 아래 드롭다운에서 방문할 도서관을 직접 선택해 주세요.
+            </div>`;
+        }
+        cautionHtml = `
+          <div class="caution-note" style="margin-top:10px;background:#FFFDF7;">
+            ℹ️ <strong>확인 안내:</strong> 도서관 정보나루 기준 전일 마감 데이터이며 출판사·개정판(ISBN) 차이나 당일 대출로 현장 재고와 다를 수 있습니다. 출발 전 선택한 도서관의 <strong>검색 ↗</strong> 버튼으로 최종 확인해 주세요.
+          </div>`;
+      } else {
+        recTitle = `🏆 담은 책(${items.length}권) 기준 추천 방문 도서관 TOP 6 (예상)`;
+        const counts = {};
+        items.forEach(b => b.libs.forEach(lid => { counts[lid] = (counts[lid] || 0) + 1; }));
+        const top6 = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+        recSectionHtml = `
+          <div class="basket-rec-grid">
+            ${top6.map(([lid, cnt], idx) => {
+              const lib = LIBRARIES[lid];
+              const pickedCnt = items.filter(b => b.libs.includes(lid) && basketPlan[b.id] === lid).length;
+              const allPicked = cnt > 0 && pickedCnt === cnt;
+              return `
+                <div class="basket-rec-card ${lib.dist}">
+                  <div style="min-width:0;">
+                    <div style="font-size:13px;font-weight:700;color:var(--ink);">
+                      ${idx + 1}위 <a href="${lib.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${escapeHtml(lib.name)} ↗</a>
+                    </div>
+                    <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">예상 소장 ${cnt}/${items.length}권</div>
+                  </div>
+                  <button type="button" class="basket-assign-btn no-print ${allPicked ? "done" : ""}" style="background:${allPicked ? "" : "var(--gold)"};" onclick="assignAvailableToLib('${lid}')">
+                    ${allPicked ? "✓ 선택됨" : `예상 ${cnt}권 선택`}
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>`;
+        cautionHtml = `
+          <div class="caution-note" style="margin-top:10px;background:#FFFDF7;">
+            ⚠️ <strong>방문 전 확인 필수:</strong> 위 추천 도서관은 소장 예상 기준이며 실제 비치·대출 가능 여부와 다를 수 있습니다. 상단의 <strong>📡 바구니 전체 비치 확인</strong>을 눌러 실제 대출 가능 도서관을 확인한 뒤, 각 책에서 빌릴 도서관을 선택해 보세요.
+          </div>`;
+      }
+
+      // Build selected-plan summary strip
+      const planCounts = {};
+      assignedItems.forEach(b => {
+        const lid = basketPlan[b.id];
+        planCounts[lid] = (planCounts[lid] || 0) + 1;
+      });
+      const planLibIds = LIB_ORDER.filter(lid => planCounts[lid] > 0);
+      const planStripHtml = assignedItems.length > 0 ? `
+        <div class="basket-plan-strip">
+          <span style="font-weight:800;color:var(--forest);">🗺️ 내 방문 계획 (${planLibIds.length}곳):</span>
+          ${planLibIds.map(lid => {
+            const lib = LIBRARIES[lid];
+            return `<button type="button" class="lib-tag-btn ${lib.dist}" style="padding:3px 8px;font-size:11px;" onclick="setBasketViewMode('grouped')" title="도서관별 묶음 보기로 전환">${escapeHtml(lib.short)} ${planCounts[lid]}권</button>`;
+          }).join("")}
+          ${unassignedItems.length > 0 ? `<span class="tag tag-age">📌 미지정 ${unassignedItems.length}권</span>` : `<span class="tag tag-vh">✓ 모두 지정 완료!</span>`}
+        </div>` : "";
+
+      // Build checklist body (list view vs grouped-by-library view)
+      let listBodyHtml = "";
+      if (basketViewMode === "grouped") {
+        const groups = [];
+        planLibIds.forEach(lid => {
+          groups.push({
+            lid,
+            lib: LIBRARIES[lid],
+            books: items.filter(b => basketPlan[b.id] === lid)
+          });
+        });
+        if (unassignedItems.length > 0) {
+          groups.push({
+            lid: "__unassigned__",
+            lib: null,
+            books: unassignedItems
+          });
+        }
+
+        listBodyHtml = groups.map(g => {
+          if (g.lib) {
+            return `
+              <div class="basket-group-box ${g.lib.dist}">
+                <div class="basket-group-head">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span class="lib-tag-btn ${g.lib.dist}" style="font-size:12px;padding:4px 9px;">🏛️ ${escapeHtml(g.lib.name)}</span>
+                    <strong style="font-size:13px;color:var(--ink);">${g.books.length}권</strong>
+                  </div>
+                  <div class="no-print" style="display:flex;gap:5px;">
+                    <button type="button" class="btn-secondary" style="font-size:11px;padding:4px 8px;background:#FFF;" onclick="copyBasketForLib('${g.lid}')">📋 이 관 복사</button>
+                    <a class="btn-secondary" style="font-size:11px;padding:4px 8px;background:#FFF;" href="${g.lib.url}" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
+                  </div>
+                </div>
+                ${g.books.map((b, i) => renderBasketBookRow(b, i, true)).join("")}
+              </div>`;
+          }
+          return `
+            <div class="basket-group-box">
+              <div class="basket-group-head">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <span class="tag tag-age" style="font-size:12px;padding:4px 9px;">📌 도서관 미지정</span>
+                  <strong style="font-size:13px;color:var(--muted);">${g.books.length}권</strong>
+                </div>
+                <span class="no-print" style="font-size:11px;color:var(--muted);">아래에서 빌릴 도서관을 고르면 해당 관으로 자동 이동합니다</span>
+              </div>
+              ${g.books.map((b, i) => renderBasketBookRow(b, i, true)).join("")}
+            </div>`;
+        }).join("");
+      } else {
+        listBodyHtml = items.map((b, i) => renderBasketBookRow(b, i, false)).join("");
+      }
 
       wrap.innerHTML = `
         <div class="panel-box" style="background:var(--gold-soft);border-color:#E8D5A3;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <h2 class="serif" style="font-size:17px;color:#8A5A00;">🏆 담은 책(${items.length}권) 기준 추천 방문 도서관 TOP 6 (예상)</h2>
-            <div class="no-print" style="display:flex;gap:6px;">
-              <button class="btn-primary" style="font-size:12px;padding:6px 11px;" onclick="copyBasketText()">📋 리스트 복사</button>
-              <button class="btn-secondary" style="font-size:12px;padding:6px 11px;" onclick="window.print()">🖨️ 인쇄</button>
-              <button class="btn-secondary" style="font-size:12px;padding:6px 11px;" onclick="clearBasket()">비우기</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+            <h2 class="serif" style="font-size:16.5px;color:#8A5A00;">${recTitle}</h2>
+            <div class="no-print" style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button type="button" class="btn-primary" style="font-size:12px;padding:6px 11px;" onclick="checkBasketHoldings(${allChecked ? "true" : "false"})" ${basketBatchBusy ? "disabled" : ""}>
+                ${basketBatchBusy ? "⏳ " + escapeHtml(basketBatchProgress) : (allChecked ? "🔄 전체 비치 재조회" : "📡 바구니 전체 비치 확인")}
+              </button>
+              <button type="button" class="btn-secondary" style="font-size:12px;padding:6px 10px;background:#FFF;" onclick="copyBasketText()">📋 리스트 복사</button>
+              <button type="button" class="btn-secondary" style="font-size:12px;padding:6px 10px;background:#FFF;" onclick="window.print()">🖨️ 인쇄</button>
+              <button type="button" class="btn-secondary" style="font-size:12px;padding:6px 10px;background:#FFF;" onclick="clearBasket()">비우기</button>
             </div>
           </div>
-          <div class="pill-wrap">
-            ${top6.map(([lid, cnt], idx) => {
-              const lib = LIBRARIES[lid];
-              return `<a href="${lib.url}" target="_blank" rel="noopener noreferrer" class="lib-tag-btn ${lib.dist}" style="padding:6px 10px;font-size:12px;">${idx + 1}위 ${lib.name} (${cnt}/${items.length}권) ↗</a>`;
-            }).join("")}
-          </div>
-          <div class="caution-note" style="margin-top:10px;background:#FFFDF7;">
-            ⚠️ <strong>방문 전 확인 필수:</strong> 위 추천 도서관은 소장 가능성이 높은 곳 기준이며 실제 비치·대출 가능 여부와 다를 수 있습니다. 헛걸음을 막기 위해 아래 각 도서의 <strong>검색 ↗</strong> 버튼이나 <strong>책 제목 클릭 → 실시간 비치·대출 확인</strong>으로 먼저 확인해 주세요.
-          </div>
+          ${recSectionHtml}
+          ${cautionHtml}
         </div>
 
         <div class="panel-box">
-          <h3 class="serif" style="font-size:16px;color:var(--forest);margin-bottom:10px;">📋 대여 체크리스트 (${items.length}권)</h3>
-          ${items.map((b, i) => {
-            const safeTitle = b.title.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-            const arTxt = b.ar !== null ? ` · AR ${b.ar.toFixed(1)}` : "";
-            return `
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--parchment);">
-                <div onclick="openDetailModal('${b.id}')" style="cursor:pointer;">
-                  <div style="font-size:14px;font-weight:700;">☐ ${i + 1}. ${b.title}</div>
-                  <div style="font-size:12px;color:var(--muted);">${b.author} · ${b.age}${arTxt} · ${b.src}</div>
-                </div>
-                <div class="no-print" style="display:flex;gap:4px;flex-shrink:0;">
-                  <button class="lib-tag-btn songpa" style="padding:5px 8px;" onclick="openLibWithTitle('${b.libs[0]}','${safeTitle}')">검색 ↗</button>
-                  <button style="color:var(--muted);padding:4px 7px;font-weight:700;" onclick="toggleBasket('${b.id}')">✕</button>
-                </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <h3 class="serif" style="font-size:16px;color:var(--forest);">📋 대여 체크리스트 (${items.length}권)</h3>
+              <span class="tag ${assignedItems.length === items.length ? "tag-vh" : "tag-age"}">도서관 지정 ${assignedItems.length}/${items.length}</span>
+            </div>
+            <div class="no-print" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <div class="basket-view-toggle" role="tablist" aria-label="바구니 보기 전환">
+                <button type="button" class="bvt-btn ${basketViewMode === "list" ? "active" : ""}" onclick="setBasketViewMode('list')">📋 기본 목록</button>
+                <button type="button" class="bvt-btn ${basketViewMode === "grouped" ? "active" : ""}" onclick="setBasketViewMode('grouped')">🏛️ 도서관별 묶음${planLibIds.length > 0 ? ` (${planLibIds.length})` : ""}</button>
               </div>
-            `;
-          }).join("")}
+              ${assignedItems.length > 0 ? `<button type="button" class="rt-sub-btn" onclick="clearBasketPlan()">선택 초기화</button>` : ""}
+            </div>
+          </div>
+
+          ${planStripHtml}
+          ${listBodyHtml}
         </div>
       `;
     }
@@ -5773,8 +6474,14 @@ function testData4Library() {
     }
 
     function toggleBasket(id) {
-      if (basketSet.has(id)) { basketSet.delete(id); showToast("대여 바구니에서 뺐습니다."); }
-      else { basketSet.add(id); showToast("대여 바구니에 저장했습니다! 🧺"); }
+      if (basketSet.has(id)) {
+        basketSet.delete(id);
+        delete basketPlan[id];
+        showToast("대여 바구니에서 뺐습니다.");
+      } else {
+        basketSet.add(id);
+        showToast("대여 바구니에 저장했습니다! 🧺");
+      }
       persistState(true);
     }
 
@@ -5905,6 +6612,7 @@ function testData4Library() {
         holdingsCache.set(targetId, { ...data, bookTitle: book.title });
         if (refBtn) refBtn.classList.remove("hidden");
         renderRealtimeHoldingsResult({ ...data, bookTitle: book.title });
+        if (currentTab === "basket") renderBasketPage();
       } catch (err) {
         if (activeBookId !== targetId) return;
         console.error("Real-time holdings check error:", err);
@@ -6109,6 +6817,7 @@ function testData4Library() {
     function clearBasket() {
       if (basketSet.size === 0) return;
       basketSet.clear();
+      basketPlan = {};
       persistState(true);
       showToast("대여 바구니를 비웠습니다.");
     }
@@ -6116,13 +6825,41 @@ function testData4Library() {
     function copyBasketText() {
       const items = BOOKS.filter(b => basketSet.has(b.id));
       if (items.length === 0) { showToast("복사할 도서가 없습니다."); return; }
-      let txt = `[샬롯 메이슨 살아있는 책 대여 리스트 - 총 ${items.length}권]\n\n`;
-      items.forEach((b, i) => {
-        const arStr = b.ar !== null ? ` / AR ${b.ar.toFixed(1)}` : "";
-        txt += `${i + 1}. ${b.title} (${b.author} / ${b.age}${arStr} / ${b.src})\n`;
-      });
+
+      const assignedLibIds = LIB_ORDER.filter(lid => items.some(b => basketPlan[b.id] === lid));
+      const unassigned = items.filter(b => !basketPlan[b.id] || !LIBRARIES[basketPlan[b.id]]);
+
+      let txt = `[샬롯 메이슨 살아있는 책 대여 리스트 - 총 ${items.length}권]\n`;
+      if (assignedLibIds.length > 0) {
+        assignedLibIds.forEach(lid => {
+          const lib = LIBRARIES[lid];
+          const group = items.filter(b => basketPlan[b.id] === lid);
+          txt += `\n🏛️ ${lib.name} (${group.length}권)\n`;
+          group.forEach((b, i) => {
+            const arStr = b.ar !== null ? ` / AR ${b.ar.toFixed(1)}` : "";
+            const st = getBookLibStatus(b.id, lid);
+            const stTxt = st === "avail" ? " [대출가능]" : (st === "loaned" ? " [대출중]" : "");
+            txt += `  ☐ ${i + 1}. ${b.title} (${b.author}${arStr})${stTxt}\n`;
+          });
+        });
+        if (unassigned.length > 0) {
+          txt += `\n📌 도서관 미지정 (${unassigned.length}권)\n`;
+          unassigned.forEach((b, i) => {
+            const arStr = b.ar !== null ? ` / AR ${b.ar.toFixed(1)}` : "";
+            txt += `  ☐ ${i + 1}. ${b.title} (${b.author}${arStr})\n`;
+          });
+        }
+      } else {
+        txt += "\n";
+        items.forEach((b, i) => {
+          const arStr = b.ar !== null ? ` / AR ${b.ar.toFixed(1)}` : "";
+          txt += `☐ ${i + 1}. ${b.title} (${b.author} / ${b.age}${arStr} / ${b.src})\n`;
+        });
+      }
       copyText(txt);
-      showToast("대여 리스트가 클립보드에 복사되었습니다!");
+      showToast(assignedLibIds.length > 0
+        ? "📋 선택한 도서관별로 묶인 대여 리스트가 복사되었습니다!"
+        : "📋 대여 리스트가 클립보드에 복사되었습니다!");
     }
 
     function exportBackupJson() {
@@ -6217,7 +6954,9 @@ function testData4Library() {
       logoutLibrary, switchRecentLibrary, copyAutoLoginLink,
       retryCloudConnect, copySyncCode, applySyncCode,
       applyDriveUrl, copyAppsScriptCode, copyDriveConfigSnippet, syncFromDriveNow,
-      checkRealTimeHoldings, toggleManualIsbnBox, toggleHideRead
+      checkRealTimeHoldings, toggleManualIsbnBox, toggleHideRead,
+      setBasketViewMode, setBasketBookLib, toggleBasketBookLib, clearBasketPlan,
+      assignAvailableToLib, checkSingleBasketBook, checkBasketHoldings, copyBasketForLib
     });
 
     // Auto-pull latest record when returning to this tab on another device
