@@ -66,7 +66,7 @@
       }
       .search-input { height: 38px; padding-left: 32px; }
       .f-select { height: 40px; }
-      .sort-select { height: 34px; }
+      .sort-select, .hide-read-btn { height: 34px; }
     }
 
     .serif { font-family: "Noto Serif KR", Georgia, "Times New Roman", serif; }
@@ -574,10 +574,53 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 10px;
       font-size: 12.5px;
       color: var(--muted);
+    }
+
+    .meta-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hide-read-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .hide-read-btn:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+    .hide-read-btn.active {
+      background: var(--forest);
+      color: #FAF8F4;
+      border-color: var(--forest);
+    }
+
+    .caution-note {
+      background: #FFF8EB;
+      border: 1px solid #F0D395;
+      color: #7D4E00;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      line-height: 1.48;
     }
 
     .sort-select {
@@ -1437,19 +1480,26 @@
               <span id="resultCount" style="font-weight:700;color:var(--ink);">총 367권</span>
               <span id="readProgressMini" style="margin-left:8px;font-size:12px;">읽은 책 0 / 367</span>
             </div>
-            <select id="sortSelect" class="sort-select" onchange="onSortChange()" aria-label="정렬 기준">
-              <option value="default">기본순</option>
-              <option value="ar_asc">AR 낮은순</option>
-              <option value="ar_desc">AR 높은순</option>
-              <option value="title">제목순</option>
-            </select>
+            <div class="meta-controls">
+              <button id="hideReadBtn" type="button" class="hide-read-btn" onclick="toggleHideRead()" aria-pressed="false" title="읽음 체크한 책을 목록에서 숨기고 안 읽은 책만 봅니다">🙈 읽은 책 숨기기</button>
+              <select id="sortSelect" class="sort-select" onchange="onSortChange()" aria-label="정렬 기준">
+                <option value="default">기본순</option>
+                <option value="unread_first">안 읽은 책 먼저</option>
+                <option value="ar_asc">AR 낮은순</option>
+                <option value="ar_desc">AR 높은순</option>
+                <option value="title">제목순</option>
+              </select>
+            </div>
           </div>
           <div id="bookGrid" class="book-grid"></div>
           <div id="emptyState" class="panel-box hidden" style="text-align:center;padding:36px 16px;">
-            <div style="font-size:32px;margin-bottom:8px;">📚</div>
-            <p style="font-weight:700;margin-bottom:6px;">조건에 맞는 도서가 없습니다</p>
-            <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">필터를 초기화하거나 다른 키워드로 검색해 보세요.</p>
-            <button class="btn-primary" onclick="resetFilters()">전체 도서 보기</button>
+            <div id="emptyIcon" style="font-size:32px;margin-bottom:8px;">📚</div>
+            <p id="emptyTitle" style="font-weight:700;margin-bottom:6px;">조건에 맞는 도서가 없습니다</p>
+            <p id="emptyDesc" style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">필터를 초기화하거나 다른 키워드로 검색해 보세요.</p>
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <button id="emptyShowReadBtn" type="button" class="btn-secondary hidden" onclick="toggleHideRead()">👁️ 읽은 책 다시 보기</button>
+              <button type="button" class="btn-primary" onclick="resetFilters()">전체 도서 보기</button>
+            </div>
           </div>
           <div id="pagWrap" class="pag-wrap hidden">
             <button id="loadMoreBtn" class="btn-primary" onclick="loadMore()">더 보기</button>
@@ -1532,10 +1582,13 @@
 
         <div class="info-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-            <span id="mLibSectionTitle" style="font-size:11.5px;font-weight:700;color:var(--forest);">🏛️ 소장 유력 도서관 (클릭 시 제목 복사 & 이동)</span>
+            <span id="mLibSectionTitle" style="font-size:11.5px;font-weight:700;color:var(--forest);">🏛️ 소장 예상 도서관 (방문 전 확인 필요)</span>
             <a id="mSourceLink" href="#" target="_blank" rel="noopener noreferrer" style="font-size:11px;font-weight:700;color:var(--gold);text-decoration:underline;">출처 바로가기 ↗</a>
           </div>
-          <div id="mLibBtns" class="pill-wrap" style="margin-bottom:10px;"></div>
+          <div id="mLibBtns" class="pill-wrap" style="margin-bottom:8px;"></div>
+          <div id="mLibCaution" class="caution-note" style="margin-bottom:10px;">
+            ⚠️ <strong>방문 전 확인 필수:</strong> 위 목록은 도서관 특성 기반 예상 추천이며 실제 비치·대출 가능 여부와 다를 수 있습니다. 헛걸음을 막기 위해 아래 <strong>실시간 비치·대출 확인</strong> 또는 <strong>도서관 검색</strong>으로 먼저 확인해 주세요.
+          </div>
 
           <!-- Real-time 18 Libraries Availability Check (Data4Library API) -->
           <div class="rt-box">
@@ -3233,6 +3286,7 @@ function testData4Library() {
     let customBooks = []; // [{ id: "C...", title, author, lang, pages, readDate, logDone, reportDone, memo }]
     let logFilter = "all"; // 'all' | 'todo_log' | 'todo_report' | 'done_log' | 'done_report'
     let bannerDismissed = false;
+    let hideRead = false;
 
     let activeLibrary = null; // { nickname, docId, offlineOnly? }
     let recentLibraries = []; // [{ nickname, docId }]
@@ -3719,7 +3773,8 @@ function testData4Library() {
           m: memoMap,
           l: readingLogs,
           c: customBooks,
-          g: bannerDismissed ? 1 : 0
+          g: bannerDismissed ? 1 : 0,
+          h: hideRead ? 1 : 0
         };
         if (activeLibrary && stayLoggedIn) {
           compact.d = activeLibrary.docId;
@@ -3781,6 +3836,7 @@ function testData4Library() {
         readingLogs = (parsed.l && typeof parsed.l === "object") ? parsed.l : {};
         customBooks = Array.isArray(parsed.c) ? parsed.c : [];
         bannerDismissed = Boolean(parsed.g);
+        hideRead = Boolean(parsed.h);
         return true;
       } catch (e) {
         return false;
@@ -3966,6 +4022,7 @@ function testData4Library() {
         readingLogs: { ...readingLogs },
         customBooks: [...customBooks],
         hideGuide: bannerDismissed,
+        hideRead: hideRead,
         updatedAt: Date.now()
       };
     }
@@ -3988,6 +4045,7 @@ function testData4Library() {
         const existingIds = new Set(customBooks.map(x => x.id));
         incomingCustom.forEach(item => { if (item && item.id && !existingIds.has(item.id)) customBooks.push(item); });
         bannerDismissed = bannerDismissed || Boolean(d.hideGuide ?? d.bannerDismissed);
+        hideRead = hideRead || Boolean(d.hideRead);
       } else {
         readSet = new Set(incomingRead);
         basketSet = new Set(incomingBasket);
@@ -3996,6 +4054,7 @@ function testData4Library() {
         readingLogs = { ...incomingLogs };
         customBooks = [...incomingCustom];
         bannerDismissed = Boolean(d.hideGuide ?? d.bannerDismissed);
+        hideRead = Boolean(d.hideRead);
       }
     }
 
@@ -4495,6 +4554,7 @@ function testData4Library() {
             readingLogs: migrate ? { ...readingLogs } : {},
             customBooks: migrate ? [...customBooks] : [],
             hideGuide: migrate ? bannerDismissed : false,
+            hideRead: migrate ? hideRead : false,
             createdAt: Date.now(),
             updatedAt: Date.now()
           };
@@ -4590,6 +4650,7 @@ function testData4Library() {
       memoMap = {};
       readingLogs = {};
       customBooks = [];
+      hideRead = false;
       saveSessionLocally();
       clearPersistentCookie("cm220_sess");
       safeSessionSet(LS_KEYS.SESSION, null);
@@ -4838,6 +4899,7 @@ function testData4Library() {
       if (currentTab === "en" && b.lang !== "en") return false;
       if (currentTab === "ko" && b.lang !== "ko") return false;
       if (currentTab === "read" && !readSet.has(b.id)) return false;
+      if (hideRead && currentTab !== "read" && readSet.has(b.id)) return false;
 
       if (fSicaGrade !== "all" || fSicaTier !== "all") {
         if (!b.sica || b.sica.length === 0) return false;
@@ -4885,7 +4947,9 @@ function testData4Library() {
 
     function sortBooks(list) {
       const copy = [...list];
-      if (sortBy === "ar_asc") {
+      if (sortBy === "unread_first") {
+        copy.sort((a, b) => Number(readSet.has(a.id)) - Number(readSet.has(b.id)) || a.order - b.order);
+      } else if (sortBy === "ar_asc") {
         copy.sort((a, b) => (a.ar ?? 99) - (b.ar ?? 99) || a.order - b.order);
       } else if (sortBy === "ar_desc") {
         copy.sort((a, b) => (b.ar ?? -1) - (a.ar ?? -1) || a.order - b.order);
@@ -4916,6 +4980,7 @@ function testData4Library() {
       if (fProb !== "all") chips.push({ k: "prob", label: fProb === "매우 높음" ? "🟢 매우 높음" : "🟡 높음" });
       if (fCat !== "all") chips.push({ k: "cat", label: fCat });
       if (fMode !== "all") chips.push({ k: "mode", label: fMode });
+      if (hideRead && currentTab !== "read") chips.push({ k: "hideRead", label: "🙈 읽은 책 숨김" });
       return chips;
     }
 
@@ -4930,6 +4995,7 @@ function testData4Library() {
       else if (key === "prob") { fProb = "all"; document.getElementById("fProb").value = "all"; }
       else if (key === "cat") { fCat = "all"; document.getElementById("fCat").value = "all"; }
       else if (key === "mode") { fMode = "all"; document.getElementById("fMode").value = "all"; }
+      else if (key === "hideRead") { hideRead = false; visibleLimit = 30; persistState(false); return; }
       visibleLimit = 30;
       renderCatalog();
     }
@@ -4957,8 +5023,11 @@ function testData4Library() {
         return;
       }
       bar.classList.remove("hidden");
-      const cntGrade = g => BOOKS.filter(b => b.sica.some(t => t.g === g && (fSicaTier === "all" || t.t === fSicaTier))).length;
-      const cntTier = tier => BOOKS.filter(b => b.sica.some(t => t.t === tier && (fSicaGrade === "all" || t.g === fSicaGrade))).length;
+      const pool = (hideRead && currentTab !== "read")
+        ? BOOKS.filter(b => !readSet.has(b.id))
+        : (currentTab === "read" ? BOOKS.filter(b => readSet.has(b.id)) : BOOKS);
+      const cntGrade = g => pool.filter(b => b.sica.some(t => t.g === g && (fSicaTier === "all" || t.t === fSicaTier))).length;
+      const cntTier = tier => pool.filter(b => b.sica.some(t => t.t === tier && (fSicaGrade === "all" || t.g === fSicaGrade))).length;
 
       bar.innerHTML = `
         <span style="font-size:11px;font-weight:800;color:var(--forest);white-space:nowrap;flex-shrink:0;">🏫 SICA:</span>
@@ -5007,9 +5076,20 @@ function testData4Library() {
       renderCatalog();
     }
 
+    function toggleHideRead() {
+      hideRead = !hideRead;
+      visibleLimit = 30;
+      persistState(false);
+      showToast(hideRead
+        ? "🙈 읽은 책을 숨기고 안 읽은 책만 표시합니다."
+        : "👁️ 읽은 책도 목록에 다시 표시합니다.");
+    }
+
     function resetFilters() {
+      const hideReadWasOn = hideRead;
       fDist = "all"; fLib = "all"; fSicaGrade = "all"; fSicaTier = "all";
       fAr = "all"; fAge = "all"; fSource = "all"; fProb = "all"; fCat = "all"; fMode = "all";
+      hideRead = false;
       sortBy = "default"; query = ""; visibleLimit = 30;
       document.getElementById("fSicaGrade").value = "all";
       document.getElementById("fSicaTier").value = "all";
@@ -5022,7 +5102,8 @@ function testData4Library() {
       document.getElementById("sortSelect").value = "default";
       document.getElementById("searchInput").value = "";
       document.getElementById("clearSearchBtn").classList.add("hidden");
-      renderCatalog();
+      if (hideReadWasOn) persistState(false);
+      else renderCatalog();
     }
 
     // =========================================================================
@@ -5053,6 +5134,23 @@ function testData4Library() {
 
     function renderCatalog() {
       renderSicaQuickBar();
+
+      const hideBtn = document.getElementById("hideReadBtn");
+      if (hideBtn) {
+        const showToggle = (currentTab !== "read");
+        hideBtn.classList.toggle("hidden", !showToggle);
+        if (showToggle) {
+          const tabReadCnt = BOOKS.filter(b => (currentTab === "all" || b.lang === currentTab) && readSet.has(b.id)).length;
+          hideBtn.classList.toggle("active", hideRead);
+          hideBtn.setAttribute("aria-pressed", hideRead ? "true" : "false");
+          if (hideRead) {
+            hideBtn.textContent = tabReadCnt > 0 ? `🙈 읽은 책 숨김 (${tabReadCnt})` : "🙈 읽은 책 숨김 ON";
+          } else {
+            hideBtn.textContent = tabReadCnt > 0 ? `🙈 읽은 책 숨기기 (${tabReadCnt})` : "🙈 읽은 책 숨기기";
+          }
+        }
+      }
+
       const baseBooks = BOOKS.filter(matchesBase);
       renderLibraryChips(baseBooks);
 
@@ -5081,6 +5179,27 @@ function testData4Library() {
 
       if (filtered.length === 0) {
         grid.innerHTML = "";
+        const emptyIcon = document.getElementById("emptyIcon");
+        const emptyTitle = document.getElementById("emptyTitle");
+        const emptyDesc = document.getElementById("emptyDesc");
+        const emptyShowReadBtn = document.getElementById("emptyShowReadBtn");
+        let hiddenByReadOnly = false;
+        if (hideRead && currentTab !== "read") {
+          hideRead = false;
+          hiddenByReadOnly = BOOKS.filter(matchesBase).filter(matchesLib).length > 0;
+          hideRead = true;
+        }
+        if (hiddenByReadOnly) {
+          if (emptyIcon) emptyIcon.textContent = "🎉";
+          if (emptyTitle) emptyTitle.textContent = "이 조건의 도서를 모두 읽으셨어요!";
+          if (emptyDesc) emptyDesc.textContent = "'읽은 책 숨김'이 켜져 있어 완독한 책이 숨겨졌습니다. 읽은 책을 다시 보거나 다른 필터를 선택해 보세요.";
+          if (emptyShowReadBtn) emptyShowReadBtn.classList.remove("hidden");
+        } else {
+          if (emptyIcon) emptyIcon.textContent = "📚";
+          if (emptyTitle) emptyTitle.textContent = "조건에 맞는 도서가 없습니다";
+          if (emptyDesc) emptyDesc.textContent = "필터를 초기화하거나 다른 키워드로 검색해 보세요.";
+          if (emptyShowReadBtn) emptyShowReadBtn.classList.add("hidden");
+        }
         empty.classList.remove("hidden");
         pagWrap.classList.add("hidden");
         return;
@@ -5176,7 +5295,7 @@ function testData4Library() {
       wrap.innerHTML = `
         <div class="panel-box" style="background:var(--gold-soft);border-color:#E8D5A3;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <h2 class="serif" style="font-size:17px;color:#8A5A00;">🏆 담은 책(${items.length}권) 기준 추천 방문 도서관 TOP 6</h2>
+            <h2 class="serif" style="font-size:17px;color:#8A5A00;">🏆 담은 책(${items.length}권) 기준 추천 방문 도서관 TOP 6 (예상)</h2>
             <div class="no-print" style="display:flex;gap:6px;">
               <button class="btn-primary" style="font-size:12px;padding:6px 11px;" onclick="copyBasketText()">📋 리스트 복사</button>
               <button class="btn-secondary" style="font-size:12px;padding:6px 11px;" onclick="window.print()">🖨️ 인쇄</button>
@@ -5188,6 +5307,9 @@ function testData4Library() {
               const lib = LIBRARIES[lid];
               return `<a href="${lib.url}" target="_blank" rel="noopener noreferrer" class="lib-tag-btn ${lib.dist}" style="padding:6px 10px;font-size:12px;">${idx + 1}위 ${lib.name} (${cnt}/${items.length}권) ↗</a>`;
             }).join("")}
+          </div>
+          <div class="caution-note" style="margin-top:10px;background:#FFFDF7;">
+            ⚠️ <strong>방문 전 확인 필수:</strong> 위 추천 도서관은 소장 가능성이 높은 곳 기준이며 실제 비치·대출 가능 여부와 다를 수 있습니다. 헛걸음을 막기 위해 아래 각 도서의 <strong>검색 ↗</strong> 버튼이나 <strong>책 제목 클릭 → 실시간 비치·대출 확인</strong>으로 먼저 확인해 주세요.
           </div>
         </div>
 
@@ -5456,7 +5578,9 @@ function testData4Library() {
         readSet.add(id);
         if (!readingLogs[id]) readingLogs[id] = { pages: "", readDate: getTodayDateStr(), logDone: false, reportDone: false };
         else if (!readingLogs[id].readDate) readingLogs[id].readDate = getTodayDateStr();
-        showToast("읽은 책으로 저장했습니다! 🌿 (독서기록장 탭에서 쪽수·완료 여부를 관리할 수 있어요)");
+        showToast(hideRead && currentTab !== "read"
+          ? "읽은 책으로 저장하고 목록에서 숨겼습니다! 🌿 ('✓ 읽은 책' 탭에서 다시 볼 수 있어요)"
+          : "읽은 책으로 저장했습니다! 🌿 (독서기록장 탭에서 쪽수·완료 여부를 관리할 수 있어요)");
       }
       persistState(true);
     }
@@ -5675,7 +5799,7 @@ function testData4Library() {
       fDist = LIBRARIES[id].dist;
       fLib = id;
       switchTab("all");
-      showToast(`${LIBRARIES[id].short} 소장 유력 도서를 표시합니다.`);
+      showToast(`${LIBRARIES[id].short} 소장 예상 도서를 표시합니다.`);
     }
 
     // =========================================================================
@@ -5894,6 +6018,8 @@ function testData4Library() {
         if (srcLink) srcLink.classList.add("hidden");
         if (libTitle) libTitle.textContent = "🏛️ 도서관 통합 검색 (클릭 시 제목 복사 & 이동)";
         if (libBtns) libBtns.innerHTML = "";
+        const libCautionC = document.getElementById("mLibCaution");
+        if (libCautionC) libCautionC.classList.add("hidden");
         document.getElementById("mMemo").value = b.memo || "";
       } else {
         document.getElementById("mBadges").innerHTML = `
@@ -5915,7 +6041,9 @@ function testData4Library() {
           srcLink.href = srcInfo.url;
           srcLink.textContent = `${srcInfo.label} 바로가기 ↗`;
         }
-        if (libTitle) libTitle.textContent = "🏛️ 소장 유력 도서관 (클릭 시 제목 복사 & 이동)";
+        if (libTitle) libTitle.textContent = "🏛️ 소장 예상 도서관 (방문 전 확인 필요)";
+        const libCautionN = document.getElementById("mLibCaution");
+        if (libCautionN) libCautionN.classList.remove("hidden");
 
         const safeTitle = b.title.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         if (libBtns) {
@@ -6005,7 +6133,8 @@ function testData4Library() {
         notes: memoMap,
         readingLogs: readingLogs,
         customBooks: customBooks,
-        bannerDismissed: bannerDismissed
+        bannerDismissed: bannerDismissed,
+        hideRead: hideRead
       };
       const jsonStr = JSON.stringify(data, null, 2);
       document.getElementById("backupJsonArea").value = jsonStr;
@@ -6088,7 +6217,7 @@ function testData4Library() {
       logoutLibrary, switchRecentLibrary, copyAutoLoginLink,
       retryCloudConnect, copySyncCode, applySyncCode,
       applyDriveUrl, copyAppsScriptCode, copyDriveConfigSnippet, syncFromDriveNow,
-      checkRealTimeHoldings, toggleManualIsbnBox
+      checkRealTimeHoldings, toggleManualIsbnBox, toggleHideRead
     });
 
     // Auto-pull latest record when returning to this tab on another device
