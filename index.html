@@ -3041,6 +3041,10 @@ function doPost(e) {
       return jsonOut(handleCheckHoldings(req));
     }
 
+    if (action === "getHoldingsCache") {
+      return jsonOut(handleGetHoldingsCache(req));
+    }
+
     if (action === "refreshLibCodes") {
       var naraKey = String(DATA4LIBRARY_AUTH_KEY || "").trim();
       if (!naraKey) return jsonOut({ ok: false, error: "NO_NARA_KEY" });
@@ -3498,26 +3502,126 @@ function saveIsbnCacheRow(sheet, foundRow, cacheKey, title, author, publisher, i
   }
 }
 
+function getOrCreateHoldingsCacheSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("비치캐시");
+  if (!sheet) {
+    sheet = ss.insertSheet("비치캐시");
+    sheet.appendRow(["캐시키", "도서명", "도서관ID", "소장여부", "대출가능", "매칭ISBN", "도서관코드", "조회일", "조회시각"]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function readHoldingsCache(bookKey, todayStr) {
+  var sheet = getOrCreateHoldingsCacheSheet();
+  var rows = sheet.getDataRange().getValues();
+  var todayMap = {};
+  var rowIndexMap = {};
+  var prefix = bookKey + "::";
+
+  for (var i = 1; i < rows.length; i++) {
+    var key = String(rows[i][0] || "").trim();
+    if (!key) continue;
+    rowIndexMap[key] = i + 1;
+
+    if (key.indexOf(prefix) === 0 && String(rows[i][7] || "").trim() === todayStr) {
+      var libId = String(rows[i][2] || "").trim();
+      todayMap[libId] = {
+        status: "OK",
+        hasBook: String(rows[i][3] || "N"),
+        loanAvailable: String(rows[i][4] || "N"),
+        matchedIsbn: String(rows[i][5] || ""),
+        libCode: String(rows[i][6] || ""),
+        checkedAt: String(rows[i][8] || ""),
+        fromCache: true
+      };
+    }
+  }
+  return { sheet: sheet, todayMap: todayMap, rowIndexMap: rowIndexMap };
+}
+
+function saveHoldingsCacheEntries(sheet, rowIndexMap, entries) {
+  if (!entries || entries.length === 0) return;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  try {
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      var rowVals = [
+        e.key, e.title, e.libId, e.hasBook, e.loanAvailable,
+        e.matchedIsbn, e.libCode, e.todayStr, e.checkedAt
+      ];
+      if (rowIndexMap[e.key]) {
+        sheet.getRange(rowIndexMap[e.key], 1, 1, 9).setValues([rowVals]);
+      } else {
+        sheet.appendRow(rowVals);
+      }
+    }
+  } catch (err) {
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleGetHoldingsCache(req) {
+  var bookIds = Array.isArray(req.bookIds) ? req.bookIds : [];
+  var targetLibIds = Array.isArray(req.targetLibIds) ? req.targetLibIds.slice(0, 3) : [];
+  if (bookIds.length === 0 || targetLibIds.length === 0) {
+    return { ok: true, items: {} };
+  }
+
+  var todayStr = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd");
+  var bookSet = {};
+  for (var b = 0; b < bookIds.length; b++) bookSet[String(bookIds[b]).trim()] = true;
+  var libSet = {};
+  for (var l = 0; l < targetLibIds.length; l++) libSet[String(targetLibIds[l]).trim()] = true;
+
+  var sheet = getOrCreateHoldingsCacheSheet();
+  var rows = sheet.getDataRange().getValues();
+  var items = {};
+
+  for (var i = 1; i < rows.length; i++) {
+    if (String(rows[i][7] || "").trim() !== todayStr) continue;
+    var key = String(rows[i][0] || "").trim();
+    var sepIdx = key.indexOf("::");
+    if (sepIdx === -1) continue;
+    var bid = key.slice(0, sepIdx);
+    var lid = String(rows[i][2] || "").trim();
+    if (!bookSet[bid] || !libSet[lid]) continue;
+
+    if (!items[bid]) {
+      items[bid] = { ok: true, isbns: [], results: {}, checkedAt: "", favOnly: true, fromCache: true };
+    }
+    var matchedIsbn = String(rows[i][5] || "").trim();
+    var checkedAt = String(rows[i][8] || "").trim();
+    items[bid].results[lid] = {
+      status: "OK",
+      hasBook: String(rows[i][3] || "N"),
+      loanAvailable: String(rows[i][4] || "N"),
+      matchedIsbn: matchedIsbn,
+      libCode: String(rows[i][6] || ""),
+      checkedAt: checkedAt,
+      fromCache: true
+    };
+    if (matchedIsbn && items[bid].isbns.indexOf(matchedIsbn) === -1) {
+      items[bid].isbns.push(matchedIsbn);
+    }
+    if (checkedAt && checkedAt > items[bid].checkedAt) {
+      items[bid].checkedAt = checkedAt;
+    }
+  }
+
+  return { ok: true, items: items };
+}
+
 function handleCheckHoldings(req) {
   var naraKey = String(DATA4LIBRARY_AUTH_KEY || "").trim();
   if (!naraKey) return { ok: false, error: "NO_NARA_KEY" };
 
-  var nowStr = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm");
-  var libMap = getLibCodeMap(naraKey, false);
-  var isbns = resolveBookIsbns(
-    req.bookId || "",
-    req.title || "",
-    req.author || "",
-    req.publisher || "",
-    req.lang || "ko",
-    naraKey,
-    req.manualIsbn || "",
-    Boolean(req.forceRefresh)
-  );
-
-  if (!isbns || isbns.length === 0) {
-    return { ok: true, isbns: [], results: {}, error: "ISBN_NOT_FOUND", checkedAt: nowStr };
-  }
+  var now = new Date();
+  var todayStr = Utilities.formatDate(now, "Asia/Seoul", "yyyy-MM-dd");
+  var nowStr = Utilities.formatDate(now, "Asia/Seoul", "yyyy-MM-dd HH:mm");
 
   var rawReqLibs = Array.isArray(req.targetLibIds) ? req.targetLibIds : [];
   var requestedLibs = rawReqLibs.slice(0, 3);
@@ -3529,19 +3633,70 @@ function handleCheckHoldings(req) {
     filterSet[String(requestedLibs[rIdx])] = true;
   }
 
-  var results = {};
-  var reqList1 = [];
-  var idList1 = [];
+  var bookKey = String(req.bookId || req.title || "").trim();
+  var cacheInfo = readHoldingsCache(bookKey, todayStr);
+  var forceRefresh = Boolean(req.forceRefresh);
 
-  for (var i = 0; i < TARGET_LIBRARIES.length; i++) {
-    var tid = TARGET_LIBRARIES[i].id;
-    if (requestedLibs && requestedLibs.length > 0 && !filterSet[tid]) {
+  var results = {};
+  var missingLibs = [];
+  var cachedIsbns = [];
+  var latestCachedAt = "";
+
+  for (var t = 0; t < TARGET_LIBRARIES.length; t++) {
+    var tid = TARGET_LIBRARIES[t].id;
+    if (!filterSet[tid]) {
       results[tid] = { status: "SKIPPED_NON_FAV" };
       continue;
     }
-    var info = libMap[tid];
+    if (!forceRefresh && cacheInfo.todayMap[tid]) {
+      var cItem = cacheInfo.todayMap[tid];
+      results[tid] = cItem;
+      if (cItem.matchedIsbn && cachedIsbns.indexOf(cItem.matchedIsbn) === -1) {
+        cachedIsbns.push(cItem.matchedIsbn);
+      }
+      if (cItem.checkedAt && cItem.checkedAt > latestCachedAt) {
+        latestCachedAt = cItem.checkedAt;
+      }
+    } else {
+      missingLibs.push(tid);
+    }
+  }
+
+  // 요청한 단골 도서관이 모두 당일 캐시에 있으면 정보나루 API 호출 없이 즉시 반환
+  if (missingLibs.length === 0) {
+    return {
+      ok: true,
+      isbns: cachedIsbns,
+      results: results,
+      checkedAt: latestCachedAt || nowStr,
+      favOnly: true,
+      fromCache: true
+    };
+  }
+
+  var libMap = getLibCodeMap(naraKey, false);
+  var isbns = resolveBookIsbns(
+    req.bookId || "",
+    req.title || "",
+    req.author || "",
+    req.publisher || "",
+    req.lang || "ko",
+    naraKey,
+    req.manualIsbn || "",
+    forceRefresh
+  );
+
+  if (!isbns || isbns.length === 0) {
+    return { ok: true, isbns: [], results: results, error: "ISBN_NOT_FOUND", checkedAt: nowStr };
+  }
+
+  var reqList1 = [];
+  var idList1 = [];
+  for (var i = 0; i < missingLibs.length; i++) {
+    var mId = missingLibs[i];
+    var info = libMap[mId];
     if (!info || !info.libCode) {
-      results[tid] = { status: "UNREGISTERED" };
+      results[mId] = { status: "UNREGISTERED" };
       continue;
     }
     reqList1.push({
@@ -3552,7 +3707,7 @@ function handleCheckHoldings(req) {
       muteHttpExceptions: true,
       followRedirects: true
     });
-    idList1.push(tid);
+    idList1.push(mId);
   }
 
   if (reqList1.length > 0) {
@@ -3578,7 +3733,6 @@ function handleCheckHoldings(req) {
     }
   }
 
-  // 2번째 후보 ISBN이 있으면 미소장 도서관에 한해 1회 추가 확인 (판본 차이 보완)
   if (isbns.length > 1) {
     var reqList2 = [];
     var idList2 = [];
@@ -3617,7 +3771,35 @@ function handleCheckHoldings(req) {
     }
   }
 
-  return { ok: true, isbns: isbns, results: results, checkedAt: nowStr, favOnly: Boolean(requestedLibs && requestedLibs.length > 0) };
+  // 새로 조회된 결과를 비치캐시 시트에 저장
+  var toSave = [];
+  for (var s = 0; s < idList1.length; s++) {
+    var sId = idList1[s];
+    var rObj = results[sId];
+    if (rObj && rObj.status === "OK") {
+      toSave.push({
+        key: bookKey + "::" + sId,
+        title: String(req.title || ""),
+        libId: sId,
+        hasBook: rObj.hasBook,
+        loanAvailable: rObj.loanAvailable,
+        matchedIsbn: rObj.matchedIsbn || "",
+        libCode: rObj.libCode || "",
+        todayStr: todayStr,
+        checkedAt: nowStr
+      });
+    }
+  }
+  saveHoldingsCacheEntries(cacheInfo.sheet, cacheInfo.rowIndexMap, toSave);
+
+  return {
+    ok: true,
+    isbns: isbns,
+    results: results,
+    checkedAt: nowStr,
+    favOnly: true,
+    fromCache: false
+  };
 }
 
 // ===== 카카오 책 검색 + 내부 ISBN 자동 쪽수 보완 =====
@@ -6262,10 +6444,55 @@ function testNlSeoji() {
       const cached = holdingsCache.get(bookId);
       if (!cached || cached.error === "ISBN_NOT_FOUND" || !cached.results) return null;
       const r = cached.results[libId];
-      if (!r || r.status === "UNREGISTERED" || r.status === "ERROR") return "unreg";
+      if (!r || r.status === "SKIPPED_NON_FAV" || r.status === "NOT_CACHED") return null;
+      if (r.status === "UNREGISTERED" || r.status === "ERROR") return "unreg";
       if (r.status === "OK" && r.hasBook === "Y" && r.loanAvailable === "Y") return "avail";
       if (r.status === "OK" && r.hasBook === "Y") return "loaned";
       return "none";
+    }
+
+    let basketCacheHydrating = false;
+
+    async function hydrateBasketHoldingsFromCache() {
+      if (basketCacheHydrating || !getActiveDriveUrl() || basketSet.size === 0) return;
+      const favLibs = getFavTargetLibIds();
+      if (favLibs.length === 0) return;
+
+      const missingBookIds = [...basketSet].filter(bid => {
+        const c = holdingsCache.get(bid);
+        if (!c || !c.results) return true;
+        return favLibs.some(lid => !c.results[lid] || c.results[lid].status === "SKIPPED_NON_FAV");
+      });
+      if (missingBookIds.length === 0) return;
+
+      basketCacheHydrating = true;
+      try {
+        const res = await callDriveApi({
+          action: "getHoldingsCache",
+          bookIds: missingBookIds,
+          targetLibIds: favLibs
+        });
+        if (res && res.ok && res.items && typeof res.items === "object") {
+          let updated = false;
+          Object.entries(res.items).forEach(([bid, data]) => {
+            const book = BOOKS.find(x => x.id === bid);
+            if (!book || !data || !data.results) return;
+            const prev = holdingsCache.get(bid);
+            holdingsCache.set(bid, {
+              ...(prev || {}),
+              ...data,
+              results: { ...((prev && prev.results) || {}), ...(data.results || {}) },
+              bookTitle: book.title
+            });
+            updated = true;
+          });
+          if (updated && currentTab === "basket") renderBasketPage();
+        }
+      } catch (e) {
+        console.error("Basket cache hydrate error:", e);
+      } finally {
+        basketCacheHydrating = false;
+      }
     }
 
     function setBasketViewMode(mode) {
@@ -6360,7 +6587,9 @@ function testNlSeoji() {
           showToast(`🔍 '${book.title}'의 ISBN을 찾지 못했습니다. 아래에서 도서관을 직접 선택해 검색해 주세요.`);
         } else {
           const availCnt = LIB_ORDER.filter(lid => getBookLibStatus(bookId, lid) === "avail").length;
-          showToast(`📡 '${book.title}': 단골 도서관 중 ${availCnt}곳 대출가능!`);
+          showToast(data.fromCache
+            ? `⚡ '${book.title}' 오늘 조회 캐시 불러옴 · 단골 도서관 중 ${availCnt}곳 대출가능!`
+            : `📡 '${book.title}': 단골 도서관 중 ${availCnt}곳 대출가능!`);
         }
       } catch (err) {
         console.error("Single basket holdings check error:", err);
@@ -6542,6 +6771,10 @@ function testNlSeoji() {
               🔍 ISBN 자동 검색 실패 — 아래에서 도서관을 직접 선택하거나 <button type="button" onclick="openDetailModal('${b.id}')" style="color:var(--forest);font-weight:700;text-decoration:underline;">상세 페이지 통합검색</button>을 이용해 주세요.
             </div>`;
         } else {
+          const timeLabel = cached.checkedAt ? cached.checkedAt.slice(5) : "";
+          const checkedBadge = timeLabel
+            ? `<span style="font-size:10.5px;color:var(--sub);margin-left:4px;">${cached.fromCache ? "⚡" : "📡"} ${escapeHtml(timeLabel)}</span>`
+            : "";
           const favTargets = getFavTargetLibIds();
           const availLibs = favTargets.filter(lid => getBookLibStatus(b.id, lid) === "avail");
           const loanedLibs = favTargets.filter(lid => getBookLibStatus(b.id, lid) === "loaned");
@@ -6560,6 +6793,7 @@ function testNlSeoji() {
                 <span style="font-size:10.5px;font-weight:700;color:#0F5C33;">대출가능(클릭 선택):</span>
                 ${availChips}
                 ${loanedNote}
+                ${checkedBadge}
               </div>`;
           } else if (loanedLibs.length > 0) {
             const loanedChips = loanedLibs.map(lid => {
@@ -6572,11 +6806,12 @@ function testNlSeoji() {
               <div class="basket-item-rt no-print">
                 <span style="font-size:10.5px;font-weight:700;color:#8F5400;">현재 대출가능 없음 · 대출중(예약/확인):</span>
                 ${loanedChips}
+                ${checkedBadge}
               </div>`;
           } else {
             rtRowHtml = `
               <div class="no-print" style="font-size:11px;color:var(--muted);">
-                ⚪ 조회된 ISBN(${escapeHtml((cached.isbns || []).join(", "))}) 기준 단골 도서관 미소장
+                ⚪ 조회된 ISBN(${escapeHtml((cached.isbns || []).join(", "))}) 기준 단골 도서관 미소장${checkedBadge}
               </div>`;
           }
         }
@@ -7824,7 +8059,7 @@ function testNlSeoji() {
       document.getElementById("librariesSection").classList.toggle("hidden", tab !== "libraries");
 
       if (tab === "libraries") renderLibraryGuide();
-      else if (tab === "basket") renderBasketPage();
+      else if (tab === "basket") { renderBasketPage(); hydrateBasketHoldingsFromCache(); }
       else if (tab === "log") renderLogPage();
       else renderCatalog();
 
