@@ -1682,6 +1682,76 @@
       flex-direction: column;
       gap: 8px;
     }
+    .basket-item.is-borrowed {
+      background: #F6FBF4;
+      margin: 0 -8px;
+      padding: 14px 8px;
+      border-radius: 8px;
+    }
+    .basket-borrow-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--kyobo-green-dark);
+      border: 1px solid var(--songpa-bd);
+      white-space: nowrap;
+      transition: all 0.14s;
+    }
+    .basket-borrow-btn:hover { background: var(--kyobo-green-soft); }
+    .basket-borrow-btn.done {
+      background: var(--kyobo-green);
+      color: #FFFFFF;
+      border-color: var(--kyobo-green-dark);
+    }
+    .basket-cancel-borrow-btn {
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #FFF5F5;
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      white-space: nowrap;
+      transition: all 0.14s;
+    }
+    .basket-cancel-borrow-btn:hover { background: #FEE2E2; }
+    .basket-read-btn {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: var(--forest);
+      border: 1px solid var(--gangnam-bd);
+      white-space: nowrap;
+      transition: all 0.14s;
+    }
+    .basket-read-btn:hover { background: var(--gold-soft); }
+    .basket-read-btn.done {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest-dark);
+    }
+    .loan-hist-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .loan-hist-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 540px; }
+    .loan-hist-table th, .loan-hist-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .loan-hist-table th {
+      background: var(--parchment);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+      border-top: 1.5px solid var(--ink);
+    }
+    .tag-loan-active { background: var(--kyobo-green-soft); color: var(--kyobo-green-dark); border: 1px solid var(--songpa-bd); }
+    .tag-loan-returned { background: var(--parchment); color: var(--muted); border: 1px solid var(--border-strong); }
     .basket-item:last-child { border-bottom: none; padding-bottom: 2px; }
 
     .basket-item-top {
@@ -1825,6 +1895,7 @@
             <button class="tab-btn" data-tab="read" onclick="switchTab('read')">✓ 읽은 책 <span id="tabReadCnt">0</span></button>
             <button class="tab-btn" data-tab="log" onclick="switchTab('log')">📓 독서기록장 <span id="tabLogTodoCnt">0</span></button>
             <button class="tab-btn" data-tab="libraries" onclick="switchTab('libraries')">🏛️ 도서관 안내·백업</button>
+            <button class="tab-btn" data-tab="loans" onclick="switchTab('loans')">📚 대출·반납기록 <span id="tabLoanCnt">0</span></button>
           </div>
           <button type="button" id="tabScrollRight" class="tab-scroll-cue right hidden" onclick="scrollTabStrip(1)" aria-label="오른쪽 메뉴 더 보기">
             <span class="tab-cue-circle accent"><span class="tab-cue-arrow">›</span></span>
@@ -1838,7 +1909,7 @@
   <div id="guideBanner" class="guide-banner">
     <div class="container">
       <div class="guide-inner">
-        <span>💡 <strong>처음이신가요?</strong> <strong>🎛️ 필터</strong>에서 분야·연령·AR을 골라 책을 바구니에 담고, <strong>🧺 대여 바구니</strong>에서 18개 도서관 실시간 대출 가능 여부를 확인해 보세요.</span>
+        <span>💡 <strong>처음이신가요?</strong> <strong>🎛️ 필터</strong>에서 분야·연령·AR을 골라 책을 바구니에 담고, <strong>🧺 대여 바구니</strong>에서 단골 도서관 대출 가능 여부를 확인해 보세요.</span>
         <div class="guide-actions">
           <button class="guide-open-btn mobile-only" onclick="openFilterDrawer()">필터 열기</button>
           <button class="guide-close-btn" onclick="dismissBanner()" aria-label="안내 닫기">✕</button>
@@ -1926,7 +1997,7 @@
           </div>
 
           <div class="caution-note" style="font-size:11.5px;">
-            💡 읽고 싶은 책을 <strong>+ 바구니 담기</strong>로 모아두면, <strong>🧺 대여 바구니</strong>에서 18개 도서관의 실제 대출 가능 여부를 한 번에 확인하고 방문할 도서관을 고를 수 있습니다.
+            💡 읽고 싶은 책을 <strong>+ 바구니 담기</strong>로 모아두면, <strong>🧺 대여 바구니</strong>에서 단골 도서관의 대출 가능 여부를 한 번에 확인하고 방문할 도서관을 고를 수 있습니다.
           </div>
         </div>
 
@@ -1991,6 +2062,11 @@
         <!-- Dedicated Reading Log & Book Report Tab Section -->
         <section id="logSection" class="hidden">
           <div id="logPageContent"></div>
+        </section>
+
+        <!-- Dedicated Loan & Return History Tab Section -->
+        <section id="loansSection" class="hidden">
+          <div id="loanHistoryBox" class="panel-box"></div>
         </section>
 
         <!-- Library Guide & Backup Section -->
@@ -4238,6 +4314,9 @@ function testNlSeoji() {
 
     let readSet = new Set();
     let basketSet = new Set();
+    let borrowedSet = new Set();
+    let loanHistory = []; // [{ id, bookId, title, author, lang, libId, libName, borrowedAt, returnedAt, status: 'borrowed'|'returned' }]
+    let loanHistFilter = "all"; // 'all' | 'borrowed' | 'returned'
     let basketPlan = {}; // { [bookId]: libId }
     let basketViewMode = "list"; // 'list' | 'grouped'
     let catalogViewMode = "list"; // 'list' (Kyobo Bestseller style) | 'grid'
@@ -4905,6 +4984,8 @@ function testNlSeoji() {
           n: activeLibrary ? activeLibrary.nickname : "",
           r: [...readSet],
           b: [...basketSet],
+          bw: [...borrowedSet],
+          lh: loanHistory.slice(0, 120),
           f: [...favLibSet],
           m: memoMap,
           l: readingLogs,
@@ -4968,6 +5049,8 @@ function testNlSeoji() {
         }
         readSet = new Set(Array.isArray(parsed.r) ? parsed.r : []);
         basketSet = new Set(Array.isArray(parsed.b) ? parsed.b : []);
+        borrowedSet = new Set(Array.isArray(parsed.bw) ? parsed.bw : []);
+        loanHistory = Array.isArray(parsed.lh) ? parsed.lh : [];
         favLibSet = capFavLibSet(new Set(Array.isArray(parsed.f) ? parsed.f : []));
         memoMap = (parsed.m && typeof parsed.m === "object") ? parsed.m : {};
         readingLogs = (parsed.l && typeof parsed.l === "object") ? parsed.l : {};
@@ -5155,6 +5238,9 @@ function testNlSeoji() {
         nickname: nicknameOverride || (activeLibrary ? activeLibrary.nickname : "게스트"),
         readIds: [...readSet],
         basketIds: [...basketSet],
+        borrowedIds: [...borrowedSet],
+        loanHistory: loanHistory,
+        loanHistory: loanHistory.slice(0, 200),
         favLibs: [...favLibSet],
         notes: { ...memoMap },
         readingLogs: { ...readingLogs },
@@ -5170,6 +5256,8 @@ function testNlSeoji() {
       if (!d || typeof d !== "object") return;
       const incomingRead = Array.isArray(d.readIds) ? d.readIds : (Array.isArray(d.readBooks) ? d.readBooks : []);
       const incomingBasket = Array.isArray(d.basketIds) ? d.basketIds : (Array.isArray(d.basket) ? d.basket : []);
+      const incomingBorrowed = Array.isArray(d.borrowedIds) ? d.borrowedIds : [];
+      const incomingLoanHistory = Array.isArray(d.loanHistory) ? d.loanHistory : [];
       const incomingFav = Array.isArray(d.favLibs) ? d.favLibs : (Array.isArray(d.favLibraries) ? d.favLibraries : []);
       const incomingNotes = (d.notes && typeof d.notes === "object") ? d.notes : {};
       const incomingLogs = (d.readingLogs && typeof d.readingLogs === "object") ? d.readingLogs : {};
@@ -5178,6 +5266,11 @@ function testNlSeoji() {
       if (mergeWithCurrent) {
         incomingRead.forEach(id => readSet.add(id));
         incomingBasket.forEach(id => basketSet.add(id));
+        incomingBorrowed.forEach(id => borrowedSet.add(id));
+        if (incomingLoanHistory.length > 0) {
+          const seen = new Set(loanHistory.map(x => x.id));
+          incomingLoanHistory.forEach(item => { if (item && item.id && !seen.has(item.id)) { loanHistory.push(item); seen.add(item.id); } });
+        }
         incomingFav.filter(id => LIBRARIES[id]).forEach(id => favLibSet.add(id));
         memoMap = { ...incomingNotes, ...memoMap };
         readingLogs = { ...incomingLogs, ...readingLogs };
@@ -5189,6 +5282,8 @@ function testNlSeoji() {
       } else {
         readSet = new Set(incomingRead);
         basketSet = new Set(incomingBasket);
+        borrowedSet = new Set(incomingBorrowed);
+        loanHistory = [...incomingLoanHistory];
         favLibSet = capFavLibSet(new Set(incomingFav.filter(id => LIBRARIES[id])));
         memoMap = { ...incomingNotes };
         readingLogs = { ...incomingLogs };
@@ -5280,7 +5375,10 @@ function testNlSeoji() {
       banner.classList.toggle("hidden", bannerDismissed);
       if (bannerDismissed) filterBtn.classList.remove("pulse-hint");
 
+      const tabLoanEl = document.getElementById("tabLoanCnt");
+      if (tabLoanEl) tabLoanEl.textContent = String(loanHistory.length);
       if (currentTab === "libraries") renderLibraryGuide();
+      else if (currentTab === "loans") renderLoanHistorySection();
       else if (currentTab === "basket") renderBasketPage();
       else if (currentTab === "log") renderLogPage();
       else renderCatalog();
@@ -5797,6 +5895,8 @@ function testNlSeoji() {
       activeLibrary = null;
       readSet = new Set();
       basketSet = new Set();
+      borrowedSet = new Set();
+      loanHistory = [];
       favLibSet = new Set();
       memoMap = {};
       readingLogs = {};
@@ -6543,6 +6643,39 @@ function testNlSeoji() {
       showToast(`✅ ${lib.short} 대출가능 ${targets.length}권을 한 번에 선택했습니다!`);
     }
 
+    function getNowDateTimeStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      return `${y}-${m}-${d} ${hh}:${mm}`;
+    }
+
+    function formatCheckedAtLabel(checkedAt) {
+      const s = String(checkedAt || "").trim();
+      if (!s) return "";
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}:\d{2}))?/);
+      if (m) {
+        const month = Number(m[2]);
+        const day = Number(m[3]);
+        return m[4] ? `${month}월 ${day}일 ${m[4]} 기준` : `${month}월 ${day}일 기준`;
+      }
+      return `${s} 기준`;
+    }
+
+    function formatHoldingsError(rawErr) {
+      const s = String(rawErr || "알 수 없는 오류").trim();
+      if (/500|초과|한도|limit|quota/i.test(s)) {
+        return `1일 조회 한도(500건) 초과 (${s})`;
+      }
+      if (s === "NO_NARA_KEY") return "정보나루 API 인증키 미설정";
+      if (s === "NO_FAV_LIBS") return "단골 도서관 미지정";
+      if (/Failed to fetch|NetworkError|HTTP_/i.test(s)) return `서버 연결 실패 (${s})`;
+      return s;
+    }
+
     async function checkSingleBasketBook(bookId, forceRefresh = false) {
       if (basketCheckingIds.has(bookId)) return;
       const book = BOOKS.find(x => x.id === bookId);
@@ -6572,16 +6705,26 @@ function testNlSeoji() {
         });
         if (!data || !data.ok) {
           const err = (data && data.error) || "UNKNOWN";
+          const errMsg = formatHoldingsError(err);
+          holdingsCache.set(bookId, {
+            ok: false,
+            failed: true,
+            error: errMsg,
+            checkedAt: getNowDateTimeStr(),
+            bookTitle: book.title
+          });
           if (err === "NO_NARA_KEY") {
             showToast("⚙️ Apps Script에 도서관 정보나루 인증키(DATA4LIBRARY_AUTH_KEY)를 설정해 주세요.");
           } else {
-            showToast(`⚠️ '${book.title}' 비치 조회 오류: ${err}`);
+            showToast(`⚠️ '${book.title}' 조회 실패: ${errMsg}`);
           }
           return;
         }
         naraEnabled = true;
         const isMissingIsbn = data.error === "ISBN_NOT_FOUND" || !Array.isArray(data.isbns) || data.isbns.length === 0;
-        const normalizedData = isMissingIsbn ? { ...data, error: "ISBN_NOT_FOUND", isbns: [] } : data;
+        const normalizedData = isMissingIsbn
+          ? { ...data, failed: false, error: "ISBN_NOT_FOUND", isbns: [] }
+          : { ...data, failed: false };
         holdingsCache.set(bookId, { ...normalizedData, bookTitle: book.title });
         if (isMissingIsbn) {
           showToast(`🔍 '${book.title}'의 ISBN을 찾지 못했습니다. 아래에서 도서관을 직접 선택해 검색해 주세요.`);
@@ -6593,7 +6736,15 @@ function testNlSeoji() {
         }
       } catch (err) {
         console.error("Single basket holdings check error:", err);
-        showToast("⚠️ 서버 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+        const errMsg = formatHoldingsError(err && err.message ? err.message : err);
+        holdingsCache.set(bookId, {
+          ok: false,
+          failed: true,
+          error: errMsg,
+          checkedAt: getNowDateTimeStr(),
+          bookTitle: book.title
+        });
+        showToast(`⚠️ '${book.title}' 조회 실패: ${errMsg}`);
       } finally {
         basketCheckingIds.delete(bookId);
         if (currentTab === "basket") renderBasketPage();
@@ -6639,16 +6790,25 @@ function testNlSeoji() {
         return;
       }
 
-      const targets = forceRefresh ? items : items.filter(b => !holdingsCache.has(b.id));
+      const targets = forceRefresh
+        ? items.filter(b => !borrowedSet.has(b.id))
+        : items.filter(b => {
+            if (borrowedSet.has(b.id)) return false;
+            const c = holdingsCache.get(b.id);
+            return !c || c.failed;
+          });
       if (targets.length === 0) {
-        showToast("이미 바구니의 모든 도서를 확인했습니다. 최신화하려면 '🔄 전체 재조회'를 눌러주세요.");
+        showToast("이미 바구니의 모든 도서를 확인했습니다.");
         return;
       }
 
       basketBatchBusy = true;
       let successCnt = 0;
       let isbnFailCnt = 0;
+      let failCnt = 0;
+      let lastFailMsg = "";
       let stoppedByKey = false;
+      let stoppedByQuota = false;
 
       for (let i = 0; i < targets.length; i++) {
         const book = targets[i];
@@ -6669,8 +6829,34 @@ function testNlSeoji() {
           });
           if (!data || !data.ok) {
             const err = (data && data.error) || "UNKNOWN";
+            const errMsg = formatHoldingsError(err);
+            lastFailMsg = errMsg;
             if (err === "NO_NARA_KEY") {
               stoppedByKey = true;
+              basketCheckingIds.delete(book.id);
+              break;
+            }
+            const failTime = getNowDateTimeStr();
+            holdingsCache.set(book.id, {
+              ok: false,
+              failed: true,
+              error: errMsg,
+              checkedAt: failTime,
+              bookTitle: book.title
+            });
+            failCnt++;
+            if (/500|초과|한도|limit|quota/i.test(String(err))) {
+              stoppedByQuota = true;
+              for (let r = i + 1; r < targets.length; r++) {
+                holdingsCache.set(targets[r].id, {
+                  ok: false,
+                  failed: true,
+                  error: errMsg,
+                  checkedAt: failTime,
+                  bookTitle: targets[r].title
+                });
+                failCnt++;
+              }
               basketCheckingIds.delete(book.id);
               break;
             }
@@ -6678,16 +6864,26 @@ function testNlSeoji() {
             naraEnabled = true;
             const isMissingIsbn = data.error === "ISBN_NOT_FOUND" || !Array.isArray(data.isbns) || data.isbns.length === 0;
             const prev = holdingsCache.get(book.id);
-            const mergedResults = { ...((prev && prev.results) || {}), ...(data.results || {}) };
+            const mergedResults = { ...((prev && !prev.failed && prev.results) || {}), ...(data.results || {}) };
             const normalizedData = isMissingIsbn
-              ? { ...data, error: "ISBN_NOT_FOUND", isbns: [], results: mergedResults }
-              : { ...data, results: mergedResults };
+              ? { ...data, failed: false, error: "ISBN_NOT_FOUND", isbns: [], results: mergedResults }
+              : { ...data, failed: false, results: mergedResults };
             holdingsCache.set(book.id, { ...normalizedData, bookTitle: book.title });
             if (isMissingIsbn) isbnFailCnt++;
             else successCnt++;
           }
         } catch (err) {
           console.error("Batch basket check error:", book.id, err);
+          const errMsg = formatHoldingsError(err && err.message ? err.message : err);
+          lastFailMsg = errMsg;
+          holdingsCache.set(book.id, {
+            ok: false,
+            failed: true,
+            error: errMsg,
+            checkedAt: getNowDateTimeStr(),
+            bookTitle: book.title
+          });
+          failCnt++;
         } finally {
           basketCheckingIds.delete(book.id);
         }
@@ -6702,6 +6898,12 @@ function testNlSeoji() {
 
       if (stoppedByKey) {
         showToast("⚙️ 도서관 정보나루 인증키가 아직 Apps Script에 설정되지 않았습니다. 승인 후 키를 입력해 주세요.");
+      } else if (stoppedByQuota) {
+        showToast(`⚠️ 정보나루 1일 조회 한도(500건) 초과로 ${failCnt}권 조회 실패했습니다. 내일 다시 시도해 주세요.`);
+      } else if (failCnt > 0 && successCnt === 0 && isbnFailCnt === 0) {
+        showToast(`⚠️ ${failCnt}권 조회 실패: ${lastFailMsg}`);
+      } else if (failCnt > 0) {
+        showToast(`📡 ${successCnt}권 확인 완료 · ⚠️ ${failCnt}권 조회 실패`);
       } else if (isbnFailCnt > 0 && successCnt === 0) {
         showToast(`🔍 ${isbnFailCnt}권의 ISBN을 찾지 못했습니다. 아래에서 도서관을 직접 선택해 검색해 주세요.`);
       } else if (isbnFailCnt > 0) {
@@ -6758,6 +6960,8 @@ function testNlSeoji() {
       const selectedLid = basketPlan[b.id] && LIBRARIES[basketPlan[b.id]] ? basketPlan[b.id] : "";
       const selectedLib = selectedLid ? LIBRARIES[selectedLid] : null;
       const isChecking = basketCheckingIds.has(b.id);
+      const isBorrowed = borrowedSet.has(b.id);
+      const isRead = readSet.has(b.id);
       const cached = holdingsCache.get(b.id);
 
       let rtRowHtml = "";
@@ -6765,15 +6969,22 @@ function testNlSeoji() {
         rtRowHtml = `<div style="font-size:11.5px;color:var(--forest);font-weight:600;">⏳ 단골 도서관 비치·대출 현황 확인 중...</div>`;
       } else if (cached) {
         const hasNoRes = !cached.results || Object.keys(cached.results).length === 0;
-        if (cached.error === "ISBN_NOT_FOUND" || !Array.isArray(cached.isbns) || cached.isbns.length === 0 || hasNoRes) {
+        const dateLabel = formatCheckedAtLabel(cached.checkedAt);
+        if (cached.failed) {
+          rtRowHtml = `
+            <div class="no-print" style="font-size:11.5px;color:#B91C1C;background:#FFF5F5;border:1px solid #FECACA;border-radius:6px;padding:6px 9px;line-height:1.45;">
+              ⚠️ <strong>조회 실패:</strong> ${escapeHtml(cached.error || "일시적 오류")}
+              ${dateLabel ? `<span style="color:#991B1B;font-size:10.5px;margin-left:4px;">(${escapeHtml(dateLabel)})</span>` : ""}
+            </div>`;
+        } else if (cached.error === "ISBN_NOT_FOUND" || !Array.isArray(cached.isbns) || cached.isbns.length === 0 || hasNoRes) {
           rtRowHtml = `
             <div style="font-size:11.5px;color:#9A550E;">
               🔍 ISBN 자동 검색 실패 — 아래에서 도서관을 직접 선택하거나 <button type="button" onclick="openDetailModal('${b.id}')" style="color:var(--forest);font-weight:700;text-decoration:underline;">상세 페이지 통합검색</button>을 이용해 주세요.
+              ${dateLabel ? `<span style="color:var(--sub);font-size:10.5px;margin-left:4px;">(${escapeHtml(dateLabel)})</span>` : ""}
             </div>`;
         } else {
-          const timeLabel = cached.checkedAt ? cached.checkedAt.slice(5) : "";
-          const checkedBadge = timeLabel
-            ? `<span style="font-size:10.5px;color:var(--sub);margin-left:4px;">${cached.fromCache ? "⚡" : "📡"} ${escapeHtml(timeLabel)}</span>`
+          const checkedBadge = dateLabel
+            ? `<span style="font-size:10.5px;color:var(--sub);margin-left:4px;font-weight:600;">${cached.fromCache ? "⚡" : "📅"} ${escapeHtml(dateLabel)}${cached.fromCache ? " (캐시)" : ""}</span>`
             : "";
           const favTargets = getFavTargetLibIds();
           const availLibs = favTargets.filter(lid => getBookLibStatus(b.id, lid) === "avail");
@@ -6827,18 +7038,23 @@ function testNlSeoji() {
       }
 
       return `
-        <div class="basket-item">
+        <div class="basket-item ${isBorrowed ? "is-borrowed" : ""}">
           <div class="basket-item-top">
             <div onclick="openDetailModal('${b.id}')" style="cursor:pointer;min-width:0;flex:1;">
-              <div style="font-size:14px;font-weight:700;line-height:1.35;">
-                ☐ ${idx + 1}. ${escapeHtml(b.title)}
+              <div style="font-size:14px;font-weight:700;line-height:1.35;${isBorrowed ? "color:var(--kyobo-green-dark);" : ""}">
+                ${isBorrowed ? "☑" : "☐"} ${idx + 1}. ${escapeHtml(b.title)}
+                ${isBorrowed ? `<span class="tag tag-vh" style="margin-left:4px;vertical-align:middle;">📚 대출완료</span>` : ""}
+                ${isRead ? `<span class="tag tag-rep-done" style="margin-left:4px;vertical-align:middle;">✓ 읽음</span>` : ""}
                 ${selectedLib && !isGrouped ? `<span class="print-only-inline" style="font-size:11.5px;font-weight:600;color:var(--forest);"> [🏛️ ${escapeHtml(selectedLib.name)}]</span>` : ""}
               </div>
               <div style="font-size:12px;color:var(--muted);margin-top:2px;">
                 ${escapeHtml(b.author)}${escapeHtml(pubTxt)} · ${b.age}${arTxt} · ${b.src}
               </div>
             </div>
-            <div class="no-print" style="display:flex;gap:4px;flex-shrink:0;align-items:center;">
+            <div class="no-print" style="display:flex;gap:4px;flex-shrink:0;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+              <button type="button" class="basket-read-btn ${isRead ? "done" : ""}" onclick="toggleBasketRead('${b.id}')" title="${isRead ? "읽음 체크 해제" : "독서 완료 시 바구니에서 바로 읽음 처리"}">${isRead ? "✓ 읽음" : "○ 읽음"}</button>
+              <button type="button" class="basket-borrow-btn ${isBorrowed ? "done" : ""}" onclick="toggleBorrowed('${b.id}')" title="${isBorrowed ? "반납이 끝났다면 눌러서 바구니에서 삭제" : "실제로 도서관에서 대출한 경우 대출완료로 표시"}">${isBorrowed ? "↩️ 반납완료" : "📚 대출완료"}</button>
+              ${isBorrowed ? `<button type="button" class="basket-cancel-borrow-btn" onclick="cancelBorrowed('${b.id}')" title="대출완료 실수 취소 (바구니 유지)">취소</button>` : ""}
               <button type="button" class="btn-secondary" style="padding:4px 7px;font-size:11px;" onclick="checkSingleBasketBook('${b.id}', ${Boolean(cached)})" ${isChecking ? "disabled" : ""} title="단골 도서관 실시간 비치 대출 확인">${isChecking ? "⏳" : (cached ? "🔄" : "📡 확인")}</button>
               ${selectedLib
                 ? `<button type="button" class="lib-tag-btn ${selectedLib.dist}" style="padding:5px 8px;font-size:11px;" onclick="openLibWithTitle('${selectedLid}','${safeTitle}')" title="${escapeHtml(selectedLib.name)}에서 검색">${escapeHtml(selectedLib.short)} 검색 ↗</button>`
@@ -6873,7 +7089,9 @@ function testNlSeoji() {
         const arStr = b.ar !== null ? ` / AR ${b.ar.toFixed(1)}` : "";
         const st = getBookLibStatus(b.id, libId);
         const stTxt = st === "avail" ? " [대출가능]" : (st === "loaned" ? " [대출중]" : "");
-        txt += `☐ ${i + 1}. ${b.title} (${b.author}${arStr})${stTxt}\n`;
+        const bwMark = borrowedSet.has(b.id) ? "☑" : "☐";
+        const bwTxt = borrowedSet.has(b.id) ? " [대출완료]" : "";
+        txt += `${bwMark} ${i + 1}. ${b.title} (${b.author}${arStr})${stTxt}${bwTxt}\n`;
       });
       copyText(txt);
       showToast(`📋 '${lib.short}' 대여 리스트(${items.length}권)가 복사되었습니다!`);
@@ -6900,8 +7118,9 @@ function testNlSeoji() {
         if (!basketSet.has(bid) || !LIBRARIES[basketPlan[bid]]) delete basketPlan[bid];
       });
 
-      const checkedItems = items.filter(b => holdingsCache.has(b.id));
+      const checkedItems = items.filter(b => { const c = holdingsCache.get(b.id); return c && !c.failed; });
       const allChecked = checkedItems.length === items.length;
+      const borrowedItems = items.filter(b => borrowedSet.has(b.id));
       const assignedItems = items.filter(b => basketPlan[b.id] && LIBRARIES[basketPlan[b.id]]);
       const unassignedItems = items.filter(b => !basketPlan[b.id] || !LIBRARIES[basketPlan[b.id]]);
 
@@ -7070,6 +7289,7 @@ function testNlSeoji() {
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <h3 class="serif" style="font-size:16px;color:var(--forest);">📋 대여 체크리스트 (${items.length}권)</h3>
+              <span class="tag ${borrowedItems.length > 0 ? "tag-vh" : "tag-age"}">📚 대출완료 ${borrowedItems.length}/${items.length}</span>
               <span class="tag ${assignedItems.length === items.length ? "tag-vh" : "tag-age"}">도서관 지정 ${assignedItems.length}/${items.length}</span>
             </div>
             <div class="no-print" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -7526,6 +7746,7 @@ function testNlSeoji() {
     function toggleBasket(id) {
       if (basketSet.has(id)) {
         basketSet.delete(id);
+        borrowedSet.delete(id);
         delete basketPlan[id];
         showToast("대여 바구니에서 뺐습니다.");
       } else {
@@ -7533,6 +7754,196 @@ function testNlSeoji() {
         showToast("대여 바구니에 저장했습니다! 🧺");
       }
       persistState(true);
+    }
+
+    function formatNowStamp() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      return `${y}-${m}-${d} ${hh}:${mm}`;
+    }
+
+    function recordLoanEvent(bookId) {
+      const book = BOOKS.find(x => x.id === bookId);
+      if (!book) return;
+      const lid = basketPlan[bookId] || "";
+      const lib = lid && LIBRARIES[lid] ? LIBRARIES[lid] : null;
+      const stamp = formatNowStamp();
+      const existing = loanHistory.find(h => h.bookId === bookId && h.status === "borrowed");
+      if (existing) {
+        existing.borrowedAt = existing.borrowedAt || stamp;
+        if (lib) { existing.libId = lib.id; existing.libName = lib.short; }
+        return;
+      }
+      loanHistory.unshift({
+        id: "LH_" + Date.now().toString(36) + "_" + bookId,
+        bookId,
+        title: book.title,
+        author: book.author || "",
+        lang: book.lang || "ko",
+        libId: lib ? lib.id : "",
+        libName: lib ? lib.short : "미지정",
+        borrowedAt: stamp,
+        returnedAt: "",
+        status: "borrowed"
+      });
+      if (loanHistory.length > 200) loanHistory = loanHistory.slice(0, 200);
+    }
+
+    function recordReturnEvent(bookId) {
+      const stamp = formatNowStamp();
+      const existing = loanHistory.find(h => h.bookId === bookId && h.status === "borrowed");
+      if (existing) {
+        existing.status = "returned";
+        existing.returnedAt = stamp;
+        return;
+      }
+      const book = BOOKS.find(x => x.id === bookId);
+      if (!book) return;
+      const lid = basketPlan[bookId] || "";
+      const lib = lid && LIBRARIES[lid] ? LIBRARIES[lid] : null;
+      loanHistory.unshift({
+        id: "LH_" + Date.now().toString(36) + "_" + bookId,
+        bookId,
+        title: book.title,
+        author: book.author || "",
+        lang: book.lang || "ko",
+        libId: lib ? lib.id : "",
+        libName: lib ? lib.short : "미지정",
+        borrowedAt: stamp,
+        returnedAt: stamp,
+        status: "returned"
+      });
+      if (loanHistory.length > 200) loanHistory = loanHistory.slice(0, 200);
+    }
+
+    function removeActiveLoanEvent(bookId) {
+      const idx = loanHistory.findIndex(h => h.bookId === bookId && h.status === "borrowed");
+      if (idx !== -1) loanHistory.splice(idx, 1);
+    }
+
+    function setLoanHistFilter(filter) {
+      loanHistFilter = filter;
+      renderLoanHistorySection();
+    }
+
+    function clearReturnedHistory() {
+      const before = loanHistory.length;
+      loanHistory = loanHistory.filter(h => h.status !== "returned");
+      if (loanHistory.length === before) {
+        showToast("정리할 반납완료 기록이 없습니다.");
+        return;
+      }
+      persistState(true);
+      showToast("반납완료 기록을 정리했습니다.");
+    }
+
+    function renderLoanHistorySection() {
+      const wrap = document.getElementById("loanHistoryBox");
+      if (!wrap) return;
+      const activeCnt = loanHistory.filter(h => h.status === "borrowed").length;
+      const returnedCnt = loanHistory.filter(h => h.status === "returned").length;
+      const filtered = loanHistory.filter(h => loanHistFilter === "all" || h.status === loanHistFilter);
+
+      wrap.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div>
+            <h3 class="serif" style="font-size:16px;color:var(--forest);">📚 대출·반납 기록</h3>
+            <p style="font-size:12px;color:var(--muted);margin-top:2px;">
+              대여 바구니에서 <strong>대출완료</strong>를 누른 일시와 <strong>반납완료</strong> 처리된 일시가 자동으로 남습니다.
+            </p>
+          </div>
+          <div class="pill-wrap">
+            <button type="button" class="dist-pill ${loanHistFilter === "all" ? "act-all" : ""}" onclick="setLoanHistFilter('all')">전체 (${loanHistory.length})</button>
+            <button type="button" class="dist-pill ${loanHistFilter === "borrowed" ? "act-songpa" : ""}" onclick="setLoanHistFilter('borrowed')">대출중 (${activeCnt})</button>
+            <button type="button" class="dist-pill ${loanHistFilter === "returned" ? "act-fav" : ""}" onclick="setLoanHistFilter('returned')">반납완료 (${returnedCnt})</button>
+            ${returnedCnt > 0 ? `<button type="button" class="rt-sub-btn" onclick="clearReturnedHistory()">반납기록 비우기</button>` : ""}
+          </div>
+        </div>
+        ${filtered.length === 0 ? `
+          <div style="text-align:center;padding:24px 12px;color:var(--muted);font-size:12.5px;">
+            아직 기록된 대출·반납 내역이 없습니다.
+          </div>
+        ` : `
+          <div class="loan-hist-table-wrap">
+            <table class="loan-hist-table">
+              <thead>
+                <tr>
+                  <th>상태</th>
+                  <th>도서명</th>
+                  <th>도서관</th>
+                  <th>대출일시</th>
+                  <th>반납일시</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.slice(0, 60).map(h => `
+                  <tr>
+                    <td style="white-space:nowrap;">
+                      <span class="tag ${h.status === "borrowed" ? "tag-loan-active" : "tag-loan-returned"}">${h.status === "borrowed" ? "📚 대출중" : "↩️ 반납완료"}</span>
+                    </td>
+                    <td style="font-weight:700;color:var(--ink);">${escapeHtml(h.title)} <span style="font-weight:400;color:var(--muted);font-size:11.5px;">· ${escapeHtml(h.author)}</span></td>
+                    <td style="white-space:nowrap;color:var(--muted);">${escapeHtml(h.libName || "미지정")}</td>
+                    <td style="white-space:nowrap;color:var(--muted);font-size:11.5px;">${escapeHtml(h.borrowedAt || "-")}</td>
+                    <td style="white-space:nowrap;color:var(--muted);font-size:11.5px;">${escapeHtml(h.returnedAt || "-")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `}
+      `;
+    }
+
+    function toggleBorrowed(id) {
+      const book = BOOKS.find(x => x.id === id);
+      const title = book ? book.title : "도서";
+      if (borrowedSet.has(id)) {
+        // 이미 대출완료 상태 -> 반납완료 처리 및 대여 바구니에서 삭제
+        recordReturnEvent(id);
+        borrowedSet.delete(id);
+        basketSet.delete(id);
+        delete basketPlan[id];
+        holdingsCache.delete(id);
+        persistState(true);
+        showToast(`↩️ '${title}' 반납완료! 대출·반납 기록에 남고 바구니에서 삭제되었습니다.`);
+      } else {
+        borrowedSet.add(id);
+        recordLoanEvent(id);
+        persistState(true);
+        showToast(`📚 '${title}' 대출완료! 반납 시 '반납완료'를 누르면 바구니에서 정리됩니다.`);
+      }
+    }
+
+    function cancelBorrowed(id) {
+      const book = BOOKS.find(x => x.id === id);
+      const title = book ? book.title : "도서";
+      borrowedSet.delete(id);
+      removeActiveLoanEvent(id);
+      persistState(true);
+      showToast(`'${title}' 대출완료 표시를 취소했습니다. 바구니에 유지됩니다.`);
+    }
+
+    function toggleBasketRead(id) {
+      const book = BOOKS.find(x => x.id === id);
+      const title = book ? book.title : "도서";
+      if (readSet.has(id)) {
+        readSet.delete(id);
+        persistState(true);
+        showToast(`'${title}' 읽음 체크를 해제했습니다.`);
+      } else {
+        readSet.add(id);
+        if (!readingLogs[id]) {
+          readingLogs[id] = { pages: "", readDate: getTodayDateStr(), logDone: false, reportDone: false };
+        } else if (!readingLogs[id].readDate) {
+          readingLogs[id].readDate = getTodayDateStr();
+        }
+        persistState(true);
+        showToast(`✓ '${title}' 읽음 완료! 반납 시 '반납완료'를 누르면 바구니에서 정리됩니다.`);
+      }
     }
 
     const MAX_FAV_LIBS = 3;
@@ -7903,6 +8314,7 @@ function testNlSeoji() {
     function clearBasket() {
       if (basketSet.size === 0) return;
       basketSet.clear();
+      borrowedSet.clear();
       basketPlan = {};
       persistState(true);
       showToast("대여 바구니를 비웠습니다.");
@@ -7925,21 +8337,27 @@ function testNlSeoji() {
             const arStr = b.ar !== null ? ` / AR ${b.ar.toFixed(1)}` : "";
             const st = getBookLibStatus(b.id, lid);
             const stTxt = st === "avail" ? " [대출가능]" : (st === "loaned" ? " [대출중]" : "");
-            txt += `  ☐ ${i + 1}. ${b.title} (${b.author}${arStr})${stTxt}\n`;
+            const bwMark = borrowedSet.has(b.id) ? "☑" : "☐";
+            const bwTxt = borrowedSet.has(b.id) ? " [대출완료]" : "";
+            txt += `  ${bwMark} ${i + 1}. ${b.title} (${b.author}${arStr})${stTxt}${bwTxt}\n`;
           });
         });
         if (unassigned.length > 0) {
           txt += `\n📌 도서관 미지정 (${unassigned.length}권)\n`;
           unassigned.forEach((b, i) => {
             const arStr = b.ar !== null ? ` / AR ${b.ar.toFixed(1)}` : "";
-            txt += `  ☐ ${i + 1}. ${b.title} (${b.author}${arStr})\n`;
+            const bwMark = borrowedSet.has(b.id) ? "☑" : "☐";
+            const bwTxt = borrowedSet.has(b.id) ? " [대출완료]" : "";
+            txt += `  ${bwMark} ${i + 1}. ${b.title} (${b.author}${arStr})${bwTxt}\n`;
           });
         }
       } else {
         txt += "\n";
         items.forEach((b, i) => {
           const arStr = b.ar !== null ? ` / AR ${b.ar.toFixed(1)}` : "";
-          txt += `☐ ${i + 1}. ${b.title} (${b.author} / ${b.age}${arStr} / ${b.src})\n`;
+          const bwMark = borrowedSet.has(b.id) ? "☑" : "☐";
+          const bwTxt = borrowedSet.has(b.id) ? " [대출완료]" : "";
+          txt += `${bwMark} ${i + 1}. ${b.title} (${b.author} / ${b.age}${arStr} / ${b.src})${bwTxt}\n`;
         });
       }
       copyText(txt);
@@ -7952,6 +8370,7 @@ function testNlSeoji() {
       const data = {
         readBooks: [...readSet],
         basket: [...basketSet],
+        borrowedIds: [...borrowedSet],
         favLibraries: [...favLibSet],
         notes: memoMap,
         readingLogs: readingLogs,
@@ -8056,9 +8475,11 @@ function testNlSeoji() {
       document.getElementById("workspace").classList.toggle("has-sidebar", isCatalog);
       document.getElementById("basketSection").classList.toggle("hidden", tab !== "basket");
       document.getElementById("logSection").classList.toggle("hidden", tab !== "log");
+      document.getElementById("loansSection").classList.toggle("hidden", tab !== "loans");
       document.getElementById("librariesSection").classList.toggle("hidden", tab !== "libraries");
 
       if (tab === "libraries") renderLibraryGuide();
+      else if (tab === "loans") renderLoanHistorySection();
       else if (tab === "basket") { renderBasketPage(); hydrateBasketHoldingsFromCache(); }
       else if (tab === "log") renderLogPage();
       else renderCatalog();
@@ -8090,7 +8511,7 @@ function testNlSeoji() {
     Object.assign(window, {
       switchTab, openFilterDrawer, closeFilterDrawer, selectCategoryChip, toggleSicaQuick,
       onFilterChange, onSortChange, resetFilters, removeChip, loadMore, showAll,
-      openLibWithTitle, searchIntegrated, toggleRead, toggleBasket, toggleFavLib,
+      openLibWithTitle, searchIntegrated, toggleRead, toggleBasket, toggleBorrowed, cancelBorrowed, toggleBasketRead, setLoanHistFilter, clearReturnedHistory, toggleFavLib,
       openDetailModal, closeDetailModal, onMemoInput,
       onLogMetaInput, toggleDetailLogDone, toggleDetailReportDone,
       toggleEntryLogDone, toggleEntryReportDone, updateLogPages,
@@ -8134,7 +8555,7 @@ function testNlSeoji() {
       query = e.target.value.trim().toLowerCase();
       clearSearchBtn.classList.toggle("hidden", query.length === 0);
       visibleLimit = 30;
-      if (currentTab === "libraries" || currentTab === "basket" || currentTab === "log") {
+      if (currentTab === "libraries" || currentTab === "loans" || currentTab === "basket" || currentTab === "log") {
         const looksEn = /[a-zA-Z]/.test(query) && !/[가-힣]/.test(query);
         switchTab(looksEn ? "en" : "ko");
       }
