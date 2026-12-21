@@ -50,6 +50,8 @@
       --radius-sm: 6px;
       --shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
       --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.16);
+      --sticky-head-h: 110px;
+      --tab-bar-bg: #3C4091;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -105,30 +107,35 @@
     .hidden { display: none !important; }
 
     /* =====================================================================
-       Kyobo Bookstore Sticky Top Header
+       Kyobo Bookstore Sticky Top Header + Colored Sticky Tab Navigation
        ===================================================================== */
-    .top-bar {
+    .sticky-header-wrap {
+      position: -webkit-sticky;
       position: sticky;
       top: 0;
-      z-index: 60;
-      min-height: 62px;
-      padding-top: env(safe-area-inset-top, 0px);
+      z-index: 65;
       background: #FFFFFF;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
+      box-shadow: 0 3px 12px rgba(44, 48, 110, 0.18);
       isolation: isolate;
       transform: translate3d(0, 0, 0);
       will-change: transform;
     }
+    .top-bar {
+      min-height: 62px;
+      padding-top: env(safe-area-inset-top, 0px);
+      background: #FFFFFF;
+      border-bottom: none;
+      display: flex;
+      align-items: center;
+    }
 
     /* Google Sites full-page embed offset */
     body.gsites-embed { padding-top: 60px; }
-    body.gsites-embed .top-bar { top: 58px; }
+    body.gsites-embed .sticky-header-wrap { top: 58px; }
     @media (min-width: 1024px) {
       body.gsites-embed .filter-panel {
-        top: 132px;
-        max-height: calc(100vh - 146px);
+        top: calc(58px + var(--sticky-head-h, 110px) + 14px);
+        max-height: calc(100vh - 58px - var(--sticky-head-h, 110px) - 28px);
       }
     }
     @media (max-width: 1023px) {
@@ -360,11 +367,12 @@
     }
 
     /* =====================================================================
-       Kyobo GNB Underline Tab Navigation + Mobile Scroll Indicator
+       Kyobo GNB Sticky Colored Tab Navigation + Mobile Scroll Indicator
        ===================================================================== */
     .tab-strip-wrap {
-      background: #FFFFFF;
-      border-bottom: 1px solid var(--border);
+      background: var(--tab-bar-bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: none;
       padding: 0;
     }
     .tab-strip-outer {
@@ -395,23 +403,26 @@
       white-space: nowrap;
       flex-shrink: 0;
       background: transparent;
-      color: var(--muted);
-      border-bottom: 2.5px solid transparent;
-      transition: color 0.15s, border-color 0.15s;
+      color: rgba(255, 255, 255, 0.88);
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
     }
-    .tab-btn:hover { color: var(--ink); }
+    .tab-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
     .tab-btn.active {
-      background: transparent;
-      color: var(--ink);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
       font-weight: 800;
-      border-bottom-color: var(--ink);
+      border-bottom-color: #6FE342;
     }
     .tab-btn span {
       font-size: 12.5px;
-      color: var(--sub);
+      color: rgba(255, 255, 255, 0.8);
       margin-left: 2px;
     }
-    .tab-btn.active span { color: var(--kyobo-green-dark); }
+    .tab-btn.active span { color: #C8F9B3; }
 
     @media (max-width: 639px) {
       .tab-strip { gap: 2px; }
@@ -427,7 +438,7 @@
     .tab-scroll-cue {
       position: absolute;
       top: 0;
-      bottom: 1px;
+      bottom: 0;
       z-index: 4;
       display: flex;
       align-items: center;
@@ -436,13 +447,13 @@
     }
     .tab-scroll-cue.right {
       right: 0;
-      padding-left: 18px;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.94) 40%, #FFFFFF 100%);
+      padding-left: 20px;
+      background: linear-gradient(90deg, rgba(60, 64, 145, 0) 0%, rgba(60, 64, 145, 0.94) 40%, #3C4091 100%);
     }
     .tab-scroll-cue.left {
       left: 0;
-      padding-right: 18px;
-      background: linear-gradient(270deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.94) 40%, #FFFFFF 100%);
+      padding-right: 20px;
+      background: linear-gradient(270deg, rgba(60, 64, 145, 0) 0%, rgba(60, 64, 145, 0.94) 40%, #3C4091 100%);
     }
     .tab-cue-arrow {
       display: inline-block;
@@ -461,19 +472,19 @@
       width: 26px;
       height: 26px;
       border-radius: 999px;
-      background: #FFFFFF;
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--tab-bar-bg);
+      border: 1px solid rgba(255, 255, 255, 0.5);
       font-size: 15px;
       font-weight: 800;
       line-height: 1;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 6px rgba(20, 24, 70, 0.25);
     }
     .tab-cue-circle.accent {
-      background: var(--gold-soft);
-      color: var(--forest);
-      border-color: var(--gangnam-bd);
-      box-shadow: 0 2px 6px rgba(80, 85, 177, 0.14);
+      background: #FFFFFF;
+      color: var(--tab-bar-bg);
+      border-color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(20, 24, 70, 0.28);
     }
 
     /* =====================================================================
@@ -533,8 +544,8 @@
     @media (min-width: 1024px) {
       .filter-panel {
         position: sticky;
-        top: 76px;
-        max-height: calc(100vh - 92px);
+        top: calc(var(--sticky-head-h, 110px) + 14px);
+        max-height: calc(100vh - var(--sticky-head-h, 110px) - 28px);
         border: none;
         border-right: 1px solid var(--border);
         border-radius: 0;
@@ -1752,7 +1763,7 @@
     .print-only-inline { display: none; }
 
     @media print {
-      .top-bar, .guide-banner, .tab-strip-wrap, .filter-panel, .no-print, footer { display: none !important; }
+      .sticky-header-wrap, .top-bar, .guide-banner, .tab-strip-wrap, .filter-panel, .no-print, footer { display: none !important; }
       body { background: #FFF; }
       .panel-box, .basket-group-box { box-shadow: none; border: 1px solid #CCC; background: #FFF !important; }
       .print-pages, .print-only-inline { display: inline !important; }
@@ -1767,39 +1778,62 @@
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Kyobo-Style Sticky Top Header -->
-  <header id="topBar" class="top-bar">
-    <div class="container">
-      <div class="top-bar-inner">
-        <div class="brand-mini serif">
-          <span class="kyobo-mark">책</span>
-          <span>샬롯메이슨 서재</span>
-        </div>
-        <div class="search-wrap">
-          <span class="search-icon">🔍</span>
-          <input id="searchInput" class="search-input" type="text" placeholder="도서명, 저자, 출판사, AR, GS1~3 검색..." aria-label="도서 검색" />
-          <button id="clearSearchBtn" class="search-clear hidden" aria-label="검색어 지우기">✕</button>
-        </div>
-        <div class="top-bar-utils">
-          <button id="mobileFilterBtn" class="tb-btn tb-filter mobile-only pulse-hint" onclick="openFilterDrawer()">
-            <span>🎛️ 필터</span>
-            <span id="mobileFilterBadge" class="cnt-badge hidden">0</span>
-          </button>
-          <button class="tb-btn tb-basket" onclick="switchTab('basket')" aria-label="대여 바구니">
-            <span>🧺</span>
-            <span id="topBasketCount" class="cnt-badge">0</span>
-          </button>
-          <button id="authBtn" class="tb-auth" onclick="openAuthModal()" title="아이 별명 + 4자리 비밀번호로 모바일·PC 동기화">
-            <span id="authBtnIcon">👤</span>
-            <span id="authBtnLabel" class="tb-auth-label">로그인</span>
-          </button>
-          <button class="tb-icon" onclick="reopenBanner()" title="사용 안내 보기" aria-label="사용 안내">?</button>
+  <!-- Unified Sticky Top Header + High-Contrast Indigo Tab Strip -->
+  <div id="stickyHeaderWrap" class="sticky-header-wrap">
+    <header id="topBar" class="top-bar">
+      <div class="container">
+        <div class="top-bar-inner">
+          <div class="brand-mini serif">
+            <span class="kyobo-mark">책</span>
+            <span>샬롯메이슨 서재</span>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="searchInput" class="search-input" type="text" placeholder="도서명, 저자, 출판사, AR, GS1~3 검색..." aria-label="도서 검색" />
+            <button id="clearSearchBtn" class="search-clear hidden" aria-label="검색어 지우기">✕</button>
+          </div>
+          <div class="top-bar-utils">
+            <button id="mobileFilterBtn" class="tb-btn tb-filter mobile-only pulse-hint" onclick="openFilterDrawer()">
+              <span>🎛️ 필터</span>
+              <span id="mobileFilterBadge" class="cnt-badge hidden">0</span>
+            </button>
+            <button class="tb-btn tb-basket" onclick="switchTab('basket')" aria-label="대여 바구니">
+              <span>🧺</span>
+              <span id="topBasketCount" class="cnt-badge">0</span>
+            </button>
+            <button id="authBtn" class="tb-auth" onclick="openAuthModal()" title="아이 별명 + 4자리 비밀번호로 모바일·PC 동기화">
+              <span id="authBtnIcon">👤</span>
+              <span id="authBtnLabel" class="tb-auth-label">로그인</span>
+            </button>
+            <button class="tb-icon" onclick="reopenBanner()" title="사용 안내 보기" aria-label="사용 안내">?</button>
+          </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <!-- Slim Onboarding Guide Banner (Non-Sticky) -->
+    <nav class="tab-strip-wrap" aria-label="주요 탭">
+      <div class="container">
+        <div class="tab-strip-outer">
+          <button type="button" id="tabScrollLeft" class="tab-scroll-cue left hidden" onclick="scrollTabStrip(-1)" aria-label="왼쪽 메뉴 보기">
+            <span class="tab-cue-circle">‹</span>
+          </button>
+          <div class="tab-strip" id="tabStrip">
+            <button class="tab-btn active" data-tab="ko" onclick="switchTab('ko')">한글책 <span id="tabKoCnt">257</span></button>
+            <button class="tab-btn" data-tab="en" onclick="switchTab('en')">영어책 <span id="tabEnCnt">257</span></button>
+            <button class="tab-btn" data-tab="basket" onclick="switchTab('basket')">🧺 대여 바구니 <span id="tabBasketCnt">0</span></button>
+            <button class="tab-btn" data-tab="read" onclick="switchTab('read')">✓ 읽은 책 <span id="tabReadCnt">0</span></button>
+            <button class="tab-btn" data-tab="log" onclick="switchTab('log')">📓 독서기록장 <span id="tabLogTodoCnt">0</span></button>
+            <button class="tab-btn" data-tab="libraries" onclick="switchTab('libraries')">🏛️ 도서관 안내·백업</button>
+          </div>
+          <button type="button" id="tabScrollRight" class="tab-scroll-cue right hidden" onclick="scrollTabStrip(1)" aria-label="오른쪽 메뉴 더 보기">
+            <span class="tab-cue-circle accent"><span class="tab-cue-arrow">›</span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Slim Onboarding Guide Banner (Scrolls naturally beneath sticky header + tabs) -->
   <div id="guideBanner" class="guide-banner">
     <div class="container">
       <div class="guide-inner">
@@ -1811,28 +1845,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Non-Sticky Compact Tab Strip with Mobile Scroll Indicator -->
-  <nav class="tab-strip-wrap" aria-label="주요 탭">
-    <div class="container">
-      <div class="tab-strip-outer">
-        <button type="button" id="tabScrollLeft" class="tab-scroll-cue left hidden" onclick="scrollTabStrip(-1)" aria-label="왼쪽 메뉴 보기">
-          <span class="tab-cue-circle">‹</span>
-        </button>
-        <div class="tab-strip" id="tabStrip">
-          <button class="tab-btn active" data-tab="ko" onclick="switchTab('ko')">한국어 <span id="tabKoCnt">257</span></button>
-          <button class="tab-btn" data-tab="en" onclick="switchTab('en')">영어 <span id="tabEnCnt">257</span></button>
-          <button class="tab-btn" data-tab="basket" onclick="switchTab('basket')">🧺 대여 바구니 <span id="tabBasketCnt">0</span></button>
-          <button class="tab-btn" data-tab="read" onclick="switchTab('read')">✓ 읽은 책 <span id="tabReadCnt">0</span></button>
-          <button class="tab-btn" data-tab="log" onclick="switchTab('log')">📓 독서기록장 <span id="tabLogTodoCnt">0</span></button>
-          <button class="tab-btn" data-tab="libraries" onclick="switchTab('libraries')">🏛️ 도서관 안내·백업</button>
-        </div>
-        <button type="button" id="tabScrollRight" class="tab-scroll-cue right hidden" onclick="scrollTabStrip(1)" aria-label="오른쪽 메뉴 더 보기">
-          <span class="tab-cue-circle accent"><span class="tab-cue-arrow">›</span></span>
-        </button>
-      </div>
-    </div>
-  </nav>
 
   <!-- Mobile Filter Drawer Backdrop -->
   <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeFilterDrawer()"></div>
@@ -5201,13 +5213,23 @@ function testData4Library() {
       );
     }
 
+    function syncStickyHeaderHeight() {
+      const wrap = document.getElementById("stickyHeaderWrap") || document.getElementById("topBar");
+      if (!wrap) return;
+      const h = Math.round(wrap.getBoundingClientRect().height);
+      if (h > 40) {
+        document.documentElement.style.setProperty("--sticky-head-h", `${h}px`);
+      }
+    }
+
     function forceTopBarRepaint() {
-      const bar = document.getElementById("topBar");
+      const bar = document.getElementById("stickyHeaderWrap") || document.getElementById("topBar");
       if (!bar) return;
       bar.style.transform = "translate3d(0, 0.5px, 0)";
       void bar.offsetHeight;
       requestAnimationFrame(() => {
         bar.style.transform = "translate3d(0, 0, 0)";
+        syncStickyHeaderHeight();
       });
     }
 
@@ -5699,7 +5721,7 @@ function testData4Library() {
       if (currentTab === "read" && !readSet.has(b.id)) return false;
       if (hideRead && currentTab !== "read" && readSet.has(b.id)) return false;
 
-      if (fSicaGrade !== "all" || fSicaTier !== "all") {
+      if (currentTab !== "en" && (fSicaGrade !== "all" || fSicaTier !== "all")) {
         if (!b.sica || b.sica.length === 0) return false;
         const ok = b.sica.some(t =>
           (fSicaGrade === "all" || t.g === fSicaGrade) &&
@@ -5708,7 +5730,7 @@ function testData4Library() {
         if (!ok) return false;
       }
 
-      if (fAr !== "all") {
+      if (currentTab !== "ko" && fAr !== "all") {
         if (b.ar === null) return false;
         if (fAr === "under3" && b.ar >= 3.0) return false;
         if (fAr === "3to4" && (b.ar < 3.0 || b.ar >= 4.0)) return false;
@@ -5904,8 +5926,8 @@ function testData4Library() {
       const subEl = document.getElementById("catalogSubHeading");
       if (headingEl) {
         const titles = {
-          en: "영어 원서 추천도서 (AR 2.3 ~ 5.9)",
-          ko: "한국어 추천도서 (SICA GS1~GS3 포함)",
+          en: "영어책 추천도서 (AR 2.3 ~ 5.9)",
+          ko: "한글책 추천도서 (SICA GS1~GS3 포함)",
           read: "내가 읽은 책 서재"
         };
         headingEl.textContent = titles[currentTab] || titles.ko;
@@ -5994,8 +6016,8 @@ function testData4Library() {
           if (otherLangCount > 0) {
             emptySwitchLangBtn.dataset.targetTab = otherLangTab;
             emptySwitchLangBtn.textContent = otherLangTab === "en"
-              ? `🌐 영어 탭에서 ${otherLangCount}권 보기`
-              : `🇰🇷 한국어 탭에서 ${otherLangCount}권 보기`;
+              ? `🌐 영어책 탭에서 ${otherLangCount}권 보기`
+              : `🇰🇷 한글책 탭에서 ${otherLangCount}권 보기`;
             emptySwitchLangBtn.classList.remove("hidden");
           } else {
             emptySwitchLangBtn.classList.add("hidden");
@@ -7510,6 +7532,19 @@ function testData4Library() {
       if (tab === "all") tab = "ko";
       currentTab = tab;
       visibleLimit = 30;
+      // Clear language-specific filters so switching tabs never leaves 0 matching books
+      if (tab === "en") {
+        fSicaGrade = "all";
+        fSicaTier = "all";
+        const gEl = document.getElementById("fSicaGrade");
+        const tEl = document.getElementById("fSicaTier");
+        if (gEl) gEl.value = "all";
+        if (tEl) tEl.value = "all";
+      } else if (tab === "ko") {
+        fAr = "all";
+        const arEl = document.getElementById("fAr");
+        if (arEl) arEl.value = "all";
+      }
       closeFilterDrawer();
       let activeBtn = null;
       document.querySelectorAll("#tabStrip .tab-btn").forEach(btn => {
@@ -7517,10 +7552,14 @@ function testData4Library() {
         btn.classList.toggle("active", isAct);
         if (isAct) activeBtn = btn;
       });
-      if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+      const stripEl = document.getElementById("tabStrip");
+      if (activeBtn && stripEl) {
+        const targetLeft = activeBtn.offsetLeft - (stripEl.clientWidth - activeBtn.offsetWidth) / 2;
         try {
-          activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-        } catch (e) {}
+          stripEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+        } catch (e) {
+          stripEl.scrollLeft = Math.max(0, targetLeft);
+        }
         setTimeout(updateTabScrollCues, 280);
       }
 
@@ -7537,6 +7576,12 @@ function testData4Library() {
       else if (tab === "basket") renderBasketPage();
       else if (tab === "log") renderLogPage();
       else renderCatalog();
+
+      const searchEl = document.getElementById("searchInput");
+      if ((window.scrollY || window.pageYOffset || 0) > 80 && document.activeElement !== searchEl) {
+        window.scrollTo(0, 0);
+      }
+      syncStickyHeaderHeight();
     }
 
     function openFilterDrawer() {
@@ -7628,13 +7673,20 @@ function testData4Library() {
     if (tabStripEl) {
       tabStripEl.addEventListener("scroll", updateTabScrollCues, { passive: true });
     }
-    window.addEventListener("resize", updateTabScrollCues);
+    window.addEventListener("resize", () => {
+      updateTabScrollCues();
+      syncStickyHeaderHeight();
+    });
 
     // Initial render + start cloud sync
     applyGoogleSitesEmbedLayout();
     applyStateToUI();
+    syncStickyHeaderHeight();
     updateTabScrollCues();
-    setTimeout(updateTabScrollCues, 200);
+    setTimeout(() => {
+      syncStickyHeaderHeight();
+      updateTabScrollCues();
+    }, 200);
     initCloudSync();
   </script>
 </body>
