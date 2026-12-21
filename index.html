@@ -707,6 +707,7 @@
       transition: background 0.15s;
     }
     .btn-primary:hover { background: var(--forest-dark); }
+    .btn-primary:disabled { background: #9CA3AF; color: #FFFFFF; opacity: 0.72; cursor: not-allowed; pointer-events: none; }
 
     .btn-secondary {
       background: #FFFFFF;
@@ -1997,7 +1998,7 @@
           <div class="panel-box">
             <h2 class="serif" style="font-size:18px;color:var(--forest);margin-bottom:6px;">🏛️ 송파·강남·서초 공공도서관 통합 검색 & 상호대차 안내</h2>
             <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
-              자주 가는 도서관에 <strong>⭐ 단골</strong>을 지정해 두면, 책 상세 화면과 <strong>🧺 대여 바구니</strong>의 <strong>실시간 비치 확인</strong> 결과 및 도서관 선택 목록에서 내 단골 도서관이 맨 앞에 우선 표시됩니다.
+              자주 가는 도서관에 <strong>⭐ 단골</strong>을 <strong>최대 3곳</strong>까지 지정해 두면, 책 상세 화면과 <strong>🧺 대여 바구니</strong>의 비치 확인에서 단골 도서관을 우선 조회합니다. <strong>도서관 정보나루 API는 모든 이용자가 통합 1일 500건까지 조회 가능</strong>하므로 시트 캐시(ISBN캐시·도서관코드)와 단골 3곳 위주 확인을 권장합니다.
             </p>
             <div class="pill-wrap">
               <a class="btn-primary" style="font-size:12px;padding:7px 12px;" href="https://www.splib.or.kr/" target="_blank" rel="noopener noreferrer">송파구립 통합 ↗</a>
@@ -2054,7 +2055,7 @@
 
         <div class="info-box" style="background:var(--gold-soft);border-color:var(--gangnam-bd);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-            <span style="font-size:11.5px;font-weight:700;color:var(--forest);">💬 내러션(Narration) 질문 가이드</span>
+            <span style="font-size:11.5px;font-weight:700;color:var(--forest);">💬 나레이션(Narration) 질문 가이드</span>
             <button id="mNarrationCycleBtn" type="button" class="hidden" onclick="cycleCustomNarration()" style="font-size:11px;font-weight:700;color:var(--forest);background:#FFF;border:1px solid var(--gangnam-bd);border-radius:999px;padding:2px 8px;">🔄 다른 질문</button>
           </div>
           <p id="mNarration" style="font-size:13.5px;line-height:1.55;font-weight:600;color:var(--ink);"></p>
@@ -2062,29 +2063,11 @@
 
         <div class="info-box">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-            <span id="mLibSectionTitle" style="font-size:11.5px;font-weight:700;color:var(--forest);">🏛️ 18개 도서관 실시간 비치·대출 확인</span>
+            <span id="mLibSectionTitle" style="font-size:11.5px;font-weight:700;color:var(--forest);">🏛️ 도서관 통합검색 바로가기</span>
             <a id="mSourceLink" href="#" target="_blank" rel="noopener noreferrer" style="font-size:11px;font-weight:700;color:var(--gold);text-decoration:underline;">출처 바로가기 ↗</a>
           </div>
 
-          <!-- Real-time 18 Libraries Availability Check (Data4Library API) -->
-          <div class="rt-box" style="margin-top:0;">
-            <div class="rt-head">
-              <button id="mCheckHoldingsBtn" type="button" class="rt-btn" onclick="checkRealTimeHoldings(false)">📡 18개 도서관 실시간 비치·대출 확인</button>
-              <div style="display:flex;gap:4px;align-items:center;">
-                <button id="mToggleIsbnBtn" type="button" class="rt-sub-btn" onclick="toggleManualIsbnBox()" title="다른 판본(ISBN)으로 다시 조회">ISBN 지정</button>
-                <button id="mRefreshHoldingsBtn" type="button" class="rt-sub-btn hidden" onclick="checkRealTimeHoldings(true)" title="캐시 무시하고 다시 조회">🔄 재조회</button>
-              </div>
-            </div>
-            <div id="mManualIsbnWrap" class="rt-isbn-row hidden">
-              <input id="mManualIsbnInput" class="log-input" style="height:32px;font-size:12px;" type="text" inputmode="numeric" maxlength="17" placeholder="ISBN 13자리 입력 (예: 9788986621136)" onkeydown="if(event.key==='Enter'){event.preventDefault();checkRealTimeHoldings(true);}" />
-              <button type="button" class="rt-btn" style="padding:4px 10px;" onclick="checkRealTimeHoldings(true)">조회</button>
-            </div>
-            <div id="mRealtimeResult" style="margin-top:6px;font-size:11.5px;color:var(--muted);">
-              버튼을 누르면 도서관 정보나루 API로 송파·강남·서초 18개 도서관의 실제 소장 및 대출 가능 여부를 확인합니다.
-            </div>
-          </div>
-
-          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px;">
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px;">
             <button type="button" class="lib-tag-btn songpa" style="padding:7px 8px;font-size:11.5px;" onclick="searchIntegrated('songpa')">송파구립 통합검색 ↗</button>
             <button type="button" class="lib-tag-btn gangnam" style="padding:7px 8px;font-size:11.5px;" onclick="searchIntegrated('gangnam')">강남구립 통합검색 ↗</button>
             <button type="button" class="lib-tag-btn seocho" style="padding:7px 8px;font-size:11.5px;" onclick="searchIntegrated('seocho')">서초구립 통합검색 ↗</button>
@@ -2118,7 +2101,7 @@
 
         <div class="info-box">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <label for="mMemo" style="font-size:11.5px;font-weight:700;color:var(--forest);">📝 우리 아이 내러션 메모</label>
+            <label for="mMemo" style="font-size:11.5px;font-weight:700;color:var(--forest);">📝 우리 아이 나레이션 메모</label>
             <span id="memoSavedMsg" style="font-size:11px;color:var(--muted);">클라우드 자동 저장</span>
           </div>
           <textarea id="mMemo" class="memo-area" oninput="onMemoInput()" placeholder="아이가 책 내용을 자기 말로 들려준 문장이나 인상 깊었던 반응을 기록해 보세요."></textarea>
@@ -2993,16 +2976,21 @@
       GUEST: "cm220_guest_v1",
       OFFLINE_LIBS: "cm220_offline_libs_v1",
       TEST_DRIVE_URL: "cm220_test_drive_url_v1",
-      COVER_CACHE: "cm220_cover_cache_v1"
+      COVER_CACHE: "cm220_cover_cache_v1",
+      BASKET_BATCH_DATE: "cm220_basket_batch_date_v1"
     };
 
     const APPS_SCRIPT_TEMPLATE = `// [선택 1] 카카오 디벨로퍼스 무료 REST API 키 (국내 도서 검색 + ISBN 정확도 향상)
 // 기존에 입력해 두신 키가 있다면 따옴표 안에 그대로 넣어주세요!
 var KAKAO_REST_API_KEY = "";
 
-// [선택 2] 국립중앙도서관 '도서관 정보나루' 무료 인증키 (18개 도서관 실제 비치·대출 가능 여부 실시간 조회)
+// [선택 2] 국립중앙도서관 '도서관 정보나루' 무료 인증키 (단골 도서관 실제 비치·대출 가능 여부 실시간 조회)
 // 발급: https://www.data4library.kr/ -> 회원가입/로그인 -> 마이페이지 -> 인증키 신청
 var DATA4LIBRARY_AUTH_KEY = "";
+
+// [선택 3] 국립중앙도서관 'ISBN 서지정보' 무료 인증키 (한글책·국내 도서 페이지 수 자동 입력)
+// 발급: 국립중앙도서관 홈페이지(nl.go.kr) -> Open API -> 인증키 신청
+var NL_SEOJI_CERT_KEY = "";
 
 // 송파(5) · 강남(7) · 서초(6) 총 18개 도서관 자동 매칭 규칙
 var TARGET_LIBRARIES = [
@@ -3036,7 +3024,8 @@ function doPost(e) {
         ok: true,
         message: "CONNECTED",
         kakaoEnabled: Boolean(KAKAO_REST_API_KEY && String(KAKAO_REST_API_KEY).trim()),
-        naraEnabled: Boolean(DATA4LIBRARY_AUTH_KEY && String(DATA4LIBRARY_AUTH_KEY).trim())
+        naraEnabled: Boolean(DATA4LIBRARY_AUTH_KEY && String(DATA4LIBRARY_AUTH_KEY).trim()),
+        seojiEnabled: Boolean(NL_SEOJI_CERT_KEY && String(NL_SEOJI_CERT_KEY).trim())
       });
     }
 
@@ -3158,6 +3147,59 @@ function getOrCreateIsbnCacheSheet() {
     sheet.setFrozenRows(1);
   }
   return sheet;
+}
+
+function getOrCreatePageCacheSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("쪽수캐시");
+  if (!sheet) {
+    sheet = ss.insertSheet("쪽수캐시");
+    sheet.appendRow(["ISBN13", "쪽수", "출처", "갱신시각"]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function getPageCacheMap() {
+  var map = {};
+  try {
+    var sheet = getOrCreatePageCacheSheet();
+    var rows = sheet.getDataRange().getValues();
+    for (var i = 1; i < rows.length; i++) {
+      var isbn = String(rows[i][0] || "").trim();
+      var pg = String(rows[i][1] || "").trim();
+      if (isbn && pg) map[isbn] = pg;
+    }
+  } catch (e) {}
+  return map;
+}
+
+function savePageCacheEntries(entries) {
+  if (!entries || entries.length === 0) return;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  try {
+    var sheet = getOrCreatePageCacheSheet();
+    var nowStr = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
+    for (var i = 0; i < entries.length; i++) {
+      sheet.appendRow([entries[i].isbn, String(entries[i].pages), entries[i].source || "seoji", nowStr]);
+    }
+  } catch (e) {
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function parseSeojiPageCount(rawPage) {
+  var s = String(rawPage || "").trim();
+  if (!s) return "";
+  var matches = s.match(/\d+/g);
+  if (!matches) return "";
+  for (var i = 0; i < matches.length; i++) {
+    var n = Number(matches[i]);
+    if (n >= 8 && n <= 2500) return String(n);
+  }
+  return "";
 }
 
 function jsonOut(obj) {
@@ -3322,8 +3364,8 @@ function resolveBookIsbns(bookId, title, author, publisher, lang, naraKey, manua
   var isbns = [];
   var kakaoKey = String(KAKAO_REST_API_KEY || "").trim();
 
-  // 1순위(한국어 도서 & 카카오 키 있을 때): 카카오 책 검색으로 정확한 출판사 판본 ISBN13 우선 추출
-  if (kakaoKey && lang !== "en") {
+  // 1순위(한글·영어 도서 공통, 카카오 키 있을 때): 카카오 책 검색으로 국내 유통 판본 ISBN13 우선 추출
+  if (kakaoKey) {
     var kQueries = [];
     if (cleanPub) kQueries.push(cleanTitle + " " + cleanPub);
     if (firstAuthor) kQueries.push(cleanTitle + " " + firstAuthor);
@@ -3384,24 +3426,53 @@ function resolveBookIsbns(bookId, title, author, publisher, lang, naraKey, manua
     }
   }
 
-  // 3순위(영어 원서 등): Google Books API에서 ISBN_13 추출
+  // 3순위(영어 원서 등): Google Books API에서 ISBN_13 추출 (제목+저자 -> 제목 단독 순차 시도)
   if (isbns.length < 2) {
-    try {
-      var gq = firstAuthor ? ("intitle:" + cleanTitle + " inauthor:" + firstAuthor) : ("intitle:" + cleanTitle);
-      var gUrl = "https://www.googleapis.com/books/v1/volumes?q=" + encodeURIComponent(gq) + "&maxResults=5&printType=books";
-      var gRes = UrlFetchApp.fetch(gUrl, { muteHttpExceptions: true });
-      if (gRes.getResponseCode() === 200) {
-        var gJson = JSON.parse(gRes.getContentText() || "{}");
-        var gItems = (gJson && Array.isArray(gJson.items)) ? gJson.items : [];
-        for (var gi = 0; gi < gItems.length && isbns.length < 2; gi++) {
-          var ids = (gItems[gi].volumeInfo && Array.isArray(gItems[gi].volumeInfo.industryIdentifiers))
-            ? gItems[gi].volumeInfo.industryIdentifiers : [];
-          for (var ii = 0; ii < ids.length; ii++) {
-            if (ids[ii].type === "ISBN_13") pushUniqueIsbn(isbns, ids[ii].identifier);
+    var gQueries = [];
+    if (firstAuthor) gQueries.push("intitle:" + cleanTitle + " inauthor:" + firstAuthor);
+    gQueries.push("intitle:" + cleanTitle);
+    for (var gIdx = 0; gIdx < gQueries.length && isbns.length < 2; gIdx++) {
+      try {
+        var gUrl = "https://www.googleapis.com/books/v1/volumes?q=" + encodeURIComponent(gQueries[gIdx]) + "&maxResults=5&printType=books";
+        var gRes = UrlFetchApp.fetch(gUrl, { muteHttpExceptions: true });
+        if (gRes.getResponseCode() === 200) {
+          var gJson = JSON.parse(gRes.getContentText() || "{}");
+          var gItems = (gJson && Array.isArray(gJson.items)) ? gJson.items : [];
+          for (var gi = 0; gi < gItems.length && isbns.length < 2; gi++) {
+            var ids = (gItems[gi].volumeInfo && Array.isArray(gItems[gi].volumeInfo.industryIdentifiers))
+              ? gItems[gi].volumeInfo.industryIdentifiers : [];
+            for (var ii = 0; ii < ids.length; ii++) {
+              if (ids[ii].type === "ISBN_13") pushUniqueIsbn(isbns, ids[ii].identifier);
+            }
           }
         }
-      }
-    } catch (e3) {}
+      } catch (e3) {}
+    }
+  }
+
+  // 4순위(Google Books 한도 초과/미매칭 백업): Open Library API에서 ISBN13 추출
+  if (isbns.length < 2) {
+    var olUrls = [];
+    if (firstAuthor) {
+      olUrls.push("https://openlibrary.org/search.json?title=" + encodeURIComponent(cleanTitle)
+        + "&author=" + encodeURIComponent(firstAuthor) + "&limit=5&fields=isbn");
+    }
+    olUrls.push("https://openlibrary.org/search.json?title=" + encodeURIComponent(cleanTitle) + "&limit=5&fields=isbn");
+    for (var oIdx = 0; oIdx < olUrls.length && isbns.length < 2; oIdx++) {
+      try {
+        var oRes = UrlFetchApp.fetch(olUrls[oIdx], { muteHttpExceptions: true });
+        if (oRes.getResponseCode() === 200) {
+          var oJson = JSON.parse(oRes.getContentText() || "{}");
+          var oDocs = (oJson && Array.isArray(oJson.docs)) ? oJson.docs : [];
+          for (var od = 0; od < oDocs.length && isbns.length < 2; od++) {
+            var olIsbns = Array.isArray(oDocs[od].isbn) ? oDocs[od].isbn : [];
+            for (var oi = 0; oi < olIsbns.length && isbns.length < 2; oi++) {
+              pushUniqueIsbn(isbns, olIsbns[oi]);
+            }
+          }
+        }
+      } catch (e4) {}
+    }
   }
 
   var finalIsbns = isbns.slice(0, 2);
@@ -3448,12 +3519,26 @@ function handleCheckHoldings(req) {
     return { ok: true, isbns: [], results: {}, error: "ISBN_NOT_FOUND", checkedAt: nowStr };
   }
 
+  var rawReqLibs = Array.isArray(req.targetLibIds) ? req.targetLibIds : [];
+  var requestedLibs = rawReqLibs.slice(0, 3);
+  if (requestedLibs.length === 0) {
+    return { ok: false, error: "NO_FAV_LIBS" };
+  }
+  var filterSet = {};
+  for (var rIdx = 0; rIdx < requestedLibs.length; rIdx++) {
+    filterSet[String(requestedLibs[rIdx])] = true;
+  }
+
   var results = {};
   var reqList1 = [];
   var idList1 = [];
 
   for (var i = 0; i < TARGET_LIBRARIES.length; i++) {
     var tid = TARGET_LIBRARIES[i].id;
+    if (requestedLibs && requestedLibs.length > 0 && !filterSet[tid]) {
+      results[tid] = { status: "SKIPPED_NON_FAV" };
+      continue;
+    }
     var info = libMap[tid];
     if (!info || !info.libCode) {
       results[tid] = { status: "UNREGISTERED" };
@@ -3532,7 +3617,7 @@ function handleCheckHoldings(req) {
     }
   }
 
-  return { ok: true, isbns: isbns, results: results, checkedAt: nowStr };
+  return { ok: true, isbns: isbns, results: results, checkedAt: nowStr, favOnly: Boolean(requestedLibs && requestedLibs.length > 0) };
 }
 
 // ===== 카카오 책 검색 + 내부 ISBN 자동 쪽수 보완 =====
@@ -3573,32 +3658,91 @@ function handleKakaoSearch(query, maxResults) {
 
   if (docs.length === 0) return { ok: true, items: [] };
 
-  var pageReqs = [];
-  var pageIdx = [];
+  var pageCache = getPageCacheMap();
+  var pageMap = {};
+  var newCacheEntries = [];
+  var seojiKey = String(NL_SEOJI_CERT_KEY || "").trim();
+  var docIsbns = [];
+  var missingIdx = [];
+
   for (var i = 0; i < docs.length; i++) {
     var isbn = extractIsbn13(docs[i].isbn);
-    if (isbn) {
-      pageReqs.push({
-        url: "https://www.googleapis.com/books/v1/volumes?q=isbn:" + encodeURIComponent(isbn) + "&maxResults=1",
-        muteHttpExceptions: true
-      });
-      pageIdx.push(i);
+    docIsbns.push(isbn);
+    if (isbn && pageCache[isbn]) {
+      pageMap[i] = pageCache[isbn];
+    } else if (isbn) {
+      missingIdx.push(i);
     }
   }
 
-  var pageMap = {};
-  if (pageReqs.length > 0) {
+  // 1순위(국내 도서 쪽수 정확도 최상): 국립중앙도서관 ISBN 서지정보 API
+  if (seojiKey && missingIdx.length > 0) {
+    var seojiReqs = [];
+    var seojiIdx = [];
+    for (var s = 0; s < missingIdx.length; s++) {
+      var idxS = missingIdx[s];
+      seojiReqs.push({
+        url: "https://www.nl.go.kr/seoji/SearchApi.do?cert_key=" + encodeURIComponent(seojiKey)
+          + "&result_style=json&page_no=1&page_size=3&isbn=" + encodeURIComponent(docIsbns[idxS]),
+        muteHttpExceptions: true,
+        followRedirects: true
+      });
+      seojiIdx.push(idxS);
+    }
     try {
-      var responses = UrlFetchApp.fetchAll(pageReqs);
+      var sResponses = UrlFetchApp.fetchAll(seojiReqs);
+      for (var sj = 0; sj < sResponses.length; sj++) {
+        try {
+          if (sResponses[sj].getResponseCode() !== 200) continue;
+          var sJson = JSON.parse(sResponses[sj].getContentText() || "{}");
+          var sDocs = (sJson && Array.isArray(sJson.docs)) ? sJson.docs : [];
+          for (var sd = 0; sd < sDocs.length; sd++) {
+            var pgStr = parseSeojiPageCount(sDocs[sd].PAGE);
+            if (pgStr) {
+              var targetI = seojiIdx[sj];
+              pageMap[targetI] = pgStr;
+              newCacheEntries.push({ isbn: docIsbns[targetI], pages: pgStr, source: "nl_seoji" });
+              break;
+            }
+          }
+        } catch (eSeoji) {}
+      }
+    } catch (eSeojiAll) {}
+  }
+
+  // 2순위(서지정보 미조회/키 미설정 시 백업): Google Books ISBN 조회
+  var gReqs = [];
+  var gIdx = [];
+  for (var m = 0; m < missingIdx.length; m++) {
+    var idxM = missingIdx[m];
+    if (!pageMap[idxM]) {
+      gReqs.push({
+        url: "https://www.googleapis.com/books/v1/volumes?q=isbn:" + encodeURIComponent(docIsbns[idxM]) + "&maxResults=1",
+        muteHttpExceptions: true
+      });
+      gIdx.push(idxM);
+    }
+  }
+  if (gReqs.length > 0) {
+    try {
+      var responses = UrlFetchApp.fetchAll(gReqs);
       for (var j = 0; j < responses.length; j++) {
         try {
           var gJson = JSON.parse(responses[j].getContentText() || "{}");
           var gItem = gJson && Array.isArray(gJson.items) ? gJson.items[0] : null;
           var pg = gItem && gItem.volumeInfo && gItem.volumeInfo.pageCount ? Number(gItem.volumeInfo.pageCount) : 0;
-          if (pg >= 8) pageMap[pageIdx[j]] = String(pg);
+          if (pg >= 8) {
+            var targetG = gIdx[j];
+            pageMap[targetG] = String(pg);
+            newCacheEntries.push({ isbn: docIsbns[targetG], pages: String(pg), source: "gbooks" });
+          }
         } catch (e2) {}
       }
     } catch (e3) {}
+  }
+
+  if (newCacheEntries.length > 0) {
+    savePageCacheEntries(newCacheEntries);
   }
 
   var items = [];
@@ -3658,6 +3802,12 @@ function testData4Library() {
     forceRefresh: true
   });
   Logger.log(JSON.stringify(result, null, 2));
+}
+
+// Apps Script 편집기 테스트용 3 (국립중앙도서관 서지정보 한글책 쪽수 조회 확인)
+function testNlSeoji() {
+  var result = handleKakaoPages("강아지똥", "권정생");
+  Logger.log(JSON.stringify(result));
 }`;
 
     // Safe localStorage / sessionStorage helpers (never throw in restricted WebViews/iframes)
@@ -4387,7 +4537,7 @@ function testData4Library() {
         });
         selectedWebBookMeta = null;
         persistState(true);
-        showToast(`🌐 '${item.title}'(${item.pages ? item.pages + "쪽" : "쪽수 미확인"})이 내러션 질문과 함께 추가되었습니다!`);
+        showToast(`🌐 '${item.title}'(${item.pages ? item.pages + "쪽" : "쪽수 미확인"})이 나레이션 질문과 함께 추가되었습니다!`);
         return;
       }
 
@@ -4396,7 +4546,7 @@ function testData4Library() {
       if (pEl) pEl.value = item.pages || "";
       if (lEl) lEl.value = item.lang || "ko";
       if (nEl) nEl.value = narration;
-      showToast("📋 제목·작가·쪽수·내러션 질문이 자동 입력되었습니다! 확인 후 '+ 기록장에 추가'를 눌러주세요.");
+      showToast("📋 제목·작가·쪽수·나레이션 질문이 자동 입력되었습니다! 확인 후 '+ 기록장에 추가'를 눌러주세요.");
     }
 
     function previewCustomNarration() {
@@ -4636,7 +4786,7 @@ function testData4Library() {
         }
         readSet = new Set(Array.isArray(parsed.r) ? parsed.r : []);
         basketSet = new Set(Array.isArray(parsed.b) ? parsed.b : []);
-        favLibSet = new Set(Array.isArray(parsed.f) ? parsed.f : []);
+        favLibSet = capFavLibSet(new Set(Array.isArray(parsed.f) ? parsed.f : []));
         memoMap = (parsed.m && typeof parsed.m === "object") ? parsed.m : {};
         readingLogs = (parsed.l && typeof parsed.l === "object") ? parsed.l : {};
         customBooks = Array.isArray(parsed.c) ? parsed.c : [];
@@ -4857,7 +5007,7 @@ function testData4Library() {
       } else {
         readSet = new Set(incomingRead);
         basketSet = new Set(incomingBasket);
-        favLibSet = new Set(incomingFav.filter(id => LIBRARIES[id]));
+        favLibSet = capFavLibSet(new Set(incomingFav.filter(id => LIBRARIES[id])));
         memoMap = { ...incomingNotes };
         readingLogs = { ...incomingLogs };
         customBooks = [...incomingCustom];
@@ -5677,12 +5827,16 @@ function testData4Library() {
       copyText(book.title);
       const q = encodeURIComponent(book.title);
       const urls = {
-        songpa: `https://www.splib.or.kr/intro/menu/10003/program/30001/plusSearchSimple.do?searchKeyword=${q}`,
-        gangnam: `https://library.gangnam.go.kr/`,
-        seocho: `https://www.seocholib.or.kr/`,
+        songpa: "https://www.splib.or.kr/",
+        gangnam: "https://library.gangnam.go.kr/",
+        seocho: "https://www.seocholib.or.kr/",
         seoul: `https://lib.seoul.go.kr/search/tot/result?st=KWRD&si=TOTAL&q=${q}`
       };
-      showToast(`'${book.title}' 복사 완료! 통합검색 창으로 이동합니다.`);
+      if (type === "seoul") {
+        showToast(`'${book.title}' 복사 완료! 서울시 통합검색 결과로 이동합니다.`);
+      } else {
+        showToast(`'${book.title}' 복사 완료! 열린 검색창에 붙여넣기(Ctrl+V) 해 주세요.`);
+      }
       window.open(urls[type], "_blank", "noopener,noreferrer");
     }
 
@@ -6174,6 +6328,11 @@ function testData4Library() {
       basketCheckingIds.add(bookId);
       renderBasketPage();
       try {
+        const favLibs = getFavTargetLibIds();
+        if (favLibs.length === 0) {
+          showToast("⭐ 먼저 [도서관 안내·백업] 탭에서 단골 도서관(최대 3곳)을 선택해 주세요.");
+          return;
+        }
         const data = await callDriveApi({
           action: "checkHoldings",
           bookId: book.id,
@@ -6181,6 +6340,7 @@ function testData4Library() {
           author: book.author || "",
           publisher: book.pub || "",
           lang: book.lang || "ko",
+          targetLibIds: favLibs,
           forceRefresh: Boolean(forceRefresh)
         });
         if (!data || !data.ok) {
@@ -6193,12 +6353,14 @@ function testData4Library() {
           return;
         }
         naraEnabled = true;
-        holdingsCache.set(bookId, { ...data, bookTitle: book.title });
-        if (data.error === "ISBN_NOT_FOUND") {
-          showToast(`🔍 '${book.title}'의 ISBN을 찾지 못했습니다. 제목 클릭 후 [ISBN 지정]을 이용해 주세요.`);
+        const isMissingIsbn = data.error === "ISBN_NOT_FOUND" || !Array.isArray(data.isbns) || data.isbns.length === 0;
+        const normalizedData = isMissingIsbn ? { ...data, error: "ISBN_NOT_FOUND", isbns: [] } : data;
+        holdingsCache.set(bookId, { ...normalizedData, bookTitle: book.title });
+        if (isMissingIsbn) {
+          showToast(`🔍 '${book.title}'의 ISBN을 찾지 못했습니다. 아래에서 도서관을 직접 선택해 검색해 주세요.`);
         } else {
           const availCnt = LIB_ORDER.filter(lid => getBookLibStatus(bookId, lid) === "avail").length;
-          showToast(`📡 '${book.title}': 18개 도서관 중 ${availCnt}곳 대출가능!`);
+          showToast(`📡 '${book.title}': 단골 도서관 중 ${availCnt}곳 대출가능!`);
         }
       } catch (err) {
         console.error("Single basket holdings check error:", err);
@@ -6207,6 +6369,24 @@ function testData4Library() {
         basketCheckingIds.delete(bookId);
         if (currentTab === "basket") renderBasketPage();
       }
+    }
+
+    let basketBatchUsedDateMem = "";
+
+    function hasUsedBasketBatchToday() {
+      const today = getTodayDateStr();
+      return (
+        basketBatchUsedDateMem === today ||
+        safeStorageGet(LS_KEYS.BASKET_BATCH_DATE) === today ||
+        safeSessionGet(LS_KEYS.BASKET_BATCH_DATE) === today
+      );
+    }
+
+    function markBasketBatchUsedToday() {
+      const today = getTodayDateStr();
+      basketBatchUsedDateMem = today;
+      safeStorageSet(LS_KEYS.BASKET_BATCH_DATE, today);
+      safeSessionSet(LS_KEYS.BASKET_BATCH_DATE, today);
     }
 
     async function checkBasketHoldings(forceRefresh = false) {
@@ -6219,6 +6399,17 @@ function testData4Library() {
         return;
       }
 
+      const favLibsForBatch = getFavTargetLibIds();
+      if (favLibsForBatch.length === 0) {
+        showToast("⭐ 먼저 [도서관 안내·백업] 탭에서 단골 도서관(최대 3곳)을 선택해 주세요.");
+        return;
+      }
+
+      if (hasUsedBasketBatchToday()) {
+        showToast("⏳ 단골 도서관 3곳 전체 조회는 1일 1회만 가능합니다. 오늘 이미 조회하셨습니다.");
+        return;
+      }
+
       const targets = forceRefresh ? items : items.filter(b => !holdingsCache.has(b.id));
       if (targets.length === 0) {
         showToast("이미 바구니의 모든 도서를 확인했습니다. 최신화하려면 '🔄 전체 재조회'를 눌러주세요.");
@@ -6227,6 +6418,7 @@ function testData4Library() {
 
       basketBatchBusy = true;
       let successCnt = 0;
+      let isbnFailCnt = 0;
       let stoppedByKey = false;
 
       for (let i = 0; i < targets.length; i++) {
@@ -6243,6 +6435,7 @@ function testData4Library() {
             author: book.author || "",
             publisher: book.pub || "",
             lang: book.lang || "ko",
+            targetLibIds: favLibsForBatch,
             forceRefresh: Boolean(forceRefresh)
           });
           if (!data || !data.ok) {
@@ -6254,8 +6447,15 @@ function testData4Library() {
             }
           } else {
             naraEnabled = true;
-            holdingsCache.set(book.id, { ...data, bookTitle: book.title });
-            successCnt++;
+            const isMissingIsbn = data.error === "ISBN_NOT_FOUND" || !Array.isArray(data.isbns) || data.isbns.length === 0;
+            const prev = holdingsCache.get(book.id);
+            const mergedResults = { ...((prev && prev.results) || {}), ...(data.results || {}) };
+            const normalizedData = isMissingIsbn
+              ? { ...data, error: "ISBN_NOT_FOUND", isbns: [], results: mergedResults }
+              : { ...data, results: mergedResults };
+            holdingsCache.set(book.id, { ...normalizedData, bookTitle: book.title });
+            if (isMissingIsbn) isbnFailCnt++;
+            else successCnt++;
           }
         } catch (err) {
           console.error("Batch basket check error:", book.id, err);
@@ -6264,14 +6464,21 @@ function testData4Library() {
         }
       }
 
+      if (!stoppedByKey && (successCnt > 0 || isbnFailCnt > 0)) {
+        markBasketBatchUsedToday();
+      }
       basketBatchBusy = false;
       basketBatchProgress = "";
       if (currentTab === "basket") renderBasketPage();
 
       if (stoppedByKey) {
         showToast("⚙️ 도서관 정보나루 인증키가 아직 Apps Script에 설정되지 않았습니다. 승인 후 키를 입력해 주세요.");
+      } else if (isbnFailCnt > 0 && successCnt === 0) {
+        showToast(`🔍 ${isbnFailCnt}권의 ISBN을 찾지 못했습니다. 아래에서 도서관을 직접 선택해 검색해 주세요.`);
+      } else if (isbnFailCnt > 0) {
+        showToast(`📡 ${successCnt}권 확인 완료 · ${isbnFailCnt}권 ISBN 미확인(직접 검색 필요)`);
       } else {
-        showToast(`📡 바구니 도서 ${successCnt}/${targets.length}권의 18개 도서관 비치 확인이 완료되었습니다!`);
+        showToast(`📡 바구니 도서 ${successCnt}/${targets.length}권의 단골 도서관 비치 확인이 완료되었습니다!`);
       }
     }
 
@@ -6326,17 +6533,18 @@ function testData4Library() {
 
       let rtRowHtml = "";
       if (isChecking) {
-        rtRowHtml = `<div style="font-size:11.5px;color:var(--forest);font-weight:600;">⏳ 18개 도서관 실시간 비치·대출 현황 확인 중...</div>`;
+        rtRowHtml = `<div style="font-size:11.5px;color:var(--forest);font-weight:600;">⏳ 단골 도서관 비치·대출 현황 확인 중...</div>`;
       } else if (cached) {
-        if (cached.error === "ISBN_NOT_FOUND") {
+        const hasNoRes = !cached.results || Object.keys(cached.results).length === 0;
+        if (cached.error === "ISBN_NOT_FOUND" || !Array.isArray(cached.isbns) || cached.isbns.length === 0 || hasNoRes) {
           rtRowHtml = `
             <div style="font-size:11.5px;color:#9A550E;">
-              🔍 ISBN 자동 검색 실패 — <button type="button" onclick="openDetailModal('${b.id}')" style="color:var(--forest);font-weight:700;text-decoration:underline;">제목 클릭 → ISBN 지정</button> 또는 아래에서 직접 선택해 주세요.
+              🔍 ISBN 자동 검색 실패 — 아래에서 도서관을 직접 선택하거나 <button type="button" onclick="openDetailModal('${b.id}')" style="color:var(--forest);font-weight:700;text-decoration:underline;">상세 페이지 통합검색</button>을 이용해 주세요.
             </div>`;
         } else {
-          const byFavFirst = (a, c) => (favLibSet.has(c) ? 1 : 0) - (favLibSet.has(a) ? 1 : 0);
-          const availLibs = LIB_ORDER.filter(lid => getBookLibStatus(b.id, lid) === "avail").sort(byFavFirst);
-          const loanedLibs = LIB_ORDER.filter(lid => getBookLibStatus(b.id, lid) === "loaned").sort(byFavFirst);
+          const favTargets = getFavTargetLibIds();
+          const availLibs = favTargets.filter(lid => getBookLibStatus(b.id, lid) === "avail");
+          const loanedLibs = favTargets.filter(lid => getBookLibStatus(b.id, lid) === "loaned");
           if (availLibs.length > 0) {
             const availChips = availLibs.map(lid => {
               const lib = LIBRARIES[lid];
@@ -6368,7 +6576,7 @@ function testData4Library() {
           } else {
             rtRowHtml = `
               <div class="no-print" style="font-size:11px;color:var(--muted);">
-                ⚪ 조회된 ISBN(${escapeHtml((cached.isbns || []).join(", "))}) 기준 18개 관 미소장 — <button type="button" onclick="openDetailModal('${b.id}')" style="color:var(--forest);font-weight:700;text-decoration:underline;">다른 판본(ISBN) 조회</button>
+                ⚪ 조회된 ISBN(${escapeHtml((cached.isbns || []).join(", "))}) 기준 단골 도서관 미소장
               </div>`;
           }
         }
@@ -6396,7 +6604,7 @@ function testData4Library() {
               </div>
             </div>
             <div class="no-print" style="display:flex;gap:4px;flex-shrink:0;align-items:center;">
-              <button type="button" class="btn-secondary" style="padding:4px 7px;font-size:11px;" onclick="checkSingleBasketBook('${b.id}', ${Boolean(cached)})" ${isChecking ? "disabled" : ""} title="18개 도서관 실시간 비치 확인">${isChecking ? "⏳" : (cached ? "🔄" : "📡 확인")}</button>
+              <button type="button" class="btn-secondary" style="padding:4px 7px;font-size:11px;" onclick="checkSingleBasketBook('${b.id}', ${Boolean(cached)})" ${isChecking ? "disabled" : ""} title="단골 도서관 실시간 비치 대출 확인">${isChecking ? "⏳" : (cached ? "🔄" : "📡 확인")}</button>
               ${selectedLib
                 ? `<button type="button" class="lib-tag-btn ${selectedLib.dist}" style="padding:5px 8px;font-size:11px;" onclick="openLibWithTitle('${selectedLid}','${safeTitle}')" title="${escapeHtml(selectedLib.name)}에서 검색">${escapeHtml(selectedLib.short)} 검색 ↗</button>`
                 : ""}
@@ -6468,7 +6676,7 @@ function testData4Library() {
       let cautionHtml = "";
 
       if (checkedItems.length > 0) {
-        recTitle = `📡 18개 도서관 실시간 비치 확인 결과 (${checkedItems.length}/${items.length}권 조회됨)`;
+        recTitle = `📡 단골 도서관 실시간 비치 대출 확인 결과 (${checkedItems.length}/${items.length}권 조회됨)`;
         const libStats = LIB_ORDER.map(lid => {
           let avail = 0, loaned = 0, alreadyPickedAvail = 0;
           items.forEach(b => {
@@ -6516,7 +6724,7 @@ function testData4Library() {
         } else {
           recSectionHtml = `
             <div style="font-size:12.5px;color:var(--forest);padding:8px 0;">
-              조회된 ISBN 기준으로 18개 도서관에서 소장 도서를 찾지 못했습니다. 책 제목을 눌러 <strong>[ISBN 지정]</strong>으로 다른 판본을 조회하거나, 아래 드롭다운에서 방문할 도서관을 직접 선택해 주세요.
+              조회된 ISBN 기준으로 단골 도서관에서 소장 도서를 찾지 못했습니다. 아래 드롭다운에서 방문할 도서관을 직접 선택하거나, 책 제목을 눌러 구립 통합검색으로 확인해 주세요.
             </div>`;
         }
         cautionHtml = `
@@ -6524,14 +6732,14 @@ function testData4Library() {
             ℹ️ <strong>확인 안내:</strong> 도서관 정보나루 기준 전일 마감 데이터이며 출판사·개정판(ISBN) 차이나 당일 대출로 현장 재고와 다를 수 있습니다. 출발 전 선택한 도서관의 <strong>검색 ↗</strong> 버튼으로 최종 확인해 주세요.
           </div>`;
       } else {
-        recTitle = `📡 18개 도서관 실시간 비치·대출 확인 (${items.length}권)`;
+        recTitle = `📡 단골 도서관 실시간 비치 대출 확인 (${items.length}권)`;
         const favNames = LIB_ORDER.filter(id => favLibSet.has(id)).map(id => LIBRARIES[id].short);
         const favHint = favNames.length > 0
           ? ` 지정해 두신 단골 도서관(<strong>⭐ ${escapeHtml(favNames.join(", "))}</strong>)이 우선 표시됩니다.`
           : ` 자주 가는 도서관을 <strong>도서관 안내·백업</strong> 탭에서 <strong>⭐ 단골</strong>로 지정하면 조회 결과 맨 앞에 표시됩니다.`;
         recSectionHtml = `
           <div style="font-size:12.5px;color:var(--body);line-height:1.55;padding:4px 0 2px;">
-            우측 상단의 <strong>📡 바구니 전체 비치 확인</strong>을 누르면 송파·강남·서초 18개 도서관의 <strong>실제 대출 가능 여부</strong>를 한 번에 조회하고, 도서별로 방문할 도서관을 선택할 수 있습니다.${favHint}
+            우측 상단의 <strong>⭐ 단골 도서관 확인 (1일 1회)</strong>을 누르면 지정한 단골 도서관(최대 3곳)의 <strong>실제 대출 가능 여부</strong>를 한 번에 조회하고, 도서별로 방문할 도서관을 선택할 수 있습니다.${favHint}
           </div>`;
         cautionHtml = "";
       }
@@ -6544,7 +6752,8 @@ function testData4Library() {
       });
       const planLibIds = LIB_ORDER.filter(lid => planCounts[lid] > 0);
       const planStripHtml = assignedItems.length > 0 ? `
-        <div class="basket-plan-strip">
+        <div class="caution-note" style="margin-bottom:10px;">ℹ️ <strong>모든 이용자가 통합 1일 500건 조회 가능</strong>합니다. 시트의 <strong>ISBN캐시·도서관코드</strong> 캐시를 우선 활용하며, 단골 도서관(최대 3곳) 지정 시 <strong>${getFavTargetLibIds().length > 0 ? `단골 ${getFavTargetLibIds().length}곳` : "단골 미지정 (도서관 안내·백업 탭에서 최대 3곳 선택)"}</strong>만 조회해 한도를 아낍니다.</div>
+          <div class="basket-plan-strip">
           <span style="font-weight:800;color:var(--forest);">🗺️ 내 방문 계획 (${planLibIds.length}곳):</span>
           ${planLibIds.map(lid => {
             const lib = LIBRARIES[lid];
@@ -6610,8 +6819,8 @@ function testData4Library() {
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
             <h2 class="serif" style="font-size:16.5px;color:var(--forest);">${recTitle}</h2>
             <div class="no-print" style="display:flex;gap:5px;flex-wrap:wrap;">
-              <button type="button" class="btn-primary" style="font-size:12px;padding:6px 11px;" onclick="checkBasketHoldings(${allChecked ? "true" : "false"})" ${basketBatchBusy ? "disabled" : ""}>
-                ${basketBatchBusy ? "⏳ " + escapeHtml(basketBatchProgress) : (allChecked ? "🔄 전체 비치 재조회" : "📡 바구니 전체 비치 확인")}
+              <button type="button" class="btn-primary" style="font-size:12px;padding:6px 11px;" onclick="checkBasketHoldings(${allChecked ? "true" : "false"})" ${(basketBatchBusy || hasUsedBasketBatchToday()) ? "disabled" : ""} title="단골 도서관 전체 조회는 1일 1회만 가능합니다">
+                ${basketBatchBusy ? "⏳ " + escapeHtml(basketBatchProgress) : (hasUsedBasketBatchToday() ? "✓ 오늘 전체 조회 완료 (1일 1회)" : (getFavTargetLibIds().length > 0 ? `⭐ 단골 ${getFavTargetLibIds().length}곳 확인 (1일 1회)` : "⭐ 단골 3곳 선택 후 확인"))}
               </button>
               <button type="button" class="btn-secondary" style="font-size:12px;padding:6px 10px;background:#FFF;" onclick="copyBasketText()">📋 리스트 복사</button>
               <button type="button" class="btn-secondary" style="font-size:12px;padding:6px 10px;background:#FFF;" onclick="window.print()">🖨️ 인쇄</button>
@@ -6710,7 +6919,7 @@ function testData4Library() {
             <div>
               <h2 class="serif" style="font-size:18px;color:var(--forest);">📓 독서기록장 · 독후감 정리표</h2>
               <p style="font-size:12.5px;color:var(--muted);margin-top:2px;">
-                읽은 책의 <strong>제목 · 작가 · 페이지 수</strong>를 한눈에 보고, 책 제목을 누르면 <strong>내러션 질문 가이드</strong>를 보며 독후감을 쓸 수 있어요.
+                읽은 책의 <strong>제목 · 작가 · 페이지 수</strong>를 한눈에 보고, 책 제목을 누르면 <strong>나레이션 질문 가이드</strong>를 보며 독후감을 쓸 수 있어요.
               </p>
             </div>
             <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -6752,7 +6961,7 @@ function testData4Library() {
         <!-- Add Custom Book (Web Search Auto-Fill + Manual Entry) -->
         <details class="panel-box no-print" style="background:var(--bg);" open>
           <summary style="font-size:13.5px;font-weight:700;color:var(--forest);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;">
-            <span>➕ 220선 외에 읽은 책 추가 (인터넷 도서 검색 · 내러션 질문 자동생성)</span>
+            <span>➕ 220선 외에 읽은 책 추가 (인터넷 도서 검색 · 나레이션 질문 자동생성)</span>
             <span style="font-size:11.5px;color:var(--muted);">접기/펼치기 ▾</span>
           </summary>
 
@@ -6782,10 +6991,10 @@ function testData4Library() {
             </div>
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                <label for="cbNarration" style="font-size:11.5px;font-weight:700;color:var(--forest);">💬 내러션(독후감) 질문 가이드 (비워두면 자동 생성)</label>
+                <label for="cbNarration" style="font-size:11.5px;font-weight:700;color:var(--forest);">💬 나레이션(독후감) 질문 가이드 (비워두면 자동 생성)</label>
                 <button type="button" onclick="previewCustomNarration()" style="font-size:11px;font-weight:700;color:var(--forest);text-decoration:underline;">✨ 질문 자동생성/바꾸기</button>
               </div>
-              <input id="cbNarration" class="log-input" type="text" placeholder="아이가 독후감을 쓸 때 도움이 될 내러션 질문이 자동으로 만들어집니다." />
+              <input id="cbNarration" class="log-input" type="text" placeholder="아이가 독후감을 쓸 때 도움이 될 나레이션 질문이 자동으로 만들어집니다." />
             </div>
             <div class="log-grid-2">
               <select id="cbLang" class="log-input">
@@ -7039,7 +7248,7 @@ function testData4Library() {
       });
       selectedWebBookMeta = null;
       persistState(true);
-      showToast(`📓 '${title}'이(가) 내러션 질문과 함께 독서기록장에 추가되었습니다!`);
+      showToast(`📓 '${title}'이(가) 나레이션 질문과 함께 독서기록장에 추가되었습니다!`);
     }
 
     function cycleCustomNarration() {
@@ -7091,10 +7300,36 @@ function testData4Library() {
       persistState(true);
     }
 
+    const MAX_FAV_LIBS = 3;
+
+    function capFavLibSet(setObj) {
+      const valid = LIB_ORDER.filter(id => LIBRARIES[id] && setObj.has(id)).slice(0, MAX_FAV_LIBS);
+      return new Set(valid);
+    }
+
+    function getFavTargetLibIds() {
+      return LIB_ORDER.filter(lid => favLibSet.has(lid)).slice(0, MAX_FAV_LIBS);
+    }
+
     function toggleFavLib(id) {
-      if (favLibSet.has(id)) { favLibSet.delete(id); showToast(`${LIBRARIES[id].short} 단골 지정을 해제했습니다.`); }
-      else { favLibSet.add(id); showToast(`${LIBRARIES[id].short}을(를) 단골 도서관으로 저장했습니다! ⭐`); }
+      if (!LIBRARIES[id]) return;
+      if (favLibSet.has(id)) {
+        favLibSet.delete(id);
+        showToast(`${LIBRARIES[id].short} 단골 지정을 해제했습니다.`);
+      } else {
+        if (favLibSet.size >= MAX_FAV_LIBS) {
+          showToast(`단골 도서관은 최대 ${MAX_FAV_LIBS}곳까지만 선택할 수 있습니다. 기존 단골을 해제한 뒤 선택해 주세요.`);
+          return;
+        }
+        favLibSet.add(id);
+        showToast(`${LIBRARIES[id].short}을(를) 단골 도서관으로 저장했습니다! ⭐ (${favLibSet.size}/${MAX_FAV_LIBS})`);
+      }
       persistState(true);
+      if (currentTab === "libraries") renderLibraryGuide();
+      if (activeBookId) {
+        const book = BOOKS.find(x => x.id === activeBookId);
+        if (book) openDetailModal(book.id);
+      }
     }
 
     function dismissBanner() {
@@ -7184,6 +7419,17 @@ function testData4Library() {
       }
 
       try {
+        const favLibs = getFavTargetLibIds();
+        if (favLibs.length === 0) {
+          if (resEl) {
+            resEl.innerHTML = `<div style="color:#9A550E;font-weight:600;line-height:1.5;">⭐ 먼저 <strong>도서관 안내·백업</strong> 탭에서 단골 도서관(최대 3곳)을 선택해 주세요.</div>`;
+          }
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = "📡 단골 도서관(최대 3곳) 비치 확인";
+          }
+          return;
+        }
         const data = await callDriveApi({
           action: "checkHoldings",
           bookId: book.id,
@@ -7191,6 +7437,7 @@ function testData4Library() {
           author: book.author || "",
           publisher: book.pub || "",
           lang: book.lang || "ko",
+          targetLibIds: favLibs,
           manualIsbn: manualIsbn,
           forceRefresh: Boolean(forceRefresh || manualIsbn)
         });
@@ -7208,9 +7455,13 @@ function testData4Library() {
         }
 
         naraEnabled = true;
-        holdingsCache.set(targetId, { ...data, bookTitle: book.title });
+        const isMissingIsbn = data.error === "ISBN_NOT_FOUND" || !Array.isArray(data.isbns) || data.isbns.length === 0;
+        const prevRt = holdingsCache.get(targetId);
+        const mergedRt = { ...((prevRt && prevRt.results) || {}), ...(data.results || {}) };
+        const normalizedData = isMissingIsbn ? { ...data, error: "ISBN_NOT_FOUND", isbns: [], results: mergedRt } : { ...data, results: mergedRt };
+        holdingsCache.set(targetId, { ...normalizedData, bookTitle: book.title });
         if (refBtn) refBtn.classList.remove("hidden");
-        renderRealtimeHoldingsResult({ ...data, bookTitle: book.title });
+        renderRealtimeHoldingsResult(holdingsCache.get(targetId));
         if (currentTab === "basket") renderBasketPage();
       } catch (err) {
         if (activeBookId !== targetId) return;
