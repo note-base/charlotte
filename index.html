@@ -77,8 +77,7 @@
 
     /* Prevent iOS Safari / in-app browser auto-zoom on input focus (< 16px) */
     @media (max-width: 1023px) {
-      input, select, textarea,
-      .search-input, .f-select, .sort-select, .memo-area, .auth-input, .log-input {
+      .search-input, .f-select, .sort-select, .auth-input {
         font-size: 16px !important;
       }
       .search-input { height: 40px; padding: 0 26px 0 32px; }
@@ -1145,11 +1144,14 @@
        ===================================================================== */
     .log-grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 8px;
     }
+    .log-grid-2 > div { min-width: 0; }
     .log-input {
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
       height: 38px;
       padding: 0 10px;
       border-radius: var(--radius-sm);
@@ -1158,6 +1160,37 @@
       font-size: 13px;
       color: var(--ink);
       outline: none;
+    }
+    .log-input[type="date"] {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      padding: 0 8px;
+      font-size: 13px !important;
+      line-height: 36px;
+      text-align: left;
+    }
+    @media (max-width: 1023px) {
+      .log-input,
+      .log-input[type="date"],
+      .memo-area,
+      #mPages,
+      #mReadDate,
+      #mMemo,
+      #cbTitle,
+      #cbAuthor,
+      #cbPages,
+      #cbDate,
+      #cbNarration,
+      #cbLang,
+      #webBookSearchInput {
+        font-size: 13px !important;
+      }
+      .log-table th, .log-table td { font-size: 12px !important; }
+      .log-table input.log-input { font-size: 12px !important; height: 34px; padding: 0 6px; }
     }
     .log-input:focus { border-color: var(--forest); }
     .log-toggle-btn {
@@ -1173,7 +1206,70 @@
     }
     .log-toggle-btn.on-log { background: var(--kyobo-green); color: #FFF; border-color: var(--kyobo-green); }
     .log-toggle-btn.on-rep { background: var(--forest); color: #FFF; border-color: var(--forest); }
-    .log-table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .log-table-wrap {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 8px;
+      background:
+        linear-gradient(to right, #FFFFFF 0%, rgba(255,255,255,0) 18px),
+        linear-gradient(to left, #FFFFFF 0%, rgba(255,255,255,0) 28px),
+        linear-gradient(to right, rgba(0,0,0,0.06), rgba(0,0,0,0)),
+        linear-gradient(to left, rgba(60,64,145,0.16), rgba(60,64,145,0));
+      background-position: left center, right center, left center, right center;
+      background-repeat: no-repeat;
+      background-size: 18px 100%, 28px 100%, 10px 100%, 16px 100%;
+      background-attachment: local, local, scroll, scroll;
+    }
+    .log-table-outer {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+    }
+    .log-scroll-cue {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 4;
+      display: flex;
+      align-items: flex-start;
+      padding-top: 6px;
+      transition: opacity 0.2s;
+    }
+    .log-scroll-cue.right {
+      right: 0;
+      padding-left: 18px;
+      padding-right: 2px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.92) 45%, #FFFFFF 100%);
+    }
+    .log-scroll-cue.left {
+      left: 0;
+      padding-right: 18px;
+      padding-left: 2px;
+      background: linear-gradient(270deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.92) 45%, #FFFFFF 100%);
+    }
+    .log-cue-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--tab-bar-bg);
+      border: 1px solid var(--gangnam-bd);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(44, 48, 110, 0.18);
+    }
+    .log-cue-circle.accent {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
+      box-shadow: 0 2px 8px rgba(44, 48, 110, 0.26);
+    }
     .log-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 560px; }
     .log-table th, .log-table td {
       padding: 10px 8px;
@@ -7370,6 +7466,25 @@ function testNlSeoji() {
         .replace(/"/g, "&quot;");
     }
 
+    function scrollLogTable(dir) {
+      const wrap = document.querySelector("#logSection .log-table-wrap");
+      if (!wrap) return;
+      wrap.scrollBy({ left: dir * 240, behavior: "smooth" });
+    }
+    function updateLogScrollHint() {
+      const wrap = document.querySelector("#logSection .log-table-wrap");
+      const leftBtn = document.getElementById("logScrollLeft");
+      const rightBtn = document.getElementById("logScrollRight");
+      if (!wrap || !leftBtn || !rightBtn) return;
+      const maxScroll = wrap.scrollWidth - wrap.clientWidth;
+      if (maxScroll <= 4) {
+        leftBtn.classList.add("hidden");
+        rightBtn.classList.add("hidden");
+        return;
+      }
+      leftBtn.classList.toggle("hidden", wrap.scrollLeft <= 4);
+      rightBtn.classList.toggle("hidden", wrap.scrollLeft >= maxScroll - 4);
+    }
     function renderLogPage() {
       const wrap = document.getElementById("logPageContent");
       const allEntries = getAllLoggedEntries();
@@ -7435,7 +7550,7 @@ function testNlSeoji() {
         <!-- Add Custom Book (Web Search Auto-Fill + Manual Entry) -->
         <details class="panel-box no-print" style="background:var(--bg);" open>
           <summary style="font-size:13.5px;font-weight:700;color:var(--forest);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;">
-            <span>➕ 220선 외에 읽은 책 추가 (인터넷 도서 검색 · 나레이션 질문 자동생성)</span>
+            <span>➕ 추천도서외 읽은 책 추가</span>
             <span style="font-size:11.5px;color:var(--muted);">접기/펼치기 ▾</span>
           </summary>
 
@@ -7490,12 +7605,16 @@ function testNlSeoji() {
               <button class="btn-primary no-print" onclick="switchTab('ko')">도서 목록 보기</button>
             </div>
           ` : `
-            <div class="log-table-wrap">
+            <div class="log-table-outer">
+            <button type="button" id="logScrollLeft" class="log-scroll-cue left hidden" onclick="scrollLogTable(-1)" aria-label="왼쪽 항목 보기">
+              <span class="log-cue-circle">‹</span>
+            </button>
+            <div class="log-table-wrap" onscroll="updateLogScrollHint()">
               <table class="log-table">
                 <thead>
                   <tr>
                     <th>완독일</th>
-                    <th>제목 (클릭 시 질문 가이드)</th>
+                    <th>제목</th>
                     <th>작가</th>
                     <th>쪽수</th>
                     <th>기록장</th>
@@ -7551,9 +7670,14 @@ function testNlSeoji() {
                 </tbody>
               </table>
             </div>
+            <button type="button" id="logScrollRight" class="log-scroll-cue right hidden" onclick="scrollLogTable(1)" aria-label="오른쪽 항목 더 보기">
+              <span class="log-cue-circle accent"><span class="tab-cue-arrow">›</span></span>
+            </button>
+          </div>
           `}
         </div>
       `;
+      requestAnimationFrame(updateLogScrollHint);
     }
 
     // =========================================================================
@@ -8031,7 +8155,7 @@ function testNlSeoji() {
       if (isbnInp) isbnInp.value = "";
       if (btn) {
         btn.disabled = false;
-        btn.textContent = "📡 18개 도서관 실시간 비치·대출 확인";
+        btn.textContent = "📡 도서관 실시간 검색";
       }
       if (holdingsCache.has(bookId)) {
         if (refBtn) refBtn.classList.remove("hidden");
@@ -8137,7 +8261,7 @@ function testNlSeoji() {
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.textContent = "📡 18개 도서관 실시간 비치·대출 확인";
+          btn.textContent = "📡 도서관 실시간 검색";
         }
       }
     }
@@ -8248,7 +8372,7 @@ function testNlSeoji() {
         document.getElementById("mNarration").textContent = `"${b.narration}"`;
         if (cycleBtn) cycleBtn.classList.remove("hidden");
         if (srcLink) srcLink.classList.add("hidden");
-        if (libTitle) libTitle.textContent = "🏛️ 18개 도서관 실시간 비치·대출 확인";
+        if (libTitle) libTitle.textContent = "🏛️ 도서관 실시간 검색";
         document.getElementById("mMemo").value = b.memo || "";
       } else {
         document.getElementById("mBadges").innerHTML = `
@@ -8270,7 +8394,7 @@ function testNlSeoji() {
           srcLink.href = srcInfo.url;
           srcLink.textContent = `${srcInfo.label} 바로가기 ↗`;
         }
-        if (libTitle) libTitle.textContent = "🏛️ 18개 도서관 실시간 비치·대출 확인";
+        if (libTitle) libTitle.textContent = "🏛️ 도서관 실시간 검색";
         document.getElementById("mMemo").value = memoMap[id] || "";
       }
 
