@@ -7040,7 +7040,8 @@ function testNlSeoji() {
           if (st === "avail") { stPrefix = "🟢 "; stSuffix = " (대출가능)"; }
           else if (st === "loaned") { stPrefix = "🟡 "; stSuffix = " (대출중)"; }
           else if (st === "unreg") { stPrefix = "⚙️ "; stSuffix = " (미연동)"; }
-          else { stPrefix = "⚪ "; stSuffix = " (미소장)"; }
+          else if (st === "none") { stPrefix = "⚪ "; stSuffix = " (미소장)"; }
+          else { stPrefix = "▫️ "; stSuffix = " (미조회)"; }
         }
         return `<option value="${lib.id}"${sel}>${stPrefix}${star}${escapeHtml(lib.name)}${stSuffix}</option>`;
       };
